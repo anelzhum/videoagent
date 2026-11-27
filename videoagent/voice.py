@@ -26,6 +26,68 @@ def _norm(w: str) -> str:
 
 
 # ---------------------------------------------------------------- TTS
+ELEVEN_API = "https://api.elevenlabs.io/v1"
+
+
+def _eleven_headers() -> dict:
+    # ключ берётся из ELEVENLABS_API_KEY; в облаке Claude его подставляет прокси
+    return {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "set-by-proxy")}
+
+
+def eleven_voices() -> list[dict]:
+    import requests
+
+    r = requests.get(f"{ELEVEN_API}/voices", headers=_eleven_headers(), timeout=30)
+    r.raise_for_status()
+    return r.json().get("voices", [])
+
+
+def eleven_voice_id(name_or_id: str) -> str:
+    """Принимает voice_id или имя голоса из вашей библиотеки ElevenLabs."""
+    for v in eleven_voices():
+        if name_or_id in (v["voice_id"], v["name"]) or v["name"].lower().startswith(name_or_id.lower()):
+            return v["voice_id"]
+    return name_or_id
+
+
+def _eleven_one(text: str, voice_id: str, model: str, out: Path) -> list[Word]:
+    """ElevenLabs с таймингами каждого символа -> тайминги слов."""
+    import base64
+
+    import requests
+
+    r = requests.post(
+        f"{ELEVEN_API}/text-to-speech/{voice_id}/with-timestamps",
+        params={"output_format": "mp3_44100_128"},
+        headers=_eleven_headers(),
+        json={"text": text, "model_id": model},
+        timeout=120,
+    )
+    if r.status_code >= 400:
+        raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:300]}")
+    d = r.json()
+    out.write_bytes(base64.b64decode(d["audio_base64"]))
+    al = d.get("alignment") or d.get("normalized_alignment") or {}
+    words: list[Word] = []
+    cur, st, en = "", 0.0, 0.0
+    for ch, a, b in zip(al.get("characters", []), al.get("character_start_times_seconds", []),
+                        al.get("character_end_times_seconds", [])):
+        if ch.isspace():
+            if cur:
+                words.append(Word(cur, st, en))
+            cur = ""
+            continue
+        if not cur:
+            st = a
+        cur += ch
+        en = b
+    if cur:
+        words.append(Word(cur, st, en))
+    # для субтитров убираем знаки препинания по краям, как у edge-tts
+    return [Word(w.text.strip("«»\"'.,!?…:;—-()"), w.start, w.end) for w in words
+            if w.text.strip("«»\"'.,!?…:;—-()")]
+
+
 async def _tts_one(text: str, voice: str, rate: str, out: Path) -> list[Word]:
     import edge_tts
 
@@ -42,13 +104,14 @@ async def _tts_one(text: str, voice: str, rate: str, out: Path) -> list[Word]:
     return words
 
 
-def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 12) -> list[Word]:
+def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 12,
+               provider: str = "edge", model: str = "") -> list[Word]:
     """Синтез с повторами и кэшем: готовые фразы не озвучиваются заново."""
     import hashlib
     import json
     import time
 
-    key = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"{provider}|{model}|{voice}|{rate}|{text}".encode()).hexdigest()[:12]
     meta = out.with_suffix(".json")
     if out.exists() and meta.exists():
         d = json.loads(meta.read_text(encoding="utf-8"))
@@ -58,7 +121,10 @@ def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 12) -> 
         try:
             # сервис иногда молча не отвечает на конкретный запрос —
             # меняем его форму (хвостовые пробелы) и повторяем
-            words = asyncio.run(_tts_one(text + " " * (k % 3), voice, rate, out))
+            if provider == "elevenlabs":
+                words = _eleven_one(text, voice, model, out)
+            else:
+                words = asyncio.run(_tts_one(text + " " * (k % 3), voice, rate, out))
             meta.write_text(json.dumps({"key": key, "words": [w.__dict__ for w in words]},
                                        ensure_ascii=False), encoding="utf-8")
             return words
@@ -75,6 +141,12 @@ def tts_timeline(p: Project, work: Path) -> None:
     parts: list[Path] = []
     t = 0.0
     p.words = []
+    eleven = p.settings.tts == "elevenlabs"
+    if eleven:
+        if not p.settings.eleven_voice:
+            raise SystemExit("Укажите голос ElevenLabs: --eleven-voice <имя или voice_id>")
+        vid = eleven_voice_id(p.settings.eleven_voice)
+        print(f"  ElevenLabs: голос {vid}, модель {p.settings.eleven_model}")
     gap = work / "gap.mp3"
     silence(GAP, gap)
     for s in p.scenes:
@@ -86,7 +158,11 @@ def tts_timeline(p: Project, work: Path) -> None:
         else:
             f = work / f"voice_{s.index:03d}.mp3"
             print(f"  голос {s.index + 1}/{len(p.scenes)}: {s.text[:50]}")
-            ws = _tts_retry(s.text, s.voice or p.settings.voice, p.settings.rate, f)
+            if eleven:  # многоязычный голос сам читает и шведскую фразу
+                ws = _tts_retry(s.text, vid, "", f, tries=4, provider="elevenlabs",
+                                model=p.settings.eleven_model)
+            else:
+                ws = _tts_retry(s.text, s.voice or p.settings.voice, p.settings.rate, f)
             dur = media_duration(f)
             p.words += [Word(w.text, w.start + t, w.end + t) for w in ws]
             s.start = t

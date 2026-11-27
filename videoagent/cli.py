@@ -37,6 +37,8 @@ def cmd_plan(a) -> Path:
     pdir.mkdir(parents=True, exist_ok=True)
     w, h = FORMATS[a.format]
     st = Settings(width=w, height=h, fps=a.fps, voice=a.voice, rate=a.rate,
+                  tts="elevenlabs" if a.eleven_voice else "edge", eleven_voice=a.eleven_voice or "",
+                  eleven_model=a.eleven_model,
                   audio=str(Path(a.audio).resolve()) if a.audio else "",
                   max_shot=a.max_shot, sources=[s.strip() for s in a.sources.split(",") if s.strip()],
                   fit=a.fit, subtitles=not a.no_subs,
@@ -116,6 +118,8 @@ def main(argv: list[str] | None = None) -> None:
         sp.add_argument("--voice", default="ru-RU-DmitryNeural",
                         help="голос edge-tts (ru-RU-SvetlanaNeural, ru-RU-DmitryNeural, en-US-...)")
         sp.add_argument("--rate", default="+0%", help="скорость речи, напр. +10%%")
+        sp.add_argument("--eleven-voice", help="голос ElevenLabs (имя или voice_id); нужен ELEVENLABS_API_KEY")
+        sp.add_argument("--eleven-model", default="eleven_multilingual_v2", help="модель ElevenLabs")
         sp.add_argument("--audio", help="своя озвучка (mp3/wav) вместо синтеза")
         sp.add_argument("--no-voice", action="store_true", help="без озвучки")
         sp.add_argument("--sources", default="pexels,youtube",
@@ -141,6 +145,9 @@ def main(argv: list[str] | None = None) -> None:
     sp.add_argument("project"); common(sp); sp.set_defaults(fn=cmd_render)
     sp = sub.add_parser("make", help="plan + fetch + render")
     plan_args(sp); common(sp); fetch_args(sp); sp.set_defaults(fn=cmd_make)
+    sp = sub.add_parser("voices", help="список голосов ElevenLabs")
+    sp.set_defaults(fn=lambda a: [print(f"{v['voice_id']}  {v['name']}  {v.get('labels', {})}")
+                                  for v in __import__("videoagent.voice", fromlist=["x"]).eleven_voices()])
     sp = sub.add_parser("search", help="проверить поиск")
     sp.add_argument("query"); sp.add_argument("-s", "--source", default="youtube")
     sp.add_argument("-n", type=int, default=6)

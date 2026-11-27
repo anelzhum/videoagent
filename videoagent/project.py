@@ -58,6 +58,9 @@ class Settings:
     fps: int = 30
     voice: str = "ru-RU-DmitryNeural"
     rate: str = "+0%"
+    tts: str = "edge"           # edge (бесплатно) или elevenlabs
+    eleven_voice: str = ""      # voice_id или имя голоса ElevenLabs
+    eleven_model: str = "eleven_multilingual_v2"
     audio: str = ""             # своя озвучка вместо TTS
     music: str = ""
     music_volume: float = 0.12

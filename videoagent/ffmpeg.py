@@ -34,15 +34,23 @@ def has_video(path: Path) -> bool:
 
 
 def silence(seconds: float, out: Path) -> None:
-    run(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{seconds:.3f}",
+    run(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{seconds:.3f}",
          "-c:a", "libmp3lame", "-b:a", "96k", str(out)])
 
 
 def concat_audio(parts: list[Path], out: Path) -> None:
-    lst = out.with_suffix(".txt")
-    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
-    run(["-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "24000", "-ac", "1",
-         "-c:a", "libmp3lame", "-b:a", "128k", str(out)])
+    """Склейка кусков звука с разной частотой (TTS, тишина) в один mp3."""
+    args: list[str] = []
+    chains = []
+    for i, part in enumerate(parts):
+        args += ["-i", str(part)]
+        chains.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=mono[a{i}]")
+    graph = ";".join(chains) + ";" + "".join(f"[a{i}]" for i in range(len(parts))) + \
+        f"concat=n={len(parts)}:v=0:a=1[out]"
+    script = out.with_suffix(".filter")
+    script.write_text(graph, encoding="utf-8")
+    run([*args, "-filter_complex_script", str(script), "-map", "[out]",
+         "-c:a", "libmp3lame", "-b:a", "192k", str(out)])
 
 
 def check() -> None:
