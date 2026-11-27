@@ -171,8 +171,9 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
     total = p.total or p.scenes[-1].end
     final = pdir / "final.mp4"
     run([*inputs, "-filter_complex", graph, "-map", "[v]", *amap,
-         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
+         "-c:v", "libx264", "-profile:v", "main", "-level", "4.0", "-preset", "medium", "-crf", "23",
+         "-maxrate", "3000k", "-bufsize", "6000k", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "44100", "-t", f"{total:.3f}", "-movflags", "+faststart",
          str(final.resolve())], cwd=work)
     write_credits(p, pdir / "sources.txt")
     return final
