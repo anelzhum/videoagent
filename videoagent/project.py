@@ -41,6 +41,7 @@ class Scene:
     url: str = ""
     source_start: float | None = None
     fixed_duration: float | None = None
+    voice: str = ""             # свой голос для сцены, напр. sv-SE-MattiasNeural
     start: float = 0.0
     end: float = 0.0
     shots: list[Shot] = field(default_factory=list)

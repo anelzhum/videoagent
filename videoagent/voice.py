@@ -57,7 +57,7 @@ def tts_timeline(p: Project, work: Path) -> None:
         else:
             f = work / f"voice_{s.index:03d}.mp3"
             print(f"  голос {s.index + 1}/{len(p.scenes)}: {s.text[:50]}")
-            ws = asyncio.run(_tts_one(s.text, p.settings.voice, p.settings.rate, f))
+            ws = asyncio.run(_tts_one(s.text, s.voice or p.settings.voice, p.settings.rate, f))
             dur = media_duration(f)
             p.words += [Word(w.text, w.start + t, w.end + t) for w in ws]
             s.start = t

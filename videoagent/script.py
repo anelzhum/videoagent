@@ -9,6 +9,7 @@
     [с: 1:25]                        или [from: 85]     — с какой секунды брать
     [длит: 3]                        или [dur: 3]       — длительность сцены без озвучки
     [источник: youtube, pexels]      или [src: ...]     — где искать
+    [голос: sv-SE-MattiasNeural]     или [voice: ...]   — другой голос для этой фразы
 
 Текст в скобках не озвучивается и не попадает в субтитры.
 """
@@ -25,6 +26,7 @@ _KEYS = {
     "ссылка": "url", "url": "url", "link": "url",
     "с": "from", "from": "from", "start": "from", "старт": "from",
     "длит": "dur", "dur": "dur", "duration": "dur",
+    "голос": "voice", "voice": "voice",
     "источник": "src", "src": "src", "source": "src",
 }
 
@@ -61,9 +63,13 @@ def parse_script(text: str) -> tuple[str, list[Scene]]:
                 scene.source_start = parse_time(value)
             elif kind == "dur":
                 scene.fixed_duration = parse_time(value)
+            elif kind == "voice":
+                scene.voice = value
             elif kind == "src":
                 scene.sources = [s.strip().lower() for s in re.split(r"[,\s]+", value) if s.strip()]
-        scene.text = re.sub(r"\s+", " ", _DIRECTIVE.sub("", line)).strip()
+        text = _DIRECTIVE.sub("", line)
+        text = "".join(ch for ch in text if ord(ch) < 0x10000)  # эмодзи/флаги не озвучиваем
+        scene.text = re.sub(r"\s+", " ", text).strip()
         if scene.text or scene.url or scene.query:
             scenes.append(scene)
     return title or "video", scenes
