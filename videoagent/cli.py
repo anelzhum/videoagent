@@ -141,7 +141,8 @@ def main(argv: list[str] | None = None) -> None:
         sp.add_argument("--rate", default="+0%", help="скорость речи, напр. +10%%")
         sp.add_argument("--eleven-voice", help="голос ElevenLabs (имя или voice_id); нужен ELEVENLABS_API_KEY")
         sp.add_argument("--edge", action="store_true", help="бесплатный голос edge-tts вместо ElevenLabs")
-        sp.add_argument("--eleven-model", default="eleven_multilingual_v2", help="модель ElevenLabs")
+        sp.add_argument("--eleven-model", default="eleven_v3",
+                        help="модель ElevenLabs: eleven_v3 (лучшая), eleven_multilingual_v2, eleven_flash_v2_5")
         sp.add_argument("--audio", help="своя озвучка (mp3/wav) вместо синтеза")
         sp.add_argument("--no-voice", action="store_true", help="без озвучки")
         sp.add_argument("--sources", default="pexels,youtube",
