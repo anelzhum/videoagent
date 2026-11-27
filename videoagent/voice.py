@@ -44,7 +44,14 @@ def eleven_voices() -> list[dict]:
 
 def eleven_voice_id(name_or_id: str) -> str:
     """Принимает voice_id или имя голоса из вашей библиотеки ElevenLabs."""
-    for v in eleven_voices():
+    if re.fullmatch(r"[A-Za-z0-9]{20}", name_or_id):
+        return name_or_id  # уже voice_id
+    try:
+        voices = eleven_voices()
+    except Exception as e:
+        raise SystemExit(f"Не удалось получить список голосов ElevenLabs ({e}). "
+                         "Укажите voice_id или дайте ключу право voices_read.")
+    for v in voices:
         if name_or_id in (v["voice_id"], v["name"]) or v["name"].lower().startswith(name_or_id.lower()):
             return v["voice_id"]
     return name_or_id
