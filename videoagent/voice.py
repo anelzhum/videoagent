@@ -42,6 +42,19 @@ async def _tts_one(text: str, voice: str, rate: str, out: Path) -> list[Word]:
     return words
 
 
+def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 4) -> list[Word]:
+    import time
+    for k in range(tries):
+        try:
+            return asyncio.run(_tts_one(text, voice, rate, out))
+        except Exception as e:  # сеть/сервис иногда отвечают пусто — повторяем
+            if k == tries - 1:
+                raise
+            print(f"  ! синтез: {e.__class__.__name__}, повтор через {2 ** k} с")
+            time.sleep(2 ** k)
+    return []
+
+
 def tts_timeline(p: Project, work: Path) -> None:
     parts: list[Path] = []
     t = 0.0
@@ -57,7 +70,7 @@ def tts_timeline(p: Project, work: Path) -> None:
         else:
             f = work / f"voice_{s.index:03d}.mp3"
             print(f"  голос {s.index + 1}/{len(p.scenes)}: {s.text[:50]}")
-            ws = asyncio.run(_tts_one(s.text, s.voice or p.settings.voice, p.settings.rate, f))
+            ws = _tts_retry(s.text, s.voice or p.settings.voice, p.settings.rate, f)
             dur = media_duration(f)
             p.words += [Word(w.text, w.start + t, w.end + t) for w in ws]
             s.start = t
