@@ -42,7 +42,7 @@ async def _tts_one(text: str, voice: str, rate: str, out: Path) -> list[Word]:
     return words
 
 
-def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 4) -> list[Word]:
+def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 7) -> list[Word]:
     import time
     for k in range(tries):
         try:
@@ -50,8 +50,8 @@ def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 4) -> l
         except Exception as e:  # сеть/сервис иногда отвечают пусто — повторяем
             if k == tries - 1:
                 raise
-            print(f"  ! синтез: {e.__class__.__name__}, повтор через {2 ** k} с")
-            time.sleep(2 ** k)
+            print(f"  ! синтез: {e.__class__.__name__}, повтор через {min(2 ** (k + 1), 30)} с")
+            time.sleep(min(2 ** (k + 1), 30))
     return []
 
 
