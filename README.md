@@ -70,6 +70,8 @@ videoagent render projects/morning --music music.mp3
 Полезные флаги:
 
 - `-f vertical|horizontal|square` — 1080×1920 (по умолчанию), 1920×1080, 1080×1080
+- голоса ElevenLabs можно сохранить в `voices.json` (`"default"` — голос по умолчанию, сейчас Артур);
+  `--edge` — бесплатный голос вместо него
 - `--eleven-voice "Имя голоса"` — озвучка ElevenLabs (нужен `ELEVENLABS_API_KEY`; `videoagent voices` — список голосов)
 - `--audio voice.mp3` — своя озвучка вместо синтеза (с faster-whisper сцены привязываются к реальным словам)
 - `--no-voice` — без звука, длительность по скорости чтения

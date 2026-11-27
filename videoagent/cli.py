@@ -24,6 +24,26 @@ from .voice import build_timeline
 FORMATS = {"vertical": (1080, 1920), "horizontal": (1920, 1080), "square": (1080, 1080)}
 
 
+def _saved_voices() -> dict:
+    """voices.json рядом с проектом или в текущей папке: {"default": имя, "elevenlabs": {имя: id}}."""
+    import json
+    for d in (Path.cwd(), Path(__file__).resolve().parent.parent):
+        f = d / "voices.json"
+        if f.exists():
+            return json.loads(f.read_text(encoding="utf-8"))
+    return {}
+
+
+def _resolve_eleven(a) -> str:
+    saved = _saved_voices()
+    lib = saved.get("elevenlabs", {})
+    if a.eleven_voice:
+        return lib.get(a.eleven_voice, a.eleven_voice)
+    if a.edge or a.audio or a.no_voice:
+        return ""
+    return lib.get(saved.get("default", ""), "")
+
+
 def _pfile(pdir: Path) -> Path:
     return pdir / "project.json"
 
@@ -36,8 +56,9 @@ def cmd_plan(a) -> Path:
     pdir = Path(a.out or f"projects/{slug(title)}")
     pdir.mkdir(parents=True, exist_ok=True)
     w, h = FORMATS[a.format]
+    eleven = _resolve_eleven(a)
     st = Settings(width=w, height=h, fps=a.fps, voice=a.voice, rate=a.rate,
-                  tts="elevenlabs" if a.eleven_voice else "edge", eleven_voice=a.eleven_voice or "",
+                  tts="elevenlabs" if eleven else "edge", eleven_voice=eleven,
                   eleven_model=a.eleven_model,
                   audio=str(Path(a.audio).resolve()) if a.audio else "",
                   max_shot=a.max_shot, sources=[s.strip() for s in a.sources.split(",") if s.strip()],
@@ -48,7 +69,7 @@ def cmd_plan(a) -> Path:
     print(f"Сцен: {len(scenes)}. Подбираю поисковые запросы...")
     alts = assign_queries(title, scenes, use_claude=not a.no_claude)
     mode = "audio" if a.audio else ("none" if a.no_voice else "tts")
-    print({"audio": "Привязываю сцены к вашей озвучке...", "tts": "Озвучиваю (edge-tts)...",
+    print({"audio": "Привязываю сцены к вашей озвучке...", "tts": "Озвучиваю...",
            "none": "Без озвучки: тайминг по скорости чтения."}[mode])
     build_timeline(p, pdir, mode)
     split_into_shots(p)
@@ -119,6 +140,7 @@ def main(argv: list[str] | None = None) -> None:
                         help="голос edge-tts (ru-RU-SvetlanaNeural, ru-RU-DmitryNeural, en-US-...)")
         sp.add_argument("--rate", default="+0%", help="скорость речи, напр. +10%%")
         sp.add_argument("--eleven-voice", help="голос ElevenLabs (имя или voice_id); нужен ELEVENLABS_API_KEY")
+        sp.add_argument("--edge", action="store_true", help="бесплатный голос edge-tts вместо ElevenLabs")
         sp.add_argument("--eleven-model", default="eleven_multilingual_v2", help="модель ElevenLabs")
         sp.add_argument("--audio", help="своя озвучка (mp3/wav) вместо синтеза")
         sp.add_argument("--no-voice", action="store_true", help="без озвучки")
