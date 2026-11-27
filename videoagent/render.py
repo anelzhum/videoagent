@@ -9,6 +9,7 @@ from .ffmpeg import media_duration, run
 from .project import Project, Shot, Word
 
 FONT_FILE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 
 def _frames(t: float, fps: int) -> int:
@@ -31,6 +32,17 @@ def render_shot(p: Project, sh: Shot, text: str, out: Path) -> None:
     n = max(1, _frames(sh.end, fps) - _frames(sh.start, fps))
     enc = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
     src = Path(sh.file) if sh.file else None
+    if src and src.exists() and src.suffix.lower() in IMAGE_EXT:
+        # фото: плавный наезд камеры (Ken Burns)
+        zoom = f"zoompan=z='1+0.12*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={fps}"
+        pre = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2}"
+               if p.settings.fit != "blur" else
+               f"split[a][b];[a]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,"
+               f"crop={W * 2}:{H * 2},boxblur=40:4[bg];[b]scale={W * 2}:{H * 2}:"
+               f"force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+        run(["-i", str(src), "-frames:v", str(n), "-vf", f"{pre},{zoom},setsar=1,format=yuv420p",
+             *enc, str(out)])
+        return
     if src and src.exists():
         avail = media_duration(src) - sh.file_start
         loop = ["-stream_loop", "-1"] if avail < n / fps else []

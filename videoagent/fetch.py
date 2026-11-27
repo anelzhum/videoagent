@@ -103,6 +103,13 @@ def _download_ytdlp(url: str, out_base: Path, need: float, start: float | None, 
     return files[0], file_start, info
 
 
+FILE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".mp4", ".mov", ".webm", ".mkv"}
+
+
+def _is_file_url(url: str) -> bool:
+    return Path(url).is_file() or Path(url.split("?")[0]).suffix.lower() in FILE_EXT
+
+
 def _is_direct(c: dict) -> bool:
     return bool(c.get("media_url"))
 
@@ -124,8 +131,16 @@ def fetch_project(p: Project, clips: Path, redo: bool = False, cookies: str = ""
             need = sh.duration
             print(f"[{s.index + 1}.{k + 1}] {need:4.1f}s  «{s.text[:45]}»  -> {sh.url or sh.query}")
 
-            # 1) явная ссылка из сценария
-            if sh.url:
+            # 1) явная ссылка из сценария: прямая ссылка на фото/видеофайл или страница
+            if sh.url and _is_file_url(sh.url):
+                try:
+                    ext = Path(sh.url.split("?")[0]).suffix.lower()
+                    f = _download_direct(sh.url, clips / f"shot_{tag}{ext}")
+                    sh.file, sh.file_start, sh.origin = str(f), sh.source_start or 0.0, sh.url
+                    continue
+                except Exception as e:
+                    print(f"  ! не удалось скачать {sh.url}: {str(e)[:200]}")
+            elif sh.url:
                 try:
                     f, fs, _ = _download_ytdlp(sh.url, clips / f"shot_{tag}", need, sh.source_start,
                                                used_pages.get(sh.url, []), opts)
