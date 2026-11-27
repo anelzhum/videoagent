@@ -1,0 +1,155 @@
+"""videoagent — сценарий -> видеоряд -> готовый ролик.
+
+  videoagent plan   сценарий.txt -o projects/my   # разбивка, запросы, озвучка, таймлайн
+  videoagent fetch  projects/my                   # поиск и скачивание кадров
+  videoagent render projects/my                   # монтаж final.mp4
+  videoagent make   сценарий.txt -o projects/my   # всё сразу
+  videoagent search "night city" -s youtube       # проверить поиск
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from . import ffmpeg
+from .fetch import fetch_project, slug, split_into_shots
+from .project import Project, Settings
+from .queries import assign_queries
+from .render import render_project
+from .script import parse_script
+from .sources import search
+from .voice import build_timeline
+
+FORMATS = {"vertical": (1080, 1920), "horizontal": (1920, 1080), "square": (1080, 1080)}
+
+
+def _pfile(pdir: Path) -> Path:
+    return pdir / "project.json"
+
+
+def cmd_plan(a) -> Path:
+    text = Path(a.script).read_text(encoding="utf-8")
+    title, scenes = parse_script(text)
+    if not scenes:
+        sys.exit("В сценарии нет сцен.")
+    pdir = Path(a.out or f"projects/{slug(title)}")
+    pdir.mkdir(parents=True, exist_ok=True)
+    w, h = FORMATS[a.format]
+    st = Settings(width=w, height=h, fps=a.fps, voice=a.voice, rate=a.rate,
+                  audio=str(Path(a.audio).resolve()) if a.audio else "",
+                  max_shot=a.max_shot, sources=[s.strip() for s in a.sources.split(",") if s.strip()],
+                  fit=a.fit, subtitles=not a.no_subs,
+                  music=str(Path(a.music).resolve()) if a.music else "")
+    p = Project(title=title, settings=st, scenes=scenes)
+
+    print(f"Сцен: {len(scenes)}. Подбираю поисковые запросы...")
+    alts = assign_queries(title, scenes, use_claude=not a.no_claude)
+    mode = "audio" if a.audio else ("none" if a.no_voice else "tts")
+    print({"audio": "Привязываю сцены к вашей озвучке...", "tts": "Озвучиваю (edge-tts)...",
+           "none": "Без озвучки: тайминг по скорости чтения."}[mode])
+    build_timeline(p, pdir, mode)
+    split_into_shots(p)
+    for s in p.scenes:
+        if s.index in alts:
+            for sh in s.shots[1:]:  # разные кадры внутри сцены — разные запросы
+                i = s.shots.index(sh)
+                sh.query = alts[s.index][i % len(alts[s.index])]
+    p.save(_pfile(pdir))
+    print_plan(p)
+    print(f"\nПроект: {_pfile(pdir)}  (можно поправить query/url/source_start перед fetch)")
+    return pdir
+
+
+def print_plan(p: Project) -> None:
+    print(f"\n{'#':>3} {'время':>13}  {'кадров':>6}  запрос / ссылка  |  текст")
+    for s in p.scenes:
+        q = s.url or s.query
+        print(f"{s.index + 1:>3} {s.start:6.2f}–{s.end:6.2f}  {len(s.shots):>6}  {q[:32]:<32} | {s.text[:50]}")
+    print(f"Итого: {p.total:.1f} c")
+
+
+def cmd_fetch(a) -> None:
+    pdir = Path(a.project)
+    p = Project.load(_pfile(pdir))
+    split_into_shots(p)
+    try:
+        fetch_project(p, pdir / "clips", redo=a.redo, cookies=a.cookies, browser=a.cookies_from_browser)
+    finally:
+        p.save(_pfile(pdir))
+    miss = sum(1 for s in p.scenes for sh in s.shots if not sh.file)
+    total = sum(len(s.shots) for s in p.scenes)
+    print(f"\nСкачано {total - miss}/{total} кадров.")
+
+
+def cmd_render(a) -> None:
+    pdir = Path(a.project)
+    p = Project.load(_pfile(pdir))
+    out = render_project(p, pdir, music=a.music, subtitles=False if a.no_subs else None)
+    print(f"\nГотово: {out}  ({p.total:.1f} c)")
+
+
+def cmd_make(a) -> None:
+    pdir = cmd_plan(a)
+    a.project = str(pdir)
+    cmd_fetch(a)
+    cmd_render(a)
+
+
+def cmd_search(a) -> None:
+    w, h = FORMATS[a.format]
+    for c in search(a.source, a.query, w, h, a.n):
+        print(f"{c['source']:8} {c.get('duration', 0):>5}s  {c['url']}  {c.get('title', '')[:60]}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    ffmpeg.check()
+    ap = argparse.ArgumentParser(prog="videoagent", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def plan_args(sp):
+        sp.add_argument("script", help="файл сценария (.txt)")
+        sp.add_argument("-o", "--out", help="папка проекта")
+        sp.add_argument("-f", "--format", choices=FORMATS, default="vertical")
+        sp.add_argument("--fps", type=int, default=30)
+        sp.add_argument("--voice", default="ru-RU-DmitryNeural",
+                        help="голос edge-tts (ru-RU-SvetlanaNeural, ru-RU-DmitryNeural, en-US-...)")
+        sp.add_argument("--rate", default="+0%", help="скорость речи, напр. +10%%")
+        sp.add_argument("--audio", help="своя озвучка (mp3/wav) вместо синтеза")
+        sp.add_argument("--no-voice", action="store_true", help="без озвучки")
+        sp.add_argument("--sources", default="pexels,youtube",
+                        help="где искать: pexels,pixabay,youtube,shorts,local")
+        sp.add_argument("--max-shot", type=float, default=4.0, help="макс. длина одного кадра, сек")
+        sp.add_argument("--fit", choices=["crop", "blur"], default="crop")
+        sp.add_argument("--no-claude", action="store_true", help="не использовать Claude для запросов")
+
+    def common(sp):
+        sp.add_argument("--music", default="", help="фоновая музыка")
+        sp.add_argument("--no-subs", action="store_true", help="без субтитров")
+
+    def fetch_args(sp):
+        sp.add_argument("--redo", action="store_true", help="перекачать всё заново")
+        sp.add_argument("--cookies", default="", help="cookies.txt (Instagram/TikTok)")
+        sp.add_argument("--cookies-from-browser", default="", help="chrome / firefox / safari ...")
+
+    sp = sub.add_parser("plan", help="разбить сценарий, озвучить, построить таймлайн")
+    plan_args(sp); common(sp); sp.set_defaults(fn=cmd_plan)
+    sp = sub.add_parser("fetch", help="найти и скачать кадры")
+    sp.add_argument("project"); fetch_args(sp); sp.set_defaults(fn=cmd_fetch)
+    sp = sub.add_parser("render", help="смонтировать final.mp4")
+    sp.add_argument("project"); common(sp); sp.set_defaults(fn=cmd_render)
+    sp = sub.add_parser("make", help="plan + fetch + render")
+    plan_args(sp); common(sp); fetch_args(sp); sp.set_defaults(fn=cmd_make)
+    sp = sub.add_parser("search", help="проверить поиск")
+    sp.add_argument("query"); sp.add_argument("-s", "--source", default="youtube")
+    sp.add_argument("-n", type=int, default=6)
+    sp.add_argument("-f", "--format", choices=FORMATS, default="vertical")
+    sp.set_defaults(fn=cmd_search)
+
+    a = ap.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

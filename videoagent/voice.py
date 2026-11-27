@@ -1,0 +1,158 @@
+"""Озвучка и таймлайн: определяем, когда начинается и заканчивается каждая сцена.
+
+Три режима:
+1. TTS (edge-tts, бесплатно): каждая сцена озвучивается отдельно, длительность
+   известна точно, плюс тайминги слов для субтитров.
+2. Своя озвучка (--audio): если установлен faster-whisper — распознаём слова
+   и привязываем сцены к реальным словам; иначе делим по длине текста.
+3. Без звука: длительность по скорости чтения или [длит: N].
+"""
+from __future__ import annotations
+
+import asyncio
+import difflib
+import os
+import re
+from pathlib import Path
+
+from .ffmpeg import concat_audio, media_duration, silence
+from .project import Project, Word
+
+GAP = 0.25  # пауза между сценами при TTS
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^\wё]", "", w.lower().replace("ё", "е"))
+
+
+# ---------------------------------------------------------------- TTS
+async def _tts_one(text: str, voice: str, rate: str, out: Path) -> list[Word]:
+    import edge_tts
+
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary", proxy=proxy)
+    words: list[Word] = []
+    with out.open("wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                st = chunk["offset"] / 1e7
+                words.append(Word(chunk["text"], st, st + chunk["duration"] / 1e7))
+    return words
+
+
+def tts_timeline(p: Project, work: Path) -> None:
+    parts: list[Path] = []
+    t = 0.0
+    p.words = []
+    gap = work / "gap.mp3"
+    silence(GAP, gap)
+    for s in p.scenes:
+        if not s.text:
+            dur = s.fixed_duration or 2.0
+            f = work / f"voice_{s.index:03d}.mp3"
+            silence(dur, f)
+            s.start, s.end = t, t + dur
+        else:
+            f = work / f"voice_{s.index:03d}.mp3"
+            print(f"  голос {s.index + 1}/{len(p.scenes)}: {s.text[:50]}")
+            ws = asyncio.run(_tts_one(s.text, p.settings.voice, p.settings.rate, f))
+            dur = media_duration(f)
+            p.words += [Word(w.text, w.start + t, w.end + t) for w in ws]
+            s.start = t
+            s.end = t + max(dur, s.fixed_duration or 0)
+            if s.fixed_duration and s.fixed_duration > dur:
+                pad = work / f"pad_{s.index:03d}.mp3"
+                silence(s.fixed_duration - dur, pad)
+                parts += [f, pad]
+                f = None
+        if f:
+            parts.append(f)
+        parts.append(gap)
+        t = s.end + GAP
+        s.end = t  # картинка держится и на паузе
+    out = work / "voice.mp3"
+    concat_audio(parts, out)
+    p.voice_file = str(out)
+    p.total = media_duration(out)
+    p.scenes[-1].end = p.total
+
+
+# ---------------------------------------------------------- своя озвучка
+def _whisper_words(audio: Path) -> list[Word] | None:
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None
+    print("  распознаю озвучку (faster-whisper)...")
+    model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), compute_type="int8")
+    segs, _ = model.transcribe(str(audio), word_timestamps=True)
+    return [Word(w.word.strip(), w.start, w.end) for seg in segs for w in seg.words]
+
+
+def audio_timeline(p: Project, audio: Path) -> None:
+    total = media_duration(audio)
+    p.voice_file = str(audio)
+    p.total = total
+    heard = _whisper_words(audio)
+    script_words: list[tuple[int, str]] = [
+        (s.index, w) for s in p.scenes for w in s.text.split()
+    ]
+    starts: dict[int, float] = {}
+    if heard:
+        p.words = heard
+        a = [_norm(w) for _, w in script_words]
+        b = [_norm(w.text) for w in heard]
+        sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+        mapping: dict[int, int] = {}
+        for blk in sm.get_matching_blocks():
+            for k in range(blk.size):
+                mapping[blk.a + k] = blk.b + k
+        for i, (sc, _) in enumerate(script_words):
+            if sc not in starts and i in mapping:
+                starts[sc] = heard[mapping[i]].start
+    # сцены без совпадений — по пропорции длины текста
+    lengths = [max(len(s.text), 1) for s in p.scenes]
+    acc, prop = 0.0, {}
+    for s, ln in zip(p.scenes, lengths):
+        prop[s.index] = total * acc / sum(lengths)
+        acc += ln
+    for s in p.scenes:
+        s.start = starts.get(s.index, prop[s.index])
+    p.scenes[0].start = 0.0
+    for a_, b_ in zip(p.scenes, p.scenes[1:]):
+        b_.start = max(b_.start, a_.start + 0.5)
+        a_.end = b_.start
+    p.scenes[-1].end = total
+    if not heard:
+        # грубые тайминги слов для субтитров
+        p.words = []
+        for s in p.scenes:
+            ws = s.text.split()
+            step = s.duration / max(len(ws), 1)
+            p.words += [Word(w, s.start + i * step, s.start + (i + 1) * step) for i, w in enumerate(ws)]
+
+
+# ------------------------------------------------------------- без звука
+def silent_timeline(p: Project) -> None:
+    t = 0.0
+    p.words = []
+    for s in p.scenes:
+        ws = s.text.split()
+        dur = s.fixed_duration or max(1.5, len(ws) / p.settings.words_per_second)
+        step = dur / max(len(ws), 1)
+        p.words += [Word(w, t + i * step, t + (i + 1) * step) for i, w in enumerate(ws)]
+        s.start, s.end = t, t + dur
+        t += dur
+    p.total = t
+    p.voice_file = ""
+
+
+def build_timeline(p: Project, work: Path, mode: str) -> None:
+    if mode == "audio":
+        audio_timeline(p, Path(p.settings.audio))
+    elif mode == "tts":
+        tts_timeline(p, work)
+    else:
+        silent_timeline(p)
