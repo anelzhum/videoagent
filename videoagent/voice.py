@@ -42,16 +42,32 @@ async def _tts_one(text: str, voice: str, rate: str, out: Path) -> list[Word]:
     return words
 
 
-def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 7) -> list[Word]:
+def _tts_retry(text: str, voice: str, rate: str, out: Path, tries: int = 12) -> list[Word]:
+    """Синтез с повторами и кэшем: готовые фразы не озвучиваются заново."""
+    import hashlib
+    import json
     import time
+
+    key = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()[:12]
+    meta = out.with_suffix(".json")
+    if out.exists() and meta.exists():
+        d = json.loads(meta.read_text(encoding="utf-8"))
+        if d.get("key") == key:
+            return [Word(**w) for w in d["words"]]
     for k in range(tries):
         try:
-            return asyncio.run(_tts_one(text, voice, rate, out))
-        except Exception as e:  # сеть/сервис иногда отвечают пусто — повторяем
+            # сервис иногда молча не отвечает на конкретный запрос —
+            # меняем его форму (хвостовые пробелы) и повторяем
+            words = asyncio.run(_tts_one(text + " " * (k % 3), voice, rate, out))
+            meta.write_text(json.dumps({"key": key, "words": [w.__dict__ for w in words]},
+                                       ensure_ascii=False), encoding="utf-8")
+            return words
+        except Exception as e:
             if k == tries - 1:
                 raise
-            print(f"  ! синтез: {e.__class__.__name__}, повтор через {min(2 ** (k + 1), 30)} с")
-            time.sleep(min(2 ** (k + 1), 30))
+            wait = min(2 * (k + 1), 20)
+            print(f"  ! синтез: {e.__class__.__name__}, повтор {k + 2}/{tries} через {wait} с")
+            time.sleep(wait)
     return []
 
 
