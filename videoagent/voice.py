@@ -199,7 +199,13 @@ def _whisper_words(audio: Path) -> list[Word] | None:
         return None
     print("  распознаю озвучку (faster-whisper)...")
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), compute_type="int8")
-    segs, _ = model.transcribe(str(audio), word_timestamps=True)
+    import subprocess
+
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "16000",
+                          "-f", "s16le", "-"], capture_output=True).stdout
+    pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    segs, _ = model.transcribe(pcm, word_timestamps=True)
     return [Word(w.word.strip(), w.start, w.end) for seg in segs for w in seg.words]
 
 

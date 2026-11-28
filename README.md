@@ -83,6 +83,17 @@ videoagent render projects/morning --music music.mp3
 
 Результат: `final.mp4`, `project.json` (весь монтажный план), `sources.txt` (откуда каждый кадр).
 
+## Разбор референсов
+
+```bash
+videoagent analyze https://www.instagram.com/reel/XXXX/ --author arthur
+```
+
+Скачивает ролик и сохраняет в `style/arthur/videos/<id>/` расшифровку с таймингами, склейки и длину планов,
+темп речи, громкость, раскадровку и шаблон разбора. Общий стиль — `style/arthur/STYLE.md`,
+приёмы сценариев — `style/arthur/SCRIPTS.md`. Само видео в git не попадает.
+Для расшифровки нужен `pip install -e ".[whisper]"`.
+
 ## Как подбирается фрагмент
 
 - YouTube: берётся самый пересматриваемый момент ролика (heatmap), иначе — после вступления;

@@ -168,6 +168,13 @@ def main(argv: list[str] | None = None) -> None:
     sp.add_argument("project"); common(sp); sp.set_defaults(fn=cmd_render)
     sp = sub.add_parser("make", help="plan + fetch + render")
     plan_args(sp); common(sp); fetch_args(sp); sp.set_defaults(fn=cmd_make)
+    sp = sub.add_parser("analyze", help="разобрать референсный ролик (стиль, монтаж, речь)")
+    sp.add_argument("url", help="ссылка (Instagram/TikTok/YouTube) или файл")
+    sp.add_argument("--author", default="arthur", help="чей стиль собираем (папка style/<author>)")
+    sp.add_argument("--cookies", default="")
+    sp.add_argument("--cookies-from-browser", default="")
+    sp.set_defaults(fn=lambda a: __import__("videoagent.analyze", fromlist=["x"]).analyze(
+        a.url, Path.cwd(), a.author, a.cookies, a.cookies_from_browser))
     sp = sub.add_parser("voices", help="список голосов ElevenLabs")
     sp.set_defaults(fn=lambda a: [print(f"{v['voice_id']}  {v['name']}  {v.get('labels', {})}")
                                   for v in __import__("videoagent.voice", fromlist=["x"]).eleven_voices()])

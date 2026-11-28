@@ -5,3 +5,4 @@ projects/
 *.mp3
 .env
 kairat_*
+style/*/videos/*/media/
