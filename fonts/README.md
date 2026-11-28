@@ -9,7 +9,7 @@
 | DrukCyr-Super.ttf | Druk Cyr, Super | заголовки, ЗАГЛАВНЫМИ (как и Druk Wide) |
 | Extenda-40-Hecto-trial.ttf | Extenda 40 Hecto | **заголовки**; ⚠️ trial — цифры заменены значками, числа набирать другим шрифтом |
 | Extenda-80-Peta-trial.ttf | Extenda 70 Peta | **заголовки**; ⚠️ trial — цифры заменены значками |
-| Ouvality-Regular.ttf | Ouvality | **только строчные** акценты; **никогда не набирать капсом** |
+| Ouvality-Regular.ttf | Ouvality | акценты строчными, **имена/фамилии с заглавной** («Месси»); **никогда не набирать капсом** |
 | Montserrat-Black.ttf | Montserrat Black | **субтитры** (OFL — свободная лицензия) |
 | SoyuzGrotesk-Bold.otf | Soyuz Grotesk | **субтитры** |
 

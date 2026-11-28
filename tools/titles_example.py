@@ -3,7 +3,7 @@
   python3 tools/titles_example.py projects/<имя>/project.json projects/<имя>/titles.ass
 и вшей: ffmpeg -i final.mp4 -vf "subtitles=titles.ass:fontsdir=fonts" ... (интервалы под заголовками - в settings.subs_hide).
 title(lines, end, x, y, align, gap): строки [(размер, [(текст, время_слова, 'druk'|'ouv', 'w'|'y')])].
-Druk Wide - капсом; Ouvality ('ouv') - только строчными, акцент жёлтым. Слева x=0.10, сверху y>=0.16 (безопасная зона).
+Druk Wide - капсом; Ouvality ('ouv') - строчными, имена с заглавной, акцент жёлтым. Слева x=0.10, сверху y>=0.16 (безопасная зона).
 """
 import json, sys
 from PIL import ImageFont
@@ -43,7 +43,7 @@ def title(lines, end, x=0.10, y=0.2, align='left', gap=0.0):
         cy += eff * (1.0 + gap)
 D, O = 'druk', 'ouv'
 sc = {s['index']: s for s in p['scenes']}
-title([(96, [('ПОЧЕМУ', find('Почему'), D, 'w')]), (96, [('месси', find('Месси'), O, 'y')]),
+title([(96, [('ПОЧЕМУ', find('Почему'), D, 'w')]), (96, [('Месси', find('Месси'), O, 'y')]),
        (96, [('КРУЧЕ', find('круче'), D, 'w')]), (80, [('РОНАЛДУ?', find('Роналду'), D, 'w')])], sc[1]['start'], y=0.16, gap=0.12)
 title([(150, [('10', find('10'), D, 'y')]), (64, [('ЛЕТ', find('лет', 5.9), D, 'w')])], sc[3]['start'], align='center', y=0.33, gap=0.1)
 title([(130, [('$1000', find('1000'), D, 'y')]), (64, [('В', find('в', 10.5), D, 'w'), ('МЕСЯЦ', find('месяц'), D, 'w')])], sc[4]['start'], align='center', y=0.33, gap=0.1)
