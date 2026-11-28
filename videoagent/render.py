@@ -39,7 +39,8 @@ def _blur_boxes(vf: str, boxes: list[list[float]], W: int, H: int) -> str:
     for i, (x, y, w, h) in enumerate(boxes):
         bx, by = int(x * W) // 2 * 2, int(y * H) // 2 * 2
         bw, bh = max(int(w * W) // 2 * 2, 8), max(int(h * H) // 2 * 2, 8)
-        chain += (f";[b{i}]crop={bw}:{bh}:{bx}:{by},boxblur=20:3[k{i}];"
+        r = max(1, min(20, min(bw, bh) // 4 - 1))  # радиус не больше половины цветовой плоскости, иначе ffmpeg падает
+        chain += (f";[b{i}]crop={bw}:{bh}:{bx}:{by},boxblur={r}:3[k{i}];"
                   f"{cur}[k{i}]overlay={bx}:{by}[o{i}]")
         cur = f"[o{i}]"
     return chain + f";{cur}null"
