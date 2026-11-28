@@ -54,7 +54,8 @@ def render_shot(p: Project, sh: Shot, text: str, out: Path) -> None:
         return
     # заглушка: тёмный фон + текст сцены
     txt = out.with_suffix(".txt")
-    txt.write_text(_wrap(text or sh.query, 22 if H > W else 40), encoding="utf-8")
+    txt.write_text(_wrap((text or sh.query).replace("—", "-").replace("–", "-"), 22 if H > W else 40),
+                   encoding="utf-8")
     run(["-f", "lavfi", "-i", f"color=c=0x15171c:s={W}x{H}:r={fps}", "-frames:v", str(n),
          "-vf", f"drawtext=fontfile={FONT_FILE}:textfile={txt.name}:fontcolor=white@0.85:"
                 f"fontsize={int(min(W, H) * 0.06)}:line_spacing=12:x=(w-tw)/2:y=(h-th)/2",
@@ -125,6 +126,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for st, en, txt in _chunks(p.words, starts, 1 if vertical else 6):
         txt = txt.replace("{", "(").replace("}", ")")
         # субтитры строчными (правило владельца): капс — только для заголовков Druk/Extenda
+        txt = txt.replace("—", "-").replace("–", "-")  # на видео — обычный дефис (правило владельца)
         anim = "{\\fscx92\\fscy92\\t(0,80,\\fscx100\\fscy100)}" if vertical else "{\\fad(60,60)}"
         lines.append(f"Dialogue: 0,{_ts(st)},{_ts(en)},Main,,0,0,0,,{anim}{txt}")
     out.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")

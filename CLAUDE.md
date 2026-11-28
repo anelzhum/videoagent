@@ -10,7 +10,23 @@
   Ключ ElevenLabs хранится в секретах окружения (прокси подставляет его сам), в коде — `ELEVENLABS_API_KEY=proxy-injected`.
 - Не переозвучивай готовый ролик без прямой просьбы (озвучка тратит кредиты).
 - Фото реальных людей из интернета в ролики не ставь — их даёт владелец (см. STYLE.md, «Картинки»).
-- Имена и цифры в сценарии и титрах сверяй по источникам.
+- Имена и цифры в сценарии и титрах сверяй по источникам (имена футболистов — обязательно).
+- В тексте на видео — обычный дефис «-», не длинное тире «—» (рендер заменяет сам).
+- Не используй сторонние сайты-загрузчики (savefrom и подобные) — только yt-dlp.
+
+## Mac владельца (если сессия подключена к его компьютеру)
+Владелец держит свои правила в `~/video-projects/CLAUDE.md`. Там установлено:
+
+| инструмент | для чего | запуск |
+|---|---|---|
+| yt-dlp (+ Deno) | скачивание YouTube/TikTok/Instagram | `yt-dlp "<ссылка>"`, для Instagram/TikTok — `--cookies-from-browser chrome` |
+| whisper.cpp | расшифровка | `whisper-cli -m ~/video-projects/models/ggml-large-v3-turbo.bin -l ru -f audio.wav -osrt` (звук сначала в WAV 16 кГц: `ffmpeg -i in.mp4 -ar 16000 -ac 1 audio.wav`) |
+| FFmpeg | нарезка, склейка, звук | `ffmpeg ...` |
+| HyperFrames | анимированные HTML-ролики, титры | `npx hyperframes init / preview / render` (проект `hyperframes-project`) |
+| Remotion | видео на React, субтитры, моушн | `npx remotion studio / render` (проект `remotion-project`) |
+
+- Скачанное — в `~/video-projects/downloads`. Модель Whisper уже лежит, заново не качать.
+- На Mac скачивание из Instagram/YouTube работает с cookies браузера — используй его, когда облако блокируют.
 
 ## Когда владелец присылает ссылку на ролик Артура
 1. `videoagent analyze <ссылка> --author arthur` — скачает, посчитает склейки, темп речи, громкость,
