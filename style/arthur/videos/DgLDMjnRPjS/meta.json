@@ -1,0 +1,53 @@
+{
+  "url": "https://www.instagram.com/reel/DgLDMjnRPjS/",
+  "duration": 56.13,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "cuts": [
+    9.93,
+    20.97,
+    23.53,
+    26.47,
+    28.63,
+    36.13,
+    39.6,
+    41.67,
+    42.73,
+    46.9,
+    48.17
+  ],
+  "n_shots": 12,
+  "shot_lengths": [
+    9.93,
+    11.03,
+    2.57,
+    2.93,
+    2.17,
+    7.5,
+    3.47,
+    2.07,
+    1.07,
+    4.17,
+    1.27,
+    7.97
+  ],
+  "avg_shot": 4.68,
+  "cuts_per_min": 11.8,
+  "lufs": "-14.0",
+  "language": "ru",
+  "words": 139,
+  "wpm": 158.0,
+  "first_words_at": 0.0,
+  "source": {
+    "title": "Video by archibaaall",
+    "description": "Пеп Гвардиола, о ситуации Роналду с Португалией😔🇵🇹",
+    "uploader": "Artur Askaruly",
+    "upload_date": "20261125",
+    "duration": null,
+    "view_count": null,
+    "like_count": 11072,
+    "comment_count": 134,
+    "webpage_url": "https://www.instagram.com/reel/DgLDMjnRPjS/"
+  }
+}
