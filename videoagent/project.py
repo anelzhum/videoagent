@@ -65,7 +65,8 @@ class Settings:
     audio: str = ""             # своя озвучка вместо TTS
     music: str = ""
     music_volume: float = 0.12  # устарело, оставлено для старых project.json
-    music_db: float = -18.0     # музыка после выравнивания до −14 LUFS: на 18 дБ тише (≈ −32 LUFS)
+    music_db: float = -7.0      # музыка после выравнивания до −14 LUFS: на 7 дБ тише голоса (владелец: громче, 2026-11-28)
+    tail: float = 1.5           # секунд после последнего слова: ролик не обрывается (правило владельца)
     max_shot: float = 4.0       # длинные сцены режем на несколько кадров
     sources: list[str] = field(default_factory=lambda: ["pexels", "youtube"])
     subtitles: bool = True

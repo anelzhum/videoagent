@@ -159,6 +159,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | None = None) -> Path:
     work = pdir / "render"
     work.mkdir(parents=True, exist_ok=True)
+    # хвост после последнего слова (правило владельца): последний кадр тянется, музыка затухает
+    total = p.total or p.scenes[-1].end
+    if p.words:
+        total = max(total, p.words[-1].end + p.settings.tail)
+    last = p.scenes[-1]
+    if last.shots and last.shots[-1].end < total:
+        last.shots[-1].end = total
+    last.end = max(last.end, total)
     parts: list[Path] = []
     for s in p.scenes:
         for k, sh in enumerate(s.shots):
@@ -183,28 +191,27 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
     idx = 1
     if p.voice_file:
         inputs += ["-i", str(Path(p.voice_file).resolve())]
-        voice = f"[{idx}:a]"
+        # голос выравниваем и дополняем тишиной до конца ролика - звук не короче видео
+        voice = f"[{idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,loudnorm=I=-14:TP=-2,apad=whole_dur={total + 1:.2f}"
         idx += 1
     else:
         voice = ""
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
-        total_ = p.total or p.scenes[-1].end
-        # треки разной громкости: сначала выравниваем до −14 LUFS, потом опускаем под голос
-        m = (f"[{idx}:a]loudnorm=I=-14:TP=-2,volume={p.settings.music_db}dB,"
-             f"afade=t=out:st={max(total_ - 1.5, 0):.2f}:d=1.5")
+        # треки разной громкости: сначала выравниваем до −14 LUFS, потом опускаем под голос; в конце затухание 2 с
+        m = (f"[{idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:{total + 2:.2f},"
+             f"loudnorm=I=-14:TP=-2,volume={p.settings.music_db}dB,afade=t=out:st={max(total - 2, 0):.2f}:d=2")
         if voice:
-            achain = (f"{voice}asplit[va][vk];{m}[mu];[mu][vk]sidechaincompress=threshold=0.03:"
-                      f"ratio=6:attack=20:release=400[md];[va][md]amix=inputs=2:duration=first:"
+            achain = (f"{voice},asplit[va][vk];{m}[mu];[mu][vk]sidechaincompress=threshold=0.03:"
+                      f"ratio=5:attack=15:release=350[md];[va][md]amix=inputs=2:duration=longest:"
                       f"normalize=0,loudnorm=I=-14:TP=-1.5[a]")  # итог −14 LUFS, как у Артура
         else:
             achain = f"{m}[a]"
         amap = ["-map", "[a]"]
     elif voice:
-        achain = f"{voice}loudnorm=I=-14:TP=-1.5[a]"
+        achain = f"{voice},loudnorm=I=-14:TP=-1.5[a]"
         amap = ["-map", "[a]"]
     graph = ";".join(x for x in (vchain, achain) if x)
-    total = p.total or p.scenes[-1].end
     final = pdir / "final.mp4"
     run([*inputs, "-filter_complex", graph, "-map", "[v]", *amap,
          "-c:v", "libx264", "-profile:v", "main", "-level", "4.0", "-preset", "medium", "-crf", "23",

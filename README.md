@@ -113,3 +113,8 @@ videoagent analyze https://www.instagram.com/reel/XXXX/ --author arthur
 TikTok, Instagram и YouTube — чужой контент. Для публикации используйте свои материалы,
 стоки (Pexels/Pixabay бесплатны для коммерческого использования) или ролики с разрешением авторов.
 `sources.txt` помогает проверить и указать источники.
+
+## Стандарт монтажа
+
+Все правила владельца для роликов Артура — `style/arthur/STANDARD.md`.
+Вспомогательные скрипты — `tools/` (`segments.py`, `titles_example.py`).
