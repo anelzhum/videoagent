@@ -3,14 +3,14 @@
 ⚠️ Коммерческие и пробные шрифты. Хранятся только потому, что репозиторий **приватный**.
 Не делать репозиторий публичным и не раздавать файлы.
 
-| файл | семейство (для ASS/fontconfig) | роль в стиле Артура |
+| файл | семейство (для ASS/fontconfig) | правило владельца (2026-11-28) |
 |---|---|---|
-| DrukWideCyr-Bold.otf | Druk Wide Cyr, Bold | **основной**: субтитры, заголовки, факты — капсом |
-| DrukCyr-Super.ttf | Druk Cyr, Super | узкий жирный: крупные заголовки и цифры в хуке (уточнить) |
-| Ouvality-Regular.ttf | Ouvality | каллиграфия: акцентные слова («*Баку*», «*Удивят*»), жёлтым |
-| Montserrat-Black.ttf | Montserrat Black | запасной гротеск (OFL — свободная лицензия) |
-| SoyuzGrotesk-Bold.otf | Soyuz Grotesk | гротеск с необычной строчной «т»; роль уточнить |
-| Extenda-40-Hecto-trial.ttf | Extenda 40 Hecto | ⚠️ trial: **цифры заменены значками** — только для букв |
-| Extenda-80-Peta-trial.ttf | Extenda 70 Peta | ⚠️ trial: **цифры заменены значками** — только для букв |
+| DrukWideCyr-Bold.otf | Druk Wide Cyr, Bold | **заголовки — ВСЕ ЗАГЛАВНЫЕ**; в субтитрах — мельче и **строчными** |
+| DrukCyr-Super.ttf | Druk Cyr, Super | заголовки, ЗАГЛАВНЫМИ (как и Druk Wide) |
+| Extenda-40-Hecto-trial.ttf | Extenda 40 Hecto | **заголовки**; ⚠️ trial — цифры заменены значками, числа набирать другим шрифтом |
+| Extenda-80-Peta-trial.ttf | Extenda 70 Peta | **заголовки**; ⚠️ trial — цифры заменены значками |
+| Ouvality-Regular.ttf | Ouvality | **только строчные** акценты; **никогда не набирать капсом** |
+| Montserrat-Black.ttf | Montserrat Black | **субтитры** (OFL — свободная лицензия) |
+| SoyuzGrotesk-Bold.otf | Soyuz Grotesk | **субтитры** |
 
-Рендер (`videoagent/render.py`) берёт отсюда шрифты автоматически (`fontsdir`), субтитры — Druk Wide Cyr.
+Рендер (`videoagent/render.py`) берёт отсюда шрифты автоматически (`fontsdir`), субтитры по умолчанию — Druk Wide Cyr строчными (`--sub-font montserrat|soyuz` — другие).

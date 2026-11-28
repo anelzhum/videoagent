@@ -21,6 +21,7 @@ from .script import parse_script
 from .sources import search
 from .voice import build_timeline
 
+SUB_FONTS = {"druk": "auto", "montserrat": "Montserrat Black", "soyuz": "Soyuz Grotesk"}
 FORMATS = {"vertical": (1080, 1920), "horizontal": (1920, 1080), "square": (1080, 1080)}
 
 
@@ -62,7 +63,7 @@ def cmd_plan(a) -> Path:
                   eleven_model=a.eleven_model,
                   audio=str(Path(a.audio).resolve()) if a.audio else "",
                   max_shot=a.max_shot, sources=[s.strip() for s in a.sources.split(",") if s.strip()],
-                  fit=a.fit, subtitles=not a.no_subs,
+                  fit=a.fit, subtitles=not a.no_subs, font=SUB_FONTS[a.sub_font],
                   music=str(Path(a.music).resolve()) if a.music else "")
     p = Project(title=title, settings=st, scenes=scenes)
 
@@ -149,6 +150,8 @@ def main(argv: list[str] | None = None) -> None:
                         help="где искать: pexels,pixabay,youtube,shorts,local")
         sp.add_argument("--max-shot", type=float, default=4.0, help="макс. длина одного кадра, сек")
         sp.add_argument("--fit", choices=["crop", "blur"], default="crop")
+        sp.add_argument("--sub-font", choices=list(SUB_FONTS), default="druk",
+                        help="шрифт субтитров (всегда строчными): druk, montserrat, soyuz")
         sp.add_argument("--no-claude", action="store_true", help="не использовать Claude для запросов")
 
     def common(sp):

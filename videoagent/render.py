@@ -103,8 +103,8 @@ def write_ass(p: Project, out: Path) -> None:
     W, H = p.settings.width, p.settings.height
     vertical = H > W
     font = MAIN_FONT if p.settings.font in ("", "DejaVu Sans", "auto") else p.settings.font
-    # вертикаль — как у Артура: одно слово, ≈40 px при ширине 1080, y ≈ 0.8, лёгкая тень без обводки
-    size = p.settings.font_size or (int(W * 0.04) if vertical else int(H * 0.058))
+    # вертикаль — как у Артура: одно слово строчными, мельче заголовков, y ≈ 0.8, лёгкая тень без обводки
+    size = p.settings.font_size or (int(W * 0.036) if vertical else int(H * 0.058))
     margin_v = int(H * (0.2 if vertical else 0.07))
     outline, shadow = (0, 3) if vertical else (max(3, size // 14), 2)
     head = f"""[Script Info]
@@ -124,8 +124,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     starts = [s.start for s in p.scenes]
     for st, en, txt in _chunks(p.words, starts, 1 if vertical else 6):
         txt = txt.replace("{", "(").replace("}", ")")
-        if vertical:
-            txt = txt.upper()
+        # субтитры строчными (правило владельца): капс — только для заголовков Druk/Extenda
         anim = "{\\fscx92\\fscy92\\t(0,80,\\fscx100\\fscy100)}" if vertical else "{\\fad(60,60)}"
         lines.append(f"Dialogue: 0,{_ts(st)},{_ts(en)},Main,,0,0,0,,{anim}{txt}")
     out.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
