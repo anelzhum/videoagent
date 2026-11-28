@@ -58,9 +58,10 @@ def eleven_voice_id(name_or_id: str) -> str:
 
 
 def _eleven_settings(model: str) -> dict:
-    """Живее, чем по умолчанию. У v3 стабильность — только 0.0 / 0.5 / 1.0 (Creative / Natural / Robust)."""
+    """Живее, чем по умолчанию. У v3 стабильность — только 0.0 / 0.5 / 1.0 (Creative / Natural / Robust).
+    Правило владельца (2026-11-28): v3, режим Creative, similarity ≈ 90%."""
     if model == "eleven_v3":
-        return {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": True}
+        return {"stability": 0.0, "similarity_boost": 0.9, "use_speaker_boost": True}
     return {"stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}
 
 
