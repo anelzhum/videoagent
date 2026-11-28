@@ -64,7 +64,7 @@ def cmd_plan(a) -> Path:
                   audio=str(Path(a.audio).resolve()) if a.audio else "",
                   max_shot=a.max_shot, sources=[s.strip() for s in a.sources.split(",") if s.strip()],
                   fit=a.fit, subtitles=not a.no_subs, font=SUB_FONTS[a.sub_font],
-                  music=str(Path(a.music).resolve()) if a.music else "")
+                  music=a.music or "")
     p = Project(title=title, settings=st, scenes=scenes)
 
     print(f"Сцен: {len(scenes)}. Подбираю поисковые запросы...")
@@ -155,7 +155,8 @@ def main(argv: list[str] | None = None) -> None:
         sp.add_argument("--no-claude", action="store_true", help="не использовать Claude для запросов")
 
     def common(sp):
-        sp.add_argument("--music", default="", help="фоновая музыка")
+        sp.add_argument("--music", default="",
+                        help="фоновая музыка: настроение из music/ (calm), music/<настроение>/<трек> или файл")
         sp.add_argument("--no-subs", action="store_true", help="без субтитров")
 
     def fetch_args(sp):

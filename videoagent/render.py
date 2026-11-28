@@ -148,7 +148,8 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
     run(["-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", "video.mp4"], cwd=work)
 
     subs = p.settings.subtitles if subtitles is None else subtitles
-    music = music or p.settings.music
+    from .music import resolve as resolve_music
+    music = resolve_music(music or p.settings.music, p.title)
     inputs = ["-i", "video.mp4"]
     vchain = "[0:v]null[v]"
     if subs and p.words:
@@ -165,16 +166,19 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
         voice = ""
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
-        m = f"[{idx}:a]volume={p.settings.music_volume}"
+        total_ = p.total or p.scenes[-1].end
+        # треки разной громкости: сначала выравниваем до −14 LUFS, потом опускаем под голос
+        m = (f"[{idx}:a]loudnorm=I=-14:TP=-2,volume={p.settings.music_db}dB,"
+             f"afade=t=out:st={max(total_ - 1.5, 0):.2f}:d=1.5")
         if voice:
             achain = (f"{voice}asplit[va][vk];{m}[mu];[mu][vk]sidechaincompress=threshold=0.03:"
                       f"ratio=6:attack=20:release=400[md];[va][md]amix=inputs=2:duration=first:"
-                      f"normalize=0[a]")
+                      f"normalize=0,loudnorm=I=-14:TP=-1.5[a]")  # итог −14 LUFS, как у Артура
         else:
             achain = f"{m}[a]"
         amap = ["-map", "[a]"]
     elif voice:
-        achain = f"{voice}anull[a]"
+        achain = f"{voice}loudnorm=I=-14:TP=-1.5[a]"
         amap = ["-map", "[a]"]
     graph = ";".join(x for x in (vchain, achain) if x)
     total = p.total or p.scenes[-1].end

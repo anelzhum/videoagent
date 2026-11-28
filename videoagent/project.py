@@ -63,7 +63,8 @@ class Settings:
     eleven_model: str = "eleven_v3"   # самая выразительная модель
     audio: str = ""             # своя озвучка вместо TTS
     music: str = ""
-    music_volume: float = 0.12
+    music_volume: float = 0.12  # устарело, оставлено для старых project.json
+    music_db: float = -18.0     # музыка после выравнивания до −14 LUFS: на 18 дБ тише (≈ −32 LUFS)
     max_shot: float = 4.0       # длинные сцены режем на несколько кадров
     sources: list[str] = field(default_factory=lambda: ["pexels", "youtube"])
     subtitles: bool = True
