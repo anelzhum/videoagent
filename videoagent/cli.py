@@ -42,7 +42,8 @@ def _resolve_eleven(a) -> str:
         return lib.get(a.eleven_voice, a.eleven_voice)
     if a.edge or a.audio or a.no_voice:
         return ""
-    return lib.get(saved.get("default", ""), "")
+    name = saved.get("by_language", {}).get(getattr(a, "lang", "ru")) or saved.get("default", "")
+    return lib.get(name, "")
 
 
 def _pfile(pdir: Path) -> Path:
@@ -141,6 +142,8 @@ def main(argv: list[str] | None = None) -> None:
                         help="голос edge-tts (ru-RU-SvetlanaNeural, ru-RU-DmitryNeural, en-US-...)")
         sp.add_argument("--rate", default="+0%", help="скорость речи, напр. +10%%")
         sp.add_argument("--eleven-voice", help="голос ElevenLabs (имя или voice_id); нужен ELEVENLABS_API_KEY")
+        sp.add_argument("--lang", choices=["ru", "kk"], default="ru",
+                        help="язык ролика: ru — голос «Артур рус», kk — «Артур каз» (voices.json)")
         sp.add_argument("--edge", action="store_true", help="бесплатный голос edge-tts вместо ElevenLabs")
         sp.add_argument("--eleven-model", default="eleven_v3",
                         help="модель ElevenLabs: eleven_v3 (лучшая), eleven_multilingual_v2, eleven_flash_v2_5")

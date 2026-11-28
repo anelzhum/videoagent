@@ -71,7 +71,7 @@ def _eleven_full(p: Project, vid: str, work: Path) -> None:
     import requests
 
     model = p.settings.eleven_model
-    texts = [s.text for s in p.scenes]
+    texts = [s.text for s in p.scenes]  # сцены без текста получают нулевую длину, [длит:] игнорируется
     full, offsets = "", []
     for t in texts:
         offsets.append(len(full))
@@ -222,8 +222,7 @@ def tts_timeline(p: Project, work: Path) -> None:
             raise SystemExit("Укажите голос ElevenLabs: --eleven-voice <имя или voice_id>")
         vid = eleven_voice_id(p.settings.eleven_voice)
         print(f"  ElevenLabs: голос {vid}, модель {p.settings.eleven_model}")
-        if all(s.text for s in p.scenes) and not any(s.fixed_duration for s in p.scenes):
-            return _eleven_full(p, vid, work)
+        return _eleven_full(p, vid, work)  # всегда полным текстом (правило владельца)
     gap = work / "gap.mp3"
     silence(GAP, gap)
     for s in p.scenes:

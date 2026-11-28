@@ -1,6 +1,12 @@
 {
-  "default": "Артур",
+  "default": "Артур рус",
+  "by_language": {
+    "ru": "Артур рус",
+    "kk": "Артур каз"
+  },
   "elevenlabs": {
+    "Артур рус": "dXGyQjVRPX7T4cyVz1sC",
+    "Артур каз": "qZv2xVvNocn8XLU1WCSE",
     "Артур": "dXGyQjVRPX7T4cyVz1sC"
   }
 }
