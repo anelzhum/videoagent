@@ -68,7 +68,7 @@ class Settings:
     sources: list[str] = field(default_factory=lambda: ["pexels", "youtube"])
     subtitles: bool = True
     fit: str = "crop"           # crop — заполнить кадр; blur — вписать на размытом фоне
-    font: str = "DejaVu Sans"
+    font: str = "auto"          # auto = Druk Wide Cyr из fonts/, иначе DejaVu Sans
     font_size: int = 0          # 0 = авто
     words_per_second: float = 2.6  # если нет озвучки
     max_source_minutes: float = 30.0

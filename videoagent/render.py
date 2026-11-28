@@ -8,7 +8,10 @@ from pathlib import Path
 from .ffmpeg import media_duration, run
 from .project import Project, Shot, Word
 
-FONT_FILE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONTS_DIR = Path(__file__).resolve().parent.parent / "fonts"   # шрифты владельца (приватный репозиторий)
+_DRUK = FONTS_DIR / "DrukWideCyr-Bold.otf"
+FONT_FILE = str(_DRUK) if _DRUK.exists() else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+MAIN_FONT = "Druk Wide Cyr" if _DRUK.exists() else "DejaVu Sans"   # стиль Артура: Druk Wide капсом
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
 
@@ -99,8 +102,11 @@ def _chunks(words: list[Word], scene_starts: list[float], max_words: int) -> lis
 def write_ass(p: Project, out: Path) -> None:
     W, H = p.settings.width, p.settings.height
     vertical = H > W
-    size = p.settings.font_size or int(H * (0.042 if vertical else 0.058))
-    margin_v = int(H * (0.27 if vertical else 0.07))
+    font = MAIN_FONT if p.settings.font in ("", "DejaVu Sans", "auto") else p.settings.font
+    # вертикаль — как у Артура: одно слово, ≈40 px при ширине 1080, y ≈ 0.8, лёгкая тень без обводки
+    size = p.settings.font_size or (int(W * 0.04) if vertical else int(H * 0.058))
+    margin_v = int(H * (0.2 if vertical else 0.07))
+    outline, shadow = (0, 3) if vertical else (max(3, size // 14), 2)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -109,18 +115,19 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Main,{p.settings.font},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{max(3, size // 14)},2,2,{int(W * 0.08)},{int(W * 0.08)},{margin_v},1
+Style: Main,{font},{size},&H00FFFFFF,&H0000E5FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{outline},{shadow},2,{int(W * 0.08)},{int(W * 0.08)},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     starts = [s.start for s in p.scenes]
-    for st, en, txt in _chunks(p.words, starts, 3 if vertical else 6):
+    for st, en, txt in _chunks(p.words, starts, 1 if vertical else 6):
         txt = txt.replace("{", "(").replace("}", ")")
         if vertical:
             txt = txt.upper()
-        lines.append(f"Dialogue: 0,{_ts(st)},{_ts(en)},Main,,0,0,0,,{{\\fad(60,60)}}{txt}")
+        anim = "{\\fscx92\\fscy92\\t(0,80,\\fscx100\\fscy100)}" if vertical else "{\\fad(60,60)}"
+        lines.append(f"Dialogue: 0,{_ts(st)},{_ts(en)},Main,,0,0,0,,{anim}{txt}")
     out.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -145,7 +152,8 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
     vchain = "[0:v]null[v]"
     if subs and p.words:
         write_ass(p, work / "subs.ass")
-        vchain = "[0:v]subtitles=subs.ass[v]"
+        fd = f":fontsdir={FONTS_DIR}" if FONTS_DIR.is_dir() else ""
+        vchain = f"[0:v]subtitles=subs.ass{fd}[v]"
     achain, amap = "", []
     idx = 1
     if p.voice_file:
