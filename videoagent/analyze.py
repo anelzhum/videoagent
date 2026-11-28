@@ -61,6 +61,8 @@ def download(url: str, dest: Path, cookies: str = "", browser: str = "") -> Path
     opts = {"quiet": True, "no_warnings": True, "noplaylist": True,
             "format": "bv*[height<=1920]+ba/b", "merge_output_format": "mp4",
             "outtmpl": str(dest / "source.%(ext)s")}
+    from .fetch import default_cookies
+    cookies = cookies or default_cookies()
     if cookies:
         opts["cookiefile"] = cookies
     if browser:

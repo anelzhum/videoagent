@@ -61,6 +61,21 @@ def _download_direct(url: str, out: Path) -> Path:
     return out
 
 
+YT_COOKIES = Path(__file__).resolve().parent.parent / "secrets" / "youtube_cookies.txt"
+
+
+def default_cookies() -> str:
+    """cookies отдельного YouTube-аккаунта владельца (secrets/youtube_cookies.txt, вне git), если есть.
+    yt-dlp дописывает в cookie-файл, поэтому работаем с копией."""
+    if not YT_COOKIES.exists():
+        return ""
+    import shutil
+    import tempfile
+    tmp = Path(tempfile.gettempdir()) / "videoagent_yt_cookies.txt"
+    shutil.copy(YT_COOKIES, tmp)
+    return str(tmp)
+
+
 def _ydl_opts(p: Project, cookies: str, browser: str) -> dict:
     h = max(p.settings.width, p.settings.height)
     opts = {
@@ -68,6 +83,7 @@ def _ydl_opts(p: Project, cookies: str, browser: str) -> dict:
         "format": f"bv*[height<={h}][ext=mp4]/bv*[height<={h}]/b[height<={h}]/bv*/b",
         "retries": 3,
     }
+    cookies = cookies or default_cookies()
     if cookies:
         opts["cookiefile"] = cookies
     if browser:

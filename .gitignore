@@ -6,3 +6,4 @@ projects/
 .env
 kairat_*
 style/*/videos/*/media/
+secrets/
