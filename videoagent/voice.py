@@ -57,6 +57,74 @@ def eleven_voice_id(name_or_id: str) -> str:
     return name_or_id
 
 
+def _eleven_settings(model: str) -> dict:
+    """Живее, чем по умолчанию. У v3 стабильность — только 0.0 / 0.5 / 1.0 (Creative / Natural / Robust)."""
+    if model == "eleven_v3":
+        return {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": True}
+    return {"stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}
+
+
+def _eleven_full(p: Project, vid: str, work: Path) -> None:
+    """Весь сценарий одним запросом: ElevenLabs видит контекст, интонация связная, паузы естественные.
+    Границы сцен берём из таймингов символов."""
+    import base64
+    import requests
+
+    model = p.settings.eleven_model
+    texts = [s.text for s in p.scenes]
+    full, offsets = "", []
+    for t in texts:
+        offsets.append(len(full))
+        full += (t + "\n") if t else ""
+    out = work / "voice.mp3"
+    cache = work / "voice_full.json"
+    import hashlib, json
+    key = hashlib.sha1(f"{vid}|{model}|{full}".encode()).hexdigest()[:12]
+    d = json.loads(cache.read_text()) if cache.exists() else {}
+    if d.get("key") != key or not out.exists():
+        print(f"  озвучиваю весь сценарий одним запросом ({len(full)} символов)...")
+        r = requests.post(f"{ELEVEN_API}/text-to-speech/{vid}/with-timestamps",
+                          params={"output_format": "mp3_44100_128"}, headers=_eleven_headers(),
+                          json={"text": full, "model_id": model, "voice_settings": _eleven_settings(model)},
+                          timeout=600)
+        if r.status_code >= 400:
+            raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:300]}")
+        d = r.json()
+        out.write_bytes(base64.b64decode(d.pop("audio_base64")))
+        d["key"] = key
+        cache.write_text(json.dumps(d, ensure_ascii=False))
+    al = d.get("alignment") or {}
+    ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    # слова
+    p.words, cur, ws, we = [], "", 0.0, 0.0
+    for c, a, b in zip(ch, st, en):
+        if c.isspace():
+            if cur.strip("«»\"'.,!?…:;—-()"):
+                p.words.append(Word(cur.strip("«»\"'.,!?…:;—-()"), ws, we))
+            cur = ""
+            continue
+        if not cur:
+            ws = a
+        cur += c
+        we = b
+    if cur.strip("«»\"'.,!?…:;—-()"):
+        p.words.append(Word(cur.strip("«»\"'.,!?…:;—-()"), ws, we))
+    # сцены: начало — первый непробельный символ сцены
+    total = media_duration(out)
+    starts = []
+    for i, off in enumerate(offsets):
+        j = off
+        while j < len(ch) and ch[j].isspace():
+            j += 1
+        starts.append(st[j] if j < len(st) else total)
+    for i, s in enumerate(p.scenes):
+        s.start = 0.0 if i == 0 else starts[i]
+    for a, b in zip(p.scenes, p.scenes[1:]):
+        a.end = b.start
+    p.scenes[-1].end = total
+    p.voice_file, p.total = str(out), total
+
+
 def _eleven_one(text: str, voice_id: str, model: str, out: Path) -> list[Word]:
     """ElevenLabs с таймингами каждого символа -> тайминги слов."""
     import base64
@@ -67,7 +135,7 @@ def _eleven_one(text: str, voice_id: str, model: str, out: Path) -> list[Word]:
         f"{ELEVEN_API}/text-to-speech/{voice_id}/with-timestamps",
         params={"output_format": "mp3_44100_128"},
         headers=_eleven_headers(),
-        json={"text": text, "model_id": model},
+        json={"text": text, "model_id": model, "voice_settings": _eleven_settings(model)},
         timeout=120,
     )
     if r.status_code >= 400:
@@ -154,6 +222,8 @@ def tts_timeline(p: Project, work: Path) -> None:
             raise SystemExit("Укажите голос ElevenLabs: --eleven-voice <имя или voice_id>")
         vid = eleven_voice_id(p.settings.eleven_voice)
         print(f"  ElevenLabs: голос {vid}, модель {p.settings.eleven_model}")
+        if all(s.text for s in p.scenes) and not any(s.fixed_duration for s in p.scenes):
+            return _eleven_full(p, vid, work)
     gap = work / "gap.mp3"
     silence(GAP, gap)
     for s in p.scenes:
