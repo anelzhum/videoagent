@@ -30,6 +30,21 @@ def _vf(p: Project) -> str:
     return f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{tail}"
 
 
+def _blur_boxes(vf: str, boxes: list[list[float]], W: int, H: int) -> str:
+    """Размывает только указанные области готового кадра (логотипы букмекеров), остальное как есть."""
+    if not boxes:
+        return vf
+    chain = f"{vf},split={len(boxes) + 1}[base]" + "".join(f"[b{i}]" for i in range(len(boxes)))
+    cur = "[base]"
+    for i, (x, y, w, h) in enumerate(boxes):
+        bx, by = int(x * W) // 2 * 2, int(y * H) // 2 * 2
+        bw, bh = max(int(w * W) // 2 * 2, 8), max(int(h * H) // 2 * 2, 8)
+        chain += (f";[b{i}]crop={bw}:{bh}:{bx}:{by},boxblur=20:3[k{i}];"
+                  f"{cur}[k{i}]overlay={bx}:{by}[o{i}]")
+        cur = f"[o{i}]"
+    return chain + f";{cur}null"
+
+
 def render_shot(p: Project, sh: Shot, text: str, out: Path) -> None:
     W, H, fps = p.settings.width, p.settings.height, p.settings.fps
     n = max(1, _frames(sh.end, fps) - _frames(sh.start, fps))
@@ -50,7 +65,8 @@ def render_shot(p: Project, sh: Shot, text: str, out: Path) -> None:
         avail = media_duration(src) - sh.file_start
         loop = ["-stream_loop", "-1"] if avail < n / fps else []
         ss = ["-ss", f"{sh.file_start:.3f}"] if sh.file_start > 0 and not loop else []
-        run([*loop, *ss, "-i", str(src), "-frames:v", str(n), "-vf", _vf(p), *enc, str(out)])
+        vf = _blur_boxes(_vf(p), sh.blur, W, H)
+        run([*loop, *ss, "-i", str(src), "-frames:v", str(n), "-vf", vf, *enc, str(out)])
         return
     # заглушка: тёмный фон + текст сцены
     txt = out.with_suffix(".txt")

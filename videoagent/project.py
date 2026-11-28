@@ -26,6 +26,7 @@ class Shot:
     file_start: float = 0.0     # с какой секунды брать кадр внутри скачанного файла
     origin: str = ""            # откуда взят: страница-источник
     candidates: list[dict] = field(default_factory=list)  # что ещё нашлось
+    blur: list[list[float]] = field(default_factory=list)  # области размытия [x, y, w, h] в долях кадра (логотипы букмекеров)
 
     @property
     def duration(self) -> float:
