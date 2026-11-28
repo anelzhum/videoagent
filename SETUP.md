@@ -42,7 +42,8 @@ yt-dlp --no-warnings --print "%(id)s %(title).40s" "https://www.tiktok.com/@scou
 ```bash
 yt-dlp --no-warnings --print "%(id)s %(title).40s" "https://www.youtube.com/shorts/Ilj8NWou-rI"
 ```
-Ожидаемо: ElevenLabs 200, TikTok и YouTube печатают id и название (YouTube — только с cookies).
+Ожидаемо: ElevenLabs — 200 или 401 с `missing_permissions` (ключ есть, просто без права на список моделей;
+плохо — только `invalid_api_key` или отсутствие ключа). TikTok и YouTube печатают id и название (YouTube — только с cookies).
 
 ## 6. Mac владельца (по желанию)
 - Claude Desktop → Settings → Claude Code → Remote Control → добавить папку `~/video-projects`.
