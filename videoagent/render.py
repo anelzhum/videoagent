@@ -122,8 +122,9 @@ def write_ass(p: Project, out: Path) -> None:
     vertical = H > W
     font = MAIN_FONT if p.settings.font in ("", "DejaVu Sans", "auto") else p.settings.font
     # вертикаль — как у Артура: одно слово строчными, мельче заголовков, y ≈ 0.8, лёгкая тень без обводки
-    size = p.settings.font_size or (int(W * 0.036) if vertical else int(H * 0.058))
-    margin_v = int(H * (0.2 if vertical else 0.07))
+    # крупно (≈64 px при 1080, правило владельца), базовая линия y ≈ 0.76 — выше подписи и кнопок Reels
+    size = p.settings.font_size or (int(W * 0.059) if vertical else int(H * 0.058))
+    margin_v = int(H * (0.24 if vertical else 0.07))
     outline, shadow = (0, 3) if vertical else (max(3, size // 14), 2)
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -140,7 +141,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     starts = [s.start for s in p.scenes]
+    hide = p.settings.subs_hide
     for st, en, txt in _chunks(p.words, starts, 1 if vertical else 6):
+        if any(a - 0.01 <= st < b for a, b in hide):
+            continue  # под крупным заголовком с теми же словами субтитры не дублируем
         txt = txt.replace("{", "(").replace("}", ")")
         # субтитры строчными (правило владельца): капс — только для заголовков Druk/Extenda
         txt = txt.replace("—", "-").replace("–", "-")  # на видео — обычный дефис (правило владельца)

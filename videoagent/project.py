@@ -72,6 +72,7 @@ class Settings:
     fit: str = "crop"           # crop — заполнить кадр; blur — вписать на размытом фоне
     font: str = "auto"          # auto = Druk Wide Cyr из fonts/, иначе DejaVu Sans
     font_size: int = 0          # 0 = авто
+    subs_hide: list[list[float]] = field(default_factory=list)  # [начало, конец] сек: без субтитров (на экране крупный заголовок)
     words_per_second: float = 2.6  # если нет озвучки
     max_source_minutes: float = 30.0
 
