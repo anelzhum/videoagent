@@ -52,8 +52,10 @@ def render_shot(p: Project, sh: Shot, text: str, out: Path) -> None:
     enc = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
     src = Path(sh.file) if sh.file else None
     if src and src.exists() and src.suffix.lower() in IMAGE_EXT:
-        # фото: плавный наезд камеры (Ken Burns)
-        zoom = f"zoompan=z='1+0.12*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={fps}"
+        # фото на весь экран: лёгкое приближение (12%) и плавное движение справа налево
+        # (правило владельца 2026-11-28: нет видео - фото с небольшой анимацией справа налево)
+        zoom = (f"zoompan=z=1.12:x='(iw-iw/zoom)*on/{n}':y='ih/2-(ih/zoom/2)'"
+                f":d={n}:s={W}x{H}:fps={fps}")
         pre = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2}"
                if p.settings.fit != "blur" else
                f"split[a][b];[a]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,"
