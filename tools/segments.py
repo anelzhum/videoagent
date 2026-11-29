@@ -1,8 +1,4 @@
-"""Каталог чистых планов: режет каждый исходник по склейкам, выкидывает размытые/тёмные/короткие куски,
-пишет segs.json и листы-раскадровки seg_N.jpg с подписями «<последние 4 цифры id>.<номер> <длина>».
-Запуск: python3 -I tools/segments.py <папка с mp4> <папка вывода>.  Нужен opencv-python-headless.
-
-Split every raw clip into clean shots (scene cuts), drop blurry/short ones, write catalog + labeled sheets."""
+"""Split every raw clip into clean shots (scene cuts), drop blurry/short ones, write catalog + labeled sheets."""
 import glob, json, os, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw
