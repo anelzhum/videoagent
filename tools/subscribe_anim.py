@@ -7,10 +7,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-W, H, FPS, DUR = 1080, 1920, 30, 3.0
+W, H, FPS, DUR = 1080, 1920, 30, 3.2
 INTER = '/usr/share/fonts/opentype/inter/Inter-{}.otf'
-TXT = {'kk': ('Жазылу', 'Жазылдыңыз', '246 мың жазылушы'),
-       'ru': ('Подписаться', 'Вы подписаны', '246 тыс. подписчиков')}
+TXT = {'kk': ('Жазылу', 'Жазылдыңыз', '246 мың жазылушы', 'БАСҚА ОҚИҒАЛАР - ПРОФИЛЬДЕ'),
+       'ru': ('Подписаться', 'Вы подписаны', '246 тыс. подписчиков', 'ДРУГИЕ ИСТОРИИ - В ПРОФИЛЕ')}
+DRUK = str(ROOT / 'fonts/DrukWideCyr-Bold.otf')
 
 def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
 def font(w, s): return ImageFont.truetype(INTER.format(w), s)
@@ -39,12 +40,12 @@ def card(lang, pressed, press_scale):
     im.alpha_composite(btn, (x0 + (bw - btn.width) // 2, y0 + (bh - btn.height) // 2))
     return im
 
-def finger(scale=1.0):
-    im = Image.new('RGBA', (140, 180), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((44, 0, 96, 110), 26, fill=(255, 224, 200, 255), outline=(60, 40, 30, 255), width=5)
-    d.rounded_rectangle((14, 70, 126, 178), 40, fill=(255, 224, 200, 255), outline=(60, 40, 30, 255), width=5)
-    d.rounded_rectangle((48, 8, 92, 36), 12, fill=(255, 240, 228, 255))
-    if scale != 1.0: im = im.resize((int(140 * scale), int(180 * scale)), Image.LANCZOS)
+def cursor(scale=1.0):
+    """Обычный курсор-стрелка: белый с чёрной обводкой."""
+    pts = [(0, 0), (0, 100), (24, 78), (42, 118), (60, 110), (42, 72), (74, 72)]
+    im = Image.new('RGBA', (90, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(x + 4, y + 4) for x, y in pts], fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=6)
+    if scale != 1.0: im = im.resize((int(90 * scale), int(130 * scale)), Image.LANCZOS)
     return im
 
 def frame(t, lang):
@@ -58,14 +59,22 @@ def frame(t, lang):
     can.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)), (cx, cy + 14))
     c.putalpha(Image.eval(c.getchannel('A'), lambda v: int(v * a)))
     can.alpha_composite(c, (cx, cy))
-    if 0.5 <= t <= 2.4:                                  # палец подъезжает и нажимает
+    if t >= 0.3:                                         # подпись под кнопкой: Druk, одна строка
+        b = ease((t - 0.3) / 0.35); txt = TXT[lang][3]
+        size = 40; fd = ImageFont.truetype(DRUK, size)
+        while fd.getlength(txt) > 820: size -= 2; fd = ImageFont.truetype(DRUK, size)
+        tl = Image.new('RGBA', (W, 120), (0, 0, 0, 0)); td = ImageDraw.Draw(tl)
+        tx0 = (W - fd.getlength(txt)) / 2
+        td.text((tx0 + 3, 33), txt, font=fd, fill=(0, 0, 0, 150)); td.text((tx0, 30), txt, font=fd, fill=(255, 255, 255, 255))
+        tl.putalpha(Image.eval(tl.getchannel('A'), lambda v: int(v * b)))
+        can.alpha_composite(tl, (0, cy + c.height + 10))
+    if 0.5 <= t <= 2.5:                                  # курсор подъезжает и нажимает
         m = ease((t - 0.5) / 0.65)
-        tx, ty = cx + 520, cy + 300
+        tx, ty = cx + 520, cy + 290
         fx, fy = int(W + 40 - (W + 40 - tx) * m), int(H - (H - ty) * m)
-        fs = 0.9 if 1.2 <= t <= 1.45 else 1.0
-        f = finger(fs)
-        if t > 2.0: f.putalpha(Image.eval(f.getchannel('A'), lambda v: int(v * max(0, 1 - (t - 2.0) / 0.4))))
-        can.alpha_composite(f, (fx - f.width // 2 + 10, fy - 10))
+        f = cursor(0.88 if 1.2 <= t <= 1.45 else 1.0)
+        if t > 2.1: f.putalpha(Image.eval(f.getchannel('A'), lambda v: int(v * max(0, 1 - (t - 2.1) / 0.4))))
+        can.alpha_composite(f, (fx, fy))
         if 1.25 <= t <= 1.7:                             # круг-«тап»
             r = int(30 + 90 * (t - 1.25) / 0.45); al = int(160 * (1 - (t - 1.25) / 0.45))
             ImageDraw.Draw(can).ellipse((tx - r, ty - r, tx + r, ty + r), outline=(255, 255, 255, al), width=6)

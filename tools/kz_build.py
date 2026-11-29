@@ -137,11 +137,7 @@ for i, p in enumerate(phrases):
             else:
                 tag = f"\\an7\\pos({X0 + x:.0f},{base - 0.94 * sd:.0f})\\fs{sd}"
             ev.append(f"Dialogue: 1,{ts(st)},{ts(end)},T,,0,0,0,,{{{tag}\\fad(80,0)\\fscx85\\fscy85\\t(0,110,\\fscx100\\fscy100)}}{txt}")
-# хвост: призыв подписаться (тот же стиль)
-yE = int(H * 0.36)
-ev.append(f"Dialogue: 1,{ts(t + 0.05)},{ts(total)},T,,0,0,0,,{{\\an7\\pos({X0},{yE})\\fs80\\fad(80,0)\\fscx85\\fscy85\\t(0,110,\\fscx100\\fscy100)}}ЖАЗЫЛЫҢЫЗ")
-ev.append(f"Dialogue: 1,{ts(t + 0.5)},{ts(total)},T,,0,0,0,,{{\\an7\\pos({X0},{yE + 40})\\fnOuvality\\b0\\fs150\\1c&H0000E6FF&\\bord0\\shad3\\fad(150,0)}}басқа оқиғалар")
-ev.append(f"Dialogue: 1,{ts(t + 0.9)},{ts(total)},T,,0,0,0,,{{\\an7\\pos({X0},{yE + 205})\\fs44\\fad(150,0)}}ПРОФИЛЬДЕ")
+# хвост: только анимация подписки (tools/subscribe_anim.py) — текст «ЖАЗЫЛЫҢЫЗ» не дублируем
 head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -162,4 +158,11 @@ out = hdir / f'{hero}_kz.mp4'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(hdir / 'final.mp4'), '-vf', f"subtitles=titles.ass:fontsdir={ROOT / 'fonts'}",
                 '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-pix_fmt', 'yuv420p',
                 '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', str(out)], check=True, cwd=hdir)
+anim = hdir / 'sub_kk.mov'
+subprocess.run(['python3', str(ROOT / 'tools/subscribe_anim.py'), '--lang', 'kk', '--out', str(anim)], check=True, capture_output=True)
+tmp = hdir / 'with_sub.mp4'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-itsoffset', f'{t:.3f}', '-i', str(anim), '-filter_complex',
+                '[0:v][1:v]overlay=0:0:eof_action=pass[v]', '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '20',
+                '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', str(tmp)], check=True)
+tmp.replace(out)
 print(out, round(total, 1), 's,', len(phrases), 'фраз,', si, 'кадров')
