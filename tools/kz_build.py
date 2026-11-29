@@ -89,11 +89,21 @@ order = list(range(len(pool)))
 cons = {}
 def avail(x): return PH_MAX + 1.5 if 'photo' in x else min(x['to'] - x['from'], CLIP_MAX) - cons.get(id(x), 0.0)
 tail_j = max(order[len(order) // 2:], key=lambda j: avail(pool[j]))   # хвост — из второй половины списка: тематические кадры начала не уходят в конец
+if CFG.get('tail_last'): tail_j = order[-1]   # хвост - последний кадр списка
 order.remove(tail_j)
+pins = {j: pool[j]['at'] for j in order if 'at' in pool[j]}   # кадры, закреплённые за фразой
+order = [j for j in order if j not in pins]
 t, si, scenes, used = 0.0, 0, [], set()
 for i, p in enumerate(phrases):
     d = durs[i]; last = i == len(phrases) - 1
     shots, rem, cur = [], d + (TAIL if last else 0), t
+    pj = [j for j, at in pins.items() if at == i + 1 and not last]
+    for k, j in enumerate(pj):   # закреплённые кадры делят фразу поровну
+        x = pool[j]; take = rem if k == len(pj) - 1 else round(d / len(pj), 3)
+        f = str((hdir / (x.get('clip') or x.get('photo'))).resolve()); off = x.get('from', 0.0)
+        shots.append(dict(start=round(cur, 3), end=round(cur + take, 3), query='', url=x.get('src', ''), source_start=off,
+                          file=f, file_start=off, origin=x.get('src', f), candidates=[], blur=[]))
+        used.add(j); cur += take; rem -= take
     while rem > 0.05:
         if last and rem <= avail(pool[tail_j]) + 0.01 and tail_j not in used:
             j = tail_j
@@ -105,7 +115,8 @@ for i, p in enumerate(phrases):
                 print('WARN: кадры кончились - повтор'); used = {tail_j} if last else set(); cand = [j for j in order]
             j = cand[0]
         x = pool[j]
-        take = min(rem, avail(x) if 'clip' in x else CFG.get('photo_max', PH_MAX) if not (last and j == tail_j) else rem)
+        if last and j == tail_j and 'clip' in x: take = min(rem, x['to'] - x['from'] - cons.get(id(x), 0.0))
+        else: take = min(rem, avail(x) if 'clip' in x else CFG.get('photo_max', PH_MAX) if not (last and j == tail_j) else rem)
         if rem - take < 0.8 and rem - take > 0.05: take = rem if 'photo' in x or avail(x) >= rem else max(take - 0.8, 0.8)
         f = str((hdir / (x.get('clip') or x.get('photo'))).resolve())
         off = x.get('from', 0.0) + cons.get(id(x), 0.0)

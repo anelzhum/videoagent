@@ -1,1 +1,1 @@
-{"slow":1.4}
+{"slow": 1.8, "tail_last": true, "cut_on_phrase": true}
