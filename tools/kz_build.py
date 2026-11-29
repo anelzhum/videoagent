@@ -85,7 +85,7 @@ order = list(range(len(pool)))
 # на хвост — самый длинный кадр (фото или длинный клип), чтобы концовка не «залезла» в соседний
 cons = {}
 def avail(x): return PH_MAX + 1.5 if 'photo' in x else x['to'] - x['from'] - cons.get(id(x), 0.0)
-tail_j = max(order, key=lambda j: avail(pool[j]))
+tail_j = max(order[1:], key=lambda j: avail(pool[j]))   # первый кадр (хук) не отдаём в хвост
 order.remove(tail_j)
 t, si, scenes, used = 0.0, 0, [], set()
 for i, p in enumerate(phrases):
