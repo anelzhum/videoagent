@@ -73,6 +73,7 @@ clip_sum = sum(min(x['to'] - x['from'], CLIP_MAX) for x in clips)
 slow = 1.0
 if clip_sum + len(photos) * 3.0 < demand and clip_sum:
     slow = min(2.0, (demand - len(photos) * 3.0) / clip_sum * 1.08)
+slow = max(slow, CFG.get('slow', 1.0))
 if slow > 1.0:  # замедляем клипы (как в эдитах), а не повторяем кадры
     cache = hdir / 'slow'; cache.mkdir(exist_ok=True)
     for x in clips:
