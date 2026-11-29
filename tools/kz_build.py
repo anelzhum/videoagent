@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT = str(ROOT / 'fonts/DrukWideCyr-Bold.otf'); OUV = str(ROOT / 'fonts/Ouvality-Regular.ttf')
 W, H = 1080, 1920
 hero, md, hdir, music, srcf = sys.argv[1:6]
-VOICE = sys.argv[6] if len(sys.argv) > 6 else ''   # озвучка: слова и фразы встают по таймингам речи
+VOICE = sys.argv[6] if len(sys.argv) > 6 else ''
+CFG = json.load(open(Path(hdir) / 'config.json')) if (Path(hdir) / 'config.json').exists() else {}   # hook_y, hook_count   # озвучка: слова и фразы встают по таймингам речи
 hdir = Path(hdir).resolve()
 text = Path(md).read_text(encoding='utf-8')
 sec = re.search(r'^## \d+\. ' + re.escape(hero) + r'\s*$(.*?)(?=^## |\Z)', text, re.S | re.M).group(1)
@@ -160,12 +161,12 @@ def layout(p, sd, so, lead):
 ev = []
 for i, p in enumerate(phrases):
     s = scenes[i]
-    hook = i < 2
+    hook = i < CFG.get('hook_count', 2)
     sd, so = (58, 135) if hook else (42, 115)          # размеры: хук крупнее, дальше умеренно
     lead = sd * 1.25
     lines = layout(p, sd, so, lead)
     n = sum(len(l) for l in lines)
-    y0 = int(H * 0.17) if hook else int(H * 0.52)
+    y0 = int(H * CFG.get('hook_y', 0.17)) if hook else int(H * 0.52)
     end = s['end'] - 0.05 if i < len(phrases) - 1 else t
     reveal = min(0.55 * (end - s['start']), 0.32 * n)  # слова набегают за первую половину фразы
     WI = sum(len([w for part in re.split(r'\*', q.replace(' / ', ' ')) for w in part.split()]) for q in phrases[:i])
