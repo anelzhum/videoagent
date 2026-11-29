@@ -120,7 +120,7 @@ for i, p in enumerate(phrases):
 total = round(t + TAIL, 3)
 scenes[-1]['end'] = total; scenes[-1]['shots'][-1]['end'] = total
 tmpl = json.load(open(ROOT / 'projects/messi/project.json'))['settings']
-tmpl.update(subtitles=False, music_db=-14.0 if VOICE else 0.0, subs_hide=[])
+tmpl.update(subtitles=False, music_db=CFG.get('music_db', -14.0) if VOICE else 0.0, subs_hide=[])
 proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file=VOICE, words=[], total=total)
 json.dump(proj, open(hdir / 'project.json', 'w'), ensure_ascii=False, indent=1)
 
