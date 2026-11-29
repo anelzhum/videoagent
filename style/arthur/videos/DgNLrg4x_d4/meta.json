@@ -1,0 +1,33 @@
+{
+  "url": "https://www.instagram.com/reel/DgNLrg4x_d4/",
+  "duration": 50.78,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "cuts": [
+    10.3
+  ],
+  "n_shots": 2,
+  "shot_lengths": [
+    10.3,
+    40.48
+  ],
+  "avg_shot": 25.39,
+  "cuts_per_min": 1.2,
+  "lufs": "-14.4",
+  "language": "ru",
+  "words": 115,
+  "wpm": 136.2,
+  "first_words_at": 0.0,
+  "source": {
+    "title": "Video by archibaaall",
+    "description": "Как думаете, это была случайность?🤔",
+    "uploader": "Artur Askaruly",
+    "upload_date": "20261126",
+    "duration": null,
+    "view_count": null,
+    "like_count": 5563,
+    "comment_count": 106,
+    "webpage_url": "https://www.instagram.com/reel/DgNLrg4x_d4/"
+  }
+}
