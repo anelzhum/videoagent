@@ -1,20 +1,17 @@
 [
  {
-  "photo": "pics/milk_pour.jpg"
+  "clip": "raw/7498103816668138774.mp4",
+  "from": 34.8,
+  "to": 39.0,
+  "src": "https://www.tiktok.com/video/7498103816668138774"
  },
  {
-  "photo": "pics/milk_glass.jpg"
+  "photo": "pics/milk_pour.jpg"
  },
  {
   "clip": "raw/7498103816668138774.mp4",
   "from": 42.87,
   "to": 46.27,
-  "src": "https://www.tiktok.com/video/7498103816668138774"
- },
- {
-  "clip": "raw/7498103816668138774.mp4",
-  "from": 34.8,
-  "to": 39.0,
   "src": "https://www.tiktok.com/video/7498103816668138774"
  },
  {
