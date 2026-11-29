@@ -202,9 +202,10 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
         m = (f"[{idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:{total + 2:.2f},"
              f"loudnorm=I=-14:TP=-2,volume={p.settings.music_db}dB,afade=t=out:st={max(total - 2, 0):.2f}:d=2")
         if voice:
-            achain = (f"{voice},asplit[va][vk];{m}[mu];[mu][vk]sidechaincompress=threshold=0.03:"
-                      f"ratio=5:attack=15:release=350[md];[va][md]amix=inputs=2:duration=longest:"
-                      f"normalize=0,loudnorm=I=-14:TP=-1.5[a]")  # итог −14 LUFS, как у Артура
+            # музыка всегда одной громкости (без приглушения под голосом — правило владельца 2026-11-29);
+            # голос уже −14 LUFS, музыка на music_db ниже; итог без динамической нормализации, только лимитер
+            achain = (f"{voice}[va];{m}[mu];[va][mu]amix=inputs=2:duration=longest:normalize=0,"
+                      f"alimiter=limit=0.89:level=false[a]")
         else:
             achain = f"{m}[a]"
         amap = ["-map", "[a]"]
