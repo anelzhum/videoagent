@@ -80,37 +80,68 @@ tmpl.update(subtitles=False, music_db=0.0, subs_hide=[])
 proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file='', words=[], total=total)
 json.dump(proj, open(hdir / 'project.json', 'w'), ensure_ascii=False, indent=1)
 
-# --- титры
+# --- титры в стиле Артура: слова появляются по одному, Druk Wide капсом + Ouvality строчными жёлтым
 def ts(x):
     return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
-def wrap(p, size, maxw=780):
-    f = ImageFont.truetype(FONT, int(size * 0.92))  # libass рисует Druk мельче, чем PIL
-    words = p.split(); lines, cur = [], ''
-    for w in words:
-        cand = (cur + ' ' + w).strip()
-        if f.getlength(cand.replace('*', '').upper()) <= maxw: cur = cand
-        else: lines.append(cur); cur = w
-    lines.append(cur)
-    return lines
-def colorize(line):
-    out, on = '', False
-    for part in re.split(r'(\*)', line):
-        if part == '*': on = not on; out += r'{\1c&H0000E6FF&}' if on else r'{\1c&H00FFFFFF&}'
-        else: out += part.upper().replace('-', '-').replace('—', '-')
+FD = ImageFont.truetype(FONT, 100); FO = ImageFont.truetype(OUV, 100)
+K_D, K_O = 0.84, 0.76          # замерено: ширина в libass / ширина в PIL
+X0, MAXW = 108, 760            # безопасная зона: x 0.10…0.80
+# имена = слова с заглавной не в начале предложения (для Ouvality: имена с заглавной, остальное строчными)
+names = set()
+for p in phrases:
+    toks = re.sub(r'[*«»"]', '', p).split()
+    for k, w in enumerate(toks):
+        if k and w[:1].isupper() and not toks[k - 1].endswith(('.', ':', '?', '!')): names.add(w.strip('.,:;!?'))
+def tokens(p):
+    out, acc = [], False
+    for part in re.split(r'(\*)', p):
+        if part == '*': acc = not acc; continue
+        for w in part.split():
+            out.append((w, acc))
     return out
+def word_text(w, acc):
+    w = w.replace('—', '-')
+    if not acc: return w.upper()
+    core = w.strip('«».,:;!?"')
+    return w if core in names else w.lower()
+def layout(p, sd, so, lead):
+    lines, cur, x = [], [], 0.0
+    for w, acc in tokens(p):
+        txt = word_text(w, acc)
+        wd = (FO if acc else FD).getlength(txt) * ((so if acc else sd) / 100) * (K_O if acc else K_D)
+        sp = sd * 0.30
+        if cur and x + sp + wd > MAXW: lines.append(cur); cur, x = [], 0.0
+        if cur: x += sp
+        cur.append((txt, acc, x)); x += wd
+    if cur: lines.append(cur)
+    return lines
 ev = []
-yc = int(H * 0.40)
 for i, p in enumerate(phrases):
-    s = scenes[i]; size = 88 if i < 2 else 72
-    lines = wrap(p, size)
-    body = r'\N'.join(colorize(l) for l in lines)
-    ev.append(f"Dialogue: 1,{ts(s['start'] + 0.05)},{ts(s['end'] - 0.05 if i < len(phrases) - 1 else t)},T,,0,0,0,,"
-              f"{{\\an5\\pos(540,{yc})\\fs{size}\\fscx90\\fscy90\\t(0,120,\\fscx100\\fscy100)}}{body}")
-# хвост: призыв подписаться
-ev.append(f"Dialogue: 1,{ts(t)},{ts(total)},T,,0,0,0,,{{\\an5\\pos(540,{yc - 60})\\fs92\\fad(150,0)}}ЖАЗЫЛЫҢЫЗ")
-ev.append(f"Dialogue: 1,{ts(t + 0.3)},{ts(total)},O,,0,0,0,,{{\\an5\\pos(540,{yc + 70})\\fad(200,0)}}басқа оқиғалар - профильде")
-dim = r"{\an7\pos(0,0)\p1\1c&H000000&\1a&H98&\bord0\shad0}m 0 0 l 1080 0 1080 1920 0 1920{\p0}"
-ev.insert(0, f"Dialogue: 0,{ts(0)},{ts(total)},T,,0,0,0,,{dim}")
+    s = scenes[i]
+    hook = i < 2
+    sd, so = (64, 150) if hook else (46, 125)          # размеры: хук крупнее, дальше умеренно
+    lead = sd * 1.25
+    lines = layout(p, sd, so, lead)
+    n = sum(len(l) for l in lines)
+    y0 = int(H * 0.17) if hook else int(H * 0.52)
+    end = s['end'] - 0.05 if i < len(phrases) - 1 else t
+    reveal = min(0.55 * (end - s['start']), 0.32 * n)  # слова набегают за первую половину фразы
+    k = 0
+    for li, line in enumerate(lines):
+        y = y0 + li * lead
+        for txt, acc, x in line:
+            st = s['start'] + 0.05 + reveal * k / max(n, 1); k += 1
+            base = y + 0.94 * sd                     # общая базовая линия строки
+            if acc:
+                tag = f"\\an7\\pos({X0 + x:.0f},{base - 0.80 * so:.0f})\\fnOuvality\\b0\\fs{so}\\1c&H0000E6FF&\\bord0\\shad3"
+            else:
+                tag = f"\\an7\\pos({X0 + x:.0f},{base - 0.94 * sd:.0f})\\fs{sd}"
+            ev.append(f"Dialogue: 1,{ts(st)},{ts(end)},T,,0,0,0,,{{{tag}\\fad(80,0)\\fscx85\\fscy85\\t(0,110,\\fscx100\\fscy100)}}{txt}")
+# хвост: призыв подписаться (тот же стиль)
+yE = int(H * 0.36)
+ev.append(f"Dialogue: 1,{ts(t + 0.05)},{ts(total)},T,,0,0,0,,{{\\an7\\pos({X0},{yE})\\fs80\\fad(80,0)\\fscx85\\fscy85\\t(0,110,\\fscx100\\fscy100)}}ЖАЗЫЛЫҢЫЗ")
+ev.append(f"Dialogue: 1,{ts(t + 0.5)},{ts(total)},T,,0,0,0,,{{\\an7\\pos({X0},{yE + 40})\\fnOuvality\\b0\\fs150\\1c&H0000E6FF&\\bord0\\shad3\\fad(150,0)}}басқа оқиғалар")
+ev.append(f"Dialogue: 1,{ts(t + 0.9)},{ts(total)},T,,0,0,0,,{{\\an7\\pos({X0},{yE + 205})\\fs44\\fad(150,0)}}ПРОФИЛЬДЕ")
 head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -119,7 +150,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: T,Druk Wide Cyr,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2,3,5,0,0,0,1
+Style: T,Druk Wide Cyr,58,&H00FFFFFF,&H00FFFFFF,&H60000000,&H80000000,-1,0,0,0,100,100,0,0,1,1.5,3,7,0,0,0,1
 Style: O,Ouvality,128,&H0000E6FF,&H0000E6FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,0,0,0,1
 
 [Events]
