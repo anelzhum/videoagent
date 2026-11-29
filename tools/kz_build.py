@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT = str(ROOT / 'fonts/DrukWideCyr-Bold.otf'); OUV = str(ROOT / 'fonts/Ouvality-Regular.ttf')
 W, H = 1080, 1920
 hero, md, hdir, music, srcf = sys.argv[1:6]
+VOICE = sys.argv[6] if len(sys.argv) > 6 else ''   # озвучка: слова и фразы встают по таймингам речи
 hdir = Path(hdir).resolve()
 text = Path(md).read_text(encoding='utf-8')
 sec = re.search(r'^## \d+\. ' + re.escape(hero) + r'\s*$(.*?)(?=^## |\Z)', text, re.S | re.M).group(1)
@@ -25,6 +26,44 @@ def dur(p):
 TAIL = 3.2
 PH_MAX = 4.5
 durs = [dur(p) for p in phrases]
+WORD_T = None
+if VOICE:
+    import difflib, numpy as np
+    from faster_whisper import WhisperModel
+    VOICE = str(Path(VOICE).resolve())
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
+    pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    segs, _ = WhisperModel('small', compute_type='int8').transcribe(pcm, language='kk', word_timestamps=True)
+    heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
+    norm = lambda x: re.sub(r'[^0-9a-zа-яёәғқңөұүһі]', '', x.lower())
+    # выравнивание по буквам: каждому слову сценария — время слова в речи
+    hc, hidx = '', []
+    for k, (w, a_, b_) in enumerate(heard):
+        n = norm(w); hc += n; hidx += [k] * len(n)
+    def _toks(p):
+        out = []
+        for part in re.split(r'\*', p.replace(' / ', ' ')): out += part.split()
+        return out
+    sw = [w for p in phrases for w in _toks(p)]
+    sc_, sidx = '', []
+    for k, w in enumerate(sw):
+        n = norm(w); sc_ += n; sidx += [k] * len(n)
+    mp = {}
+    for blk in difflib.SequenceMatcher(a=sc_, b=hc, autojunk=False).get_matching_blocks():
+        for j in range(blk.size): mp.setdefault(sidx[blk.a + j], heard[hidx[blk.b + j]][1])
+    WORD_T = []
+    last = 0.0
+    for k in range(len(sw)):
+        tt = mp.get(k)
+        if tt is None or tt < last: tt = last + 0.05
+        WORD_T.append(tt); last = tt
+    vend = heard[-1][2] if heard else 0
+    # длительности фраз = от первого слова фразы до первого слова следующей
+    starts, k = [], 0
+    for p in phrases:
+        starts.append(WORD_T[k]); k += len(_toks(p))
+    starts[0] = 0.0
+    durs = [(starts[i + 1] if i + 1 < len(starts) else vend + 0.4) - starts[i] for i in range(len(starts))]
 demand = sum(durs) + TAIL
 clips = [x for x in sources if 'clip' in x and x.get('to', 1e9) - x.get('from', 0) >= 0.8]
 photos = [x for x in sources if 'photo' in x]
@@ -76,8 +115,8 @@ for i, p in enumerate(phrases):
 total = round(t + TAIL, 3)
 scenes[-1]['end'] = total; scenes[-1]['shots'][-1]['end'] = total
 tmpl = json.load(open(ROOT / 'projects/messi/project.json'))['settings']
-tmpl.update(subtitles=False, music_db=0.0, subs_hide=[])
-proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file='', words=[], total=total)
+tmpl.update(subtitles=False, music_db=-9.0 if VOICE else 0.0, subs_hide=[])
+proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file=VOICE, words=[], total=total)
 json.dump(proj, open(hdir / 'project.json', 'w'), ensure_ascii=False, indent=1)
 
 # --- титры в стиле Артура: слова появляются по одному, Druk Wide капсом + Ouvality строчными жёлтым
@@ -128,11 +167,12 @@ for i, p in enumerate(phrases):
     y0 = int(H * 0.17) if hook else int(H * 0.52)
     end = s['end'] - 0.05 if i < len(phrases) - 1 else t
     reveal = min(0.55 * (end - s['start']), 0.32 * n)  # слова набегают за первую половину фразы
+    WI = sum(len([w for part in re.split(r'\*', q.replace(' / ', ' ')) for w in part.split()]) for q in phrases[:i])
     k = 0
     for li, line in enumerate(lines):
         y = y0 + li * lead
         for txt, acc, x in line:
-            st = s['start'] + 0.05 + reveal * k / max(n, 1); k += 1
+            st = (WORD_T[WI + k] if WORD_T else s['start'] + 0.05 + reveal * k / max(n, 1)); k += 1
             base = y + 0.94 * sd                     # общая базовая линия строки
             if acc:
                 tag = f"\\an7\\pos({X0 + x:.0f},{base - 0.80 * so:.0f})\\fnOuvality\\b0\\fs{so}\\1c&H0000E6FF&\\bord0\\shad3"
@@ -156,7 +196,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 (hdir / 'titles.ass').write_text(head + '\n'.join(ev) + '\n', encoding='utf-8')
 subprocess.run(['videoagent', 'render', str(hdir), '--music', music, '--no-subs'], check=True, cwd=ROOT, capture_output=True)
-out = hdir / f'{hero}_kz.mp4'
+out = hdir / (f'{hero}_kz_voice.mp4' if VOICE else f'{hero}_kz.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(hdir / 'final.mp4'), '-vf', f"subtitles=titles.ass:fontsdir={ROOT / 'fonts'}",
                 '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-pix_fmt', 'yuv420p',
                 '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', str(out)], check=True, cwd=hdir)
