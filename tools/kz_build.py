@@ -102,7 +102,7 @@ for i, p in enumerate(phrases):
                 print('WARN: кадры кончились - повтор'); used = {tail_j} if last else set(); cand = [j for j in order]
             j = cand[0]
         x = pool[j]
-        take = min(rem, avail(x) if 'clip' in x else PH_MAX if not (last and j == tail_j) else rem)
+        take = min(rem, avail(x) if 'clip' in x else CFG.get('photo_max', PH_MAX) if not (last and j == tail_j) else rem)
         if rem - take < 0.8 and rem - take > 0.05: take = rem if 'photo' in x or avail(x) >= rem else max(take - 0.8, 0.8)
         f = str((hdir / (x.get('clip') or x.get('photo'))).resolve())
         off = x.get('from', 0.0) + cons.get(id(x), 0.0)
@@ -119,7 +119,7 @@ for i, p in enumerate(phrases):
 total = round(t + TAIL, 3)
 scenes[-1]['end'] = total; scenes[-1]['shots'][-1]['end'] = total
 tmpl = json.load(open(ROOT / 'projects/messi/project.json'))['settings']
-tmpl.update(subtitles=False, music_db=-11.0 if VOICE else 0.0, subs_hide=[])
+tmpl.update(subtitles=False, music_db=-14.0 if VOICE else 0.0, subs_hide=[])
 proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file=VOICE, words=[], total=total)
 json.dump(proj, open(hdir / 'project.json', 'w'), ensure_ascii=False, indent=1)
 
