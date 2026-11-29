@@ -12,6 +12,7 @@ INTER = '/usr/share/fonts/opentype/inter/Inter-{}.otf'
 TXT = {'kk': ('Жазылу', 'Жазылдыңыз', '246 мың жазылушы', 'БАСҚА ОҚИҒАЛАР - ПРОФИЛЬДЕ'),
        'ru': ('Подписаться', 'Вы подписаны', '246 тыс. подписчиков', 'ДРУГИЕ ИСТОРИИ - В ПРОФИЛЕ')}
 DRUK = str(ROOT / 'fonts/DrukWideCyr-Bold.otf')
+SCALE = 0.72
 
 def ease(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
 def font(w, s): return ImageFont.truetype(INTER.format(w), s)
@@ -54,23 +55,24 @@ def frame(t, lang):
     pressed = t >= 1.35
     ps = 1.0 - 0.06 * math.sin(math.pi * min(1, max(0, (t - 1.2) / 0.3))) if 1.2 <= t <= 1.5 else 1.0
     c = card(lang, pressed, ps)
-    cx, cy = (W - c.width) // 2, int(1100 + (1 - a) * 260)
-    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((0, 0, c.width - 1, c.height - 1), 44, fill=(0, 0, 0, 110))
+    c = c.resize((int(c.width * SCALE), int(c.height * SCALE)), Image.LANCZOS)   # кнопка меньше
+    cx, cy = (W - c.width) // 2, int((H - c.height) / 2 - 40 + (1 - a) * 200)  # по центру кадра
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((0, 0, c.width - 1, c.height - 1), int(44 * SCALE), fill=(0, 0, 0, 110))
     can.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)), (cx, cy + 14))
     c.putalpha(Image.eval(c.getchannel('A'), lambda v: int(v * a)))
     can.alpha_composite(c, (cx, cy))
     if t >= 0.3:                                         # подпись под кнопкой: Druk, одна строка
         b = ease((t - 0.3) / 0.35); txt = TXT[lang][3]
-        size = 40; fd = ImageFont.truetype(DRUK, size)
+        size = 36; fd = ImageFont.truetype(DRUK, size)
         while fd.getlength(txt) > 820: size -= 2; fd = ImageFont.truetype(DRUK, size)
         tl = Image.new('RGBA', (W, 120), (0, 0, 0, 0)); td = ImageDraw.Draw(tl)
         tx0 = (W - fd.getlength(txt)) / 2
         td.text((tx0 + 3, 33), txt, font=fd, fill=(0, 0, 0, 150)); td.text((tx0, 30), txt, font=fd, fill=(255, 255, 255, 255))
         tl.putalpha(Image.eval(tl.getchannel('A'), lambda v: int(v * b)))
-        can.alpha_composite(tl, (0, cy + c.height + 10))
+        can.alpha_composite(tl, (0, cy + c.height + 4))
     if 0.5 <= t <= 2.5:                                  # курсор подъезжает и нажимает
         m = ease((t - 0.5) / 0.65)
-        tx, ty = cx + 520, cy + 290
+        tx, ty = cx + int(520 * SCALE), cy + int(290 * SCALE)
         fx, fy = int(W + 40 - (W + 40 - tx) * m), int(H - (H - ty) * m)
         f = cursor(0.88 if 1.2 <= t <= 1.45 else 1.0)
         if t > 2.1: f.putalpha(Image.eval(f.getchannel('A'), lambda v: int(v * max(0, 1 - (t - 2.1) / 0.4))))
