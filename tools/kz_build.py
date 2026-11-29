@@ -19,31 +19,60 @@ sources = json.load(open(srcf))
 
 def dur(p):
     n = len(p.replace('*', ''))
-    return round(max(2.6, n / 15 + 0.9), 2)
+    return round(max(2.4, n / 16 + 0.8), 2)
 
 # --- таймлайн и кадры
-t, shots_all, si, scenes, used = 0.0, [], 0, [], set()
 TAIL = 3.2
+PH_MAX = 4.5
+durs = [dur(p) for p in phrases]
+demand = sum(durs) + TAIL
+clips = [x for x in sources if 'clip' in x and x.get('to', 1e9) - x.get('from', 0) >= 0.8]
+photos = [x for x in sources if 'photo' in x]
+clip_sum = sum(min(x['to'] - x['from'], 6.0) for x in clips)
+slow = 1.0
+if clip_sum + len(photos) * 3.0 < demand and clip_sum:
+    slow = min(2.0, (demand - len(photos) * 3.0) / clip_sum * 1.08)
+if slow > 1.0:  # замедляем клипы (как в эдитах), а не повторяем кадры
+    cache = hdir / 'slow'; cache.mkdir(exist_ok=True)
+    for x in clips:
+        f = cache / f"{Path(x['clip']).stem}_{x['from']:.2f}_{slow:.2f}.mp4"
+        if not f.exists():
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{x['from']:.3f}", '-to', f"{x['to']:.3f}", '-i', str(hdir / x['clip']),
+                            '-vf', f'setpts={slow:.3f}*PTS,fps=30', '-an', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', str(f)], check=True)
+        x['clip'] = str(f.relative_to(hdir)); x['to'] = (x['to'] - x['from']) * slow; x['from'] = 0.0
+    print('замедление клипов x', round(slow, 2))
+pool = [x for x in sources if x in clips or x in photos]
+order = list(range(len(pool)))
+# на хвост — самый длинный кадр (фото или длинный клип), чтобы концовка не «залезла» в соседний
+cons = {}
+def avail(x): return PH_MAX + 1.5 if 'photo' in x else x['to'] - x['from'] - cons.get(id(x), 0.0)
+tail_j = max(order, key=lambda j: avail(pool[j]))
+order.remove(tail_j)
+t, si, scenes, used = 0.0, 0, [], set()
 for i, p in enumerate(phrases):
-    d = dur(p); parts = 2 if d > 4.3 else 1
-    shots = []
-    for k in range(parts):
-        st = t + d * k / parts; en = t + d * (k + 1) / parts
-        need = (en - st) + (TAIL if i == len(phrases) - 1 and k == parts - 1 else 0)
-        # первый неиспользованный кадр, которого хватает на всю длину (короткий фрагмент «залезет» в соседний кадр)
-        cand = [j for j in range(len(sources)) if j not in used and
-                ('photo' in sources[j] or sources[j].get('to', 1e9) - sources[j].get('from', 0) >= need - 0.05)]
-        if not cand:
-            cand = [j for j in range(len(sources)) if 'photo' in sources[j]] or list(range(len(sources)))
-            print('WARN: не хватило кадров на', round(need, 1), 'с - повтор')
-        j = cand[0]; used.add(j); s = sources[j]; si += 1
-        f = str((hdir / (s.get('clip') or s.get('photo'))).resolve())
-        shots.append(dict(start=round(st, 3), end=round(en, 3), query='', url=s.get('src', ''), source_start=s.get('from', 0.0),
-                          file=f, file_start=s.get('from', 0.0), origin=s.get('src', f), candidates=[], blur=[]))
+    d = durs[i]; last = i == len(phrases) - 1
+    shots, rem, cur = [], d + (TAIL if last else 0), t
+    while rem > 0.05:
+        if last and rem <= avail(pool[tail_j]) + 0.01 and tail_j not in used:
+            j = tail_j
+        else:
+            cand = [j for j in order if j not in used]
+            if not cand:
+                print('WARN: кадры кончились - повтор'); used = {tail_j} if last else set(); cand = [j for j in order]
+            j = cand[0]
+        x = pool[j]
+        take = min(rem, avail(x) if 'clip' in x else PH_MAX if not (last and j == tail_j) else rem)
+        if rem - take < 0.8 and rem - take > 0.05: take = rem if 'photo' in x or avail(x) >= rem else max(take - 0.8, 0.8)
+        f = str((hdir / (x.get('clip') or x.get('photo'))).resolve())
+        off = x.get('from', 0.0) + cons.get(id(x), 0.0)
+        shots.append(dict(start=round(cur, 3), end=round(cur + take, 3), query='', url=x.get('src', ''), source_start=off,
+                          file=f, file_start=off, origin=x.get('src', f), candidates=[], blur=[]))
+        if 'clip' in x: cons[id(x)] = cons.get(id(x), 0.0) + take
+        if 'photo' in x or avail(x) < 0.8: used.add(j)
+        cur += take; rem -= take; si += 1
     scenes.append(dict(index=i, text=p.replace('*', ''), query='', sources=[], url='', source_start=None, fixed_duration=None,
-                       voice='', start=round(t, 3), end=round(t + d, 3), shots=shots))
+                       voice='', start=round(t, 3), end=round(cur, 3), shots=shots))
     t += d
-TAIL = 3.2
 total = round(t + TAIL, 3)
 scenes[-1]['end'] = total; scenes[-1]['shots'][-1]['end'] = total
 tmpl = json.load(open(ROOT / 'projects/messi/project.json'))['settings']
