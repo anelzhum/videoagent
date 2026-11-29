@@ -99,6 +99,8 @@ for i, p in enumerate(phrases):
             j = tail_j
         else:
             cand = [j for j in order if j not in used]
+            if not cand and tail_j not in used and last:
+                cand = [tail_j]   # кадры кончились - хвостовой кадр берёт остаток, без повторов
             if not cand:
                 print('WARN: кадры кончились - повтор'); used = {tail_j} if last else set(); cand = [j for j in order]
             j = cand[0]
