@@ -18,7 +18,7 @@ phrases = [m.group(1).strip() for m in re.finditer(r'^\d+\. (.+)$', sec, re.M)]
 sources = json.load(open(srcf))
 
 def dur(p):
-    n = len(p.replace('*', ''))
+    n = len(p.replace('*', '').replace(' / ', ' '))
     return round(max(2.4, n / 16 + 0.8), 2)
 
 # --- таймлайн и кадры
@@ -70,7 +70,7 @@ for i, p in enumerate(phrases):
         if 'clip' in x: cons[id(x)] = cons.get(id(x), 0.0) + take
         if 'photo' in x or avail(x) < 0.8: used.add(j)
         cur += take; rem -= take; si += 1
-    scenes.append(dict(index=i, text=p.replace('*', ''), query='', sources=[], url='', source_start=None, fixed_duration=None,
+    scenes.append(dict(index=i, text=p.replace('*', '').replace(' / ', ' '), query='', sources=[], url='', source_start=None, fixed_duration=None,
                        voice='', start=round(t, 3), end=round(cur, 3), shots=shots))
     t += d
 total = round(t + TAIL, 3)
@@ -84,7 +84,7 @@ json.dump(proj, open(hdir / 'project.json', 'w'), ensure_ascii=False, indent=1)
 def ts(x):
     return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
 FD = ImageFont.truetype(FONT, 100); FO = ImageFont.truetype(OUV, 100)
-K_D, K_O = 0.84, 0.76          # замерено: ширина в libass / ширина в PIL
+K_D, K_O = 0.86, 0.82          # замерено: ширина в libass / ширина в PIL
 X0, MAXW = 108, 760            # безопасная зона: x 0.10…0.80
 # имена = слова с заглавной не в начале предложения (для Ouvality: имена с заглавной, остальное строчными)
 names = set()
@@ -105,21 +105,23 @@ def word_text(w, acc):
     core = w.strip('«».,:;!?"')
     return w if core in names else w.lower()
 def layout(p, sd, so, lead):
-    lines, cur, x = [], [], 0.0
-    for w, acc in tokens(p):
-        txt = word_text(w, acc)
-        wd = (FO if acc else FD).getlength(txt) * ((so if acc else sd) / 100) * (K_O if acc else K_D)
-        sp = sd * 0.30
-        if cur and x + sp + wd > MAXW: lines.append(cur); cur, x = [], 0.0
-        if cur: x += sp
-        cur.append((txt, acc, x)); x += wd
-    if cur: lines.append(cur)
+    """Строки по смыслу: « / » — перенос. Слишком длинный кусок переносится по словам внутри себя."""
+    def wlen(txt, acc): return (FO if acc else FD).getlength(txt) * ((so if acc else sd) / 100) * (K_O if acc else K_D)
+    lines = []
+    for part in (p.split(' / ') if ' / ' in p else [p]):
+        cur, x = [], 0.0
+        for w, acc in tokens(part):
+            txt = word_text(w, acc); wd = wlen(txt, acc); sp = sd * 0.30
+            if cur and x + sp + wd > MAXW: lines.append(cur); cur, x = [], 0.0
+            if cur: x += sp
+            cur.append((txt, acc, x)); x += wd
+        if cur: lines.append(cur)
     return lines
 ev = []
 for i, p in enumerate(phrases):
     s = scenes[i]
     hook = i < 2
-    sd, so = (64, 150) if hook else (46, 125)          # размеры: хук крупнее, дальше умеренно
+    sd, so = (58, 135) if hook else (42, 115)          # размеры: хук крупнее, дальше умеренно
     lead = sd * 1.25
     lines = layout(p, sd, so, lead)
     n = sum(len(l) for l in lines)
