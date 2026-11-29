@@ -111,6 +111,8 @@ for i, p in enumerate(phrases):
         if 'clip' in x: cons[id(x)] = cons.get(id(x), 0.0) + take
         if 'photo' in x or avail(x) < 0.8: used.add(j)
         cur += take; rem -= take; si += 1
+    if CFG.get('cut_on_phrase') and shots:   # новый кадр на каждой фразе (кадр по смыслу, напр. молоко)
+        used.update(j_ for j_ in range(len(pool)) if pool[j_].get('clip') and str((hdir / pool[j_]['clip']).resolve()) == shots[-1]['file'])
     scenes.append(dict(index=i, text=p.replace('*', '').replace(' / ', ' '), query='', sources=[], url='', source_start=None, fixed_duration=None,
                        voice='', start=round(t, 3), end=round(cur, 3), shots=shots))
     t += d
