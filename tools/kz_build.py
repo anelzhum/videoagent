@@ -22,13 +22,21 @@ def dur(p):
     return round(max(2.6, n / 15 + 0.9), 2)
 
 # --- таймлайн и кадры
-t, shots_all, si, scenes = 0.0, [], 0, []
+t, shots_all, si, scenes, used = 0.0, [], 0, [], set()
+TAIL = 3.2
 for i, p in enumerate(phrases):
     d = dur(p); parts = 2 if d > 4.3 else 1
     shots = []
     for k in range(parts):
-        s = sources[si % len(sources)]; si += 1
         st = t + d * k / parts; en = t + d * (k + 1) / parts
+        need = (en - st) + (TAIL if i == len(phrases) - 1 and k == parts - 1 else 0)
+        # первый неиспользованный кадр, которого хватает на всю длину (короткий фрагмент «залезет» в соседний кадр)
+        cand = [j for j in range(len(sources)) if j not in used and
+                ('photo' in sources[j] or sources[j].get('to', 1e9) - sources[j].get('from', 0) >= need - 0.05)]
+        if not cand:
+            cand = [j for j in range(len(sources)) if 'photo' in sources[j]] or list(range(len(sources)))
+            print('WARN: не хватило кадров на', round(need, 1), 'с - повтор')
+        j = cand[0]; used.add(j); s = sources[j]; si += 1
         f = str((hdir / (s.get('clip') or s.get('photo'))).resolve())
         shots.append(dict(start=round(st, 3), end=round(en, 3), query='', url=s.get('src', ''), source_start=s.get('from', 0.0),
                           file=f, file_start=s.get('from', 0.0), origin=s.get('src', f), candidates=[], blur=[]))
@@ -38,7 +46,6 @@ for i, p in enumerate(phrases):
 TAIL = 3.2
 total = round(t + TAIL, 3)
 scenes[-1]['end'] = total; scenes[-1]['shots'][-1]['end'] = total
-if si > len(sources): print(f'WARN: кадров {len(sources)}, нужно {si} — будут повторы')
 tmpl = json.load(open(ROOT / 'projects/messi/project.json'))['settings']
 tmpl.update(subtitles=False, music_db=0.0, subs_hide=[])
 proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file='', words=[], total=total)
