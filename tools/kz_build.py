@@ -25,6 +25,7 @@ def dur(p):
 # --- таймлайн и кадры
 TAIL = 3.2
 PH_MAX = 4.5
+CLIP_MAX = 5.0   # один клип — не дольше 5 с за ролик (длинный общий план скучный)
 durs = [dur(p) for p in phrases]
 WORD_T = None
 if VOICE:
@@ -67,7 +68,7 @@ if VOICE:
 demand = sum(durs) + TAIL
 clips = [x for x in sources if 'clip' in x and x.get('to', 1e9) - x.get('from', 0) >= 0.8]
 photos = [x for x in sources if 'photo' in x]
-clip_sum = sum(min(x['to'] - x['from'], 6.0) for x in clips)
+clip_sum = sum(min(x['to'] - x['from'], CLIP_MAX) for x in clips)
 slow = 1.0
 if clip_sum + len(photos) * 3.0 < demand and clip_sum:
     slow = min(2.0, (demand - len(photos) * 3.0) / clip_sum * 1.08)
@@ -84,7 +85,7 @@ pool = [x for x in sources if x in clips or x in photos]
 order = list(range(len(pool)))
 # на хвост — самый длинный кадр (фото или длинный клип), чтобы концовка не «залезла» в соседний
 cons = {}
-def avail(x): return PH_MAX + 1.5 if 'photo' in x else x['to'] - x['from'] - cons.get(id(x), 0.0)
+def avail(x): return PH_MAX + 1.5 if 'photo' in x else min(x['to'] - x['from'], CLIP_MAX) - cons.get(id(x), 0.0)
 tail_j = max(order[len(order) // 2:], key=lambda j: avail(pool[j]))   # хвост — из второй половины списка: тематические кадры начала не уходят в конец
 order.remove(tail_j)
 t, si, scenes, used = 0.0, 0, [], set()
