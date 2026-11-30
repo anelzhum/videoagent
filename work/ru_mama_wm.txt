@@ -1,0 +1,4 @@
+rashford|Marcus Rashford|8
+hakimi|Achraf Hakimi|8
+sterling|Raheem Sterling|8
+suarez|Luis Suárez|8
