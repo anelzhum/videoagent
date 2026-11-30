@@ -1,26 +1,22 @@
 [
  {
-  "photo": "pics/o_airport.jpg",
+  "photo": "pics/c_airport.jpg",
   "at": 1
  },
  {
-  "photo": "pics/o_family.jpg",
+  "photo": "pics/c_family.jpg",
   "at": 1
  },
  {
-  "photo": "pics/o_night.jpg",
+  "photo": "pics/c_night.jpg",
   "at": 2
  },
  {
-  "clip": "clips/dad_face.mp4",
-  "from": 0.0,
-  "to": 0.67,
+  "photo": "pics/c_trophy.jpg",
   "at": 2
  },
  {
-  "clip": "clips/cry_watch.mp4",
-  "from": 0.0,
-  "to": 1.32,
+  "photo": "pics/c_team.jpg",
   "at": 3
  },
  {
