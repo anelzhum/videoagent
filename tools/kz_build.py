@@ -24,7 +24,7 @@ def dur(p):
     return round(max(2.4, n / 16 + 0.8), 2)
 
 # --- таймлайн и кадры
-TAIL = 3.2
+TAIL = CFG.get('tail', 3.2)
 PH_MAX = 4.5
 CLIP_MAX = 5.0   # один клип — не дольше 5 с за ролик (длинный общий план скучный)
 durs = [dur(p) for p in phrases]
@@ -35,7 +35,7 @@ if VOICE:
     VOICE = str(Path(VOICE).resolve())
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
     pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
-    segs, _ = WhisperModel('small', compute_type='int8').transcribe(pcm, language='kk', word_timestamps=True)
+    segs, _ = WhisperModel('small', compute_type='int8').transcribe(pcm, language=CFG.get('lang', 'kk'), word_timestamps=True)
     heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
     norm = lambda x: re.sub(r'[^0-9a-zа-яёәғқңөұүһі]', '', x.lower())
     # выравнивание по буквам: каждому слову сценария — время слова в речи
@@ -214,15 +214,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 (hdir / 'titles.ass').write_text(head + '\n'.join(ev) + '\n', encoding='utf-8')
 subprocess.run(['videoagent', 'render', str(hdir), '--music', music, '--no-subs'], check=True, cwd=ROOT, capture_output=True)
-out = hdir / (f'{hero}_kz_voice.mp4' if VOICE else f'{hero}_kz.mp4')
+out = hdir / (f"{hero}_{CFG.get('lang', 'kz')}_voice.mp4" if VOICE else f'{hero}_kz.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(hdir / 'final.mp4'), '-vf', f"subtitles=titles.ass:fontsdir={ROOT / 'fonts'}",
                 '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-pix_fmt', 'yuv420p',
                 '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', str(out)], check=True, cwd=hdir)
-anim = hdir / 'sub_kk.mov'
-subprocess.run(['python3', str(ROOT / 'tools/subscribe_anim.py'), '--lang', 'kk', '--out', str(anim)], check=True, capture_output=True)
-tmp = hdir / 'with_sub.mp4'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-itsoffset', f'{t:.3f}', '-i', str(anim), '-filter_complex',
-                '[0:v][1:v]overlay=0:0:eof_action=pass[v]', '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '20',
-                '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', str(tmp)], check=True)
-tmp.replace(out)
+if CFG.get('sub_anim', True):
+  anim = hdir / 'sub_kk.mov'
+  subprocess.run(['python3', str(ROOT / 'tools/subscribe_anim.py'), '--lang', 'kk', '--out', str(anim)], check=True, capture_output=True)
+  tmp = hdir / 'with_sub.mp4'
+  subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-itsoffset', f'{t:.3f}', '-i', str(anim), '-filter_complex',
+                  '[0:v][1:v]overlay=0:0:eof_action=pass[v]', '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '20',
+                  '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', str(tmp)], check=True)
+  tmp.replace(out)
 print(out, round(total, 1), 's,', len(phrases), 'фраз,', si, 'кадров')
