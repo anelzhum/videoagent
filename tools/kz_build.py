@@ -132,7 +132,10 @@ for i, p in enumerate(phrases):
     t += d
 total = round(t + TAIL, 3)
 scenes[-1]['end'] = total; scenes[-1]['shots'][-1]['end'] = total
-tmpl = json.load(open(ROOT / 'projects/messi/project.json'))['settings']
+_tp = ROOT / 'projects/messi/project.json'
+if _tp.exists(): tmpl = json.load(open(_tp))['settings']
+else:
+    import dataclasses; sys.path.insert(0, str(ROOT)); from videoagent.project import Settings; tmpl = dataclasses.asdict(Settings())
 tmpl.update(subtitles=False, music_db=CFG.get('music_db', -17.0) if VOICE else 0.0, subs_hide=[])
 proj = dict(title=hero, settings=tmpl, scenes=scenes, voice_file=VOICE, words=[], total=total)
 json.dump(proj, open(hdir / 'project.json', 'w'), ensure_ascii=False, indent=1)
