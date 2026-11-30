@@ -1,12 +1,17 @@
 [
- {"clip":"clips/fist.mp4","from":0,"to":3,"at":1},
+ {"clip":"clips/fist.mp4","from":0,"to":2,"at":1},
+ {"clip":"clips/m_cel.mp4","from":0,"to":2,"at":1},
  {"clip":"clips/trophies.mp4","from":0,"to":3.3,"at":2},
- {"clip":"clips/trophies2.mp4","from":0,"to":3.3,"at":3},
- {"clip":"clips/medal.mp4","from":0,"to":3.5,"at":4},
+ {"clip":"clips/graffiti.mp4","from":0,"to":2.5,"at":3},
+ {"clip":"clips/m_salute.mp4","from":0,"to":2,"at":3},
+ {"clip":"clips/medal.mp4","from":0,"to":2,"at":4},
+ {"clip":"clips/m_team.mp4","from":0,"to":2,"at":4},
  {"clip":"clips/stage.mp4","from":0,"to":3.5,"at":5},
- {"clip":"clips/dribble.mp4","from":0,"to":3.5,"at":6},
+ {"clip":"clips/dribble.mp4","from":0,"to":2.2,"at":6},
+ {"clip":"clips/m_back.mp4","from":0,"to":2,"at":6},
  {"clip":"clips/interview.mp4","from":0,"to":3,"at":7},
- {"clip":"clips/face.mp4","from":0,"to":3.3,"at":8},
+ {"clip":"clips/face.mp4","from":0,"to":2,"at":8},
+ {"clip":"clips/m_point.mp4","from":0,"to":1.8,"at":8},
  {"photo":"pics/messi.jpg","at":9},
  {"clip":"clips/smile.mp4","from":0,"to":5}
 ]
