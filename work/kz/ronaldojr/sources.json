@@ -1,0 +1,80 @@
+[
+ {
+  "photo": "pics/father_pair.jpg",
+  "at": 1
+ },
+ {
+  "clip": "clips/dad_walk.mp4",
+  "from": 0.0,
+  "to": 1.32,
+  "at": 1
+ },
+ {
+  "clip": "clips/dad_kid.mp4",
+  "from": 0.0,
+  "to": 0.82,
+  "at": 2
+ },
+ {
+  "clip": "clips/dad_face.mp4",
+  "from": 0.0,
+  "to": 0.92,
+  "at": 2
+ },
+ {
+  "clip": "clips/cry_watch.mp4",
+  "from": 0.0,
+  "to": 1.32,
+  "at": 3
+ },
+ {
+  "clip": "clips/cry_napkin.mp4",
+  "from": 0.0,
+  "to": 1.52,
+  "at": 3
+ },
+ {
+  "clip": "clips/watch1.mp4",
+  "from": 0.0,
+  "to": 5.95,
+  "at": 4
+ },
+ {
+  "clip": "clips/team.mp4",
+  "from": 0.0,
+  "to": 13.95,
+  "at": 5
+ },
+ {
+  "clip": "clips/jrwalk.mp4",
+  "from": 0.0,
+  "to": 4.65,
+  "at": 6
+ },
+ {
+  "clip": "clips/youth.mp4",
+  "from": 0.0,
+  "to": 14.55,
+  "at": 7
+ },
+ {
+  "photo": "pics/og1.jpg",
+  "at": 8
+ },
+ {
+  "clip": "clips/watch2.mp4",
+  "from": 0.0,
+  "to": 1.68,
+  "at": 8
+ },
+ {
+  "clip": "clips/jrtrophy.mp4",
+  "from": 0.0,
+  "to": 2.42
+ },
+ {
+  "clip": "clips/jrport2.mp4",
+  "from": 0.0,
+  "to": 2.25
+ }
+]
