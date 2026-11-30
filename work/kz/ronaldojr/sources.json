@@ -1,24 +1,20 @@
 [
  {
-  "photo": "pics/father_pair.jpg",
+  "photo": "pics/o_airport.jpg",
   "at": 1
  },
  {
-  "clip": "clips/dad_walk.mp4",
-  "from": 0.0,
-  "to": 1.32,
+  "photo": "pics/o_family.jpg",
   "at": 1
  },
  {
-  "clip": "clips/dad_kid.mp4",
-  "from": 0.0,
-  "to": 0.82,
+  "photo": "pics/o_night.jpg",
   "at": 2
  },
  {
   "clip": "clips/dad_face.mp4",
   "from": 0.0,
-  "to": 0.92,
+  "to": 0.67,
   "at": 2
  },
  {
@@ -32,6 +28,10 @@
   "from": 0.0,
   "to": 1.52,
   "at": 3
+ },
+ {
+  "photo": "pics/o_portrait_jr.jpg",
+  "at": 4
  },
  {
   "clip": "clips/watch1.mp4",
