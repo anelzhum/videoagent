@@ -20,10 +20,10 @@
    "from": "#0",
    "to": "#103",
    "case": "lower",
-   "size": 40,
+   "size": 64,
    "pos": [
     0.5,
-    0.8
+    0.76
    ],
    "skip": [
     0,
@@ -90,8 +90,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.08,
-    0.22
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -129,8 +129,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -163,8 +163,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -202,8 +202,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -236,8 +236,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -275,8 +275,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -314,8 +314,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",
@@ -358,8 +358,8 @@
    "kind": "title",
    "align": "left",
    "pos": [
-    0.06,
-    0.16
+    0.1,
+    0.17
    ],
    "gap": 0.12,
    "anim": "pop",

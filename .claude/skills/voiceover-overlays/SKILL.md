@@ -298,9 +298,9 @@ def blit(frame, sp, x, y, scale=1.0, alpha=1.0, rot=0.0, blur=0.0, sx=None):
         reg[:, :, :3] = col.astype(np.uint8); reg[:, :, 3:4] = (oa * 255).astype(np.uint8)
 
 # ---------------- Instagram Reels safe zone (1080x1920 frame, 1012x1440 grid) ----------------
-SAFE = {"x0": 34 / 1080, "x1": 1046 / 1080, "y0": 240 / 1920, "y1": 1680 / 1920,   # blind zones top/bottom 240px
-        "nx": 900 / 1080, "ny": 1340 / 1920}                                          # bottom-right buttons notch
-MAXW = 0.78  # max text/plate width as share of frame width
+SAFE = {"x0": 108 / 1080, "x1": 929 / 1080, "y0": 307 / 1920, "y1": 1536 / 1920,  # STANDARD.md: text x 0.10-0.86, y 0.16-0.80   # blind zones top/bottom 240px
+        "nx": 896 / 1080, "ny": 1056 / 1920}                                          # bottom-right buttons notch
+MAXW = 0.70  # max text/plate width as share of frame width
 
 def safe_center(x, y, hw, hh, W, H):
     """clamp a box centre (px) with half-size hw,hh into the safe zone"""
