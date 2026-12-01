@@ -1,0 +1,63 @@
+[
+ {
+  "clip": "clips/c_trophy.mp4",
+  "from": 0,
+  "to": 3.4,
+  "at": 1
+ },
+ {
+  "clip": "clips/c_hand.mp4",
+  "from": 0,
+  "to": 3.2,
+  "at": 2
+ },
+ {
+  "clip": "clips/c_trophyz.mp4",
+  "from": 0,
+  "to": 3.4,
+  "at": 3
+ },
+ {
+  "clip": "clips/c_hall.mp4",
+  "from": 0,
+  "to": 3,
+  "at": 4
+ },
+ {
+  "clip": "clips/c_host.mp4",
+  "from": 0,
+  "to": 2.5,
+  "at": 5
+ },
+ {
+  "clip": "clips/c_stand.mp4",
+  "from": 0,
+  "to": 2,
+  "at": 5
+ },
+ {
+  "clip": "clips/c_int1.mp4",
+  "from": 0,
+  "to": 2.6,
+  "at": 6
+ },
+ {
+  "clip": "clips/c_int2.mp4",
+  "from": 0,
+  "to": 3.2,
+  "at": 7
+ },
+ {
+  "clip": "clips/c_crowd.mp4",
+  "from": 0,
+  "to": 2.5,
+  "at": 8
+ },
+ {
+  "photo": "pics/messi.jpg",
+  "at": 9
+ },
+ {
+  "photo": "pics/messi2.jpg"
+ }
+]
