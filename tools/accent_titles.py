@@ -4,7 +4,8 @@ python3 tools/accent_titles.py <текст.txt> <звук> <out.ass> [--lang ru]
   *слово*   — акцент: Ouvality строчными, жёлтым (имена с заглавной)
   ^СЛОВО^   — в заголовок белым Druk Wide капсом (рядом с акцентом)
   #18 лет#  — крупная цифра по центру: Druk Cyr Super, жёлтая цифра + белое слово
-Заголовок встаёт на своём слове и висит до конца фразы (≥1.2 с); пока он на экране — субтитров нет.
+Заголовок встаёт на своём слове и висит до конца фразы (≥1.2 с). Субтитры — все слова, кроме слов заголовка;
+  строка с «!» в начале — хук (заголовок повторяет фразу, субтитров нет).
 Безопасная зона: x 0.10–0.80, заголовок y ≈ 0.17, цифры y ≈ 0.30, субтитры y ≈ 0.59 (внутри рамки) по центру.
 """
 import argparse, difflib, re, subprocess
@@ -22,6 +23,8 @@ FD = ImageFont.truetype(str(ROOT / 'fonts/DrukWideCyr-Bold.otf'), 100)
 FO = ImageFont.truetype(str(ROOT / 'fonts/Ouvality-Regular.ttf'), 100)
 
 phrases = [l.strip() for l in open(a.text, encoding='utf-8') if l.strip() and not l.startswith('#!')]
+HOOK = {i for i, p in enumerate(phrases) if p.startswith('!')}          # «!» в начале — большой заголовок-хук
+phrases = [p.lstrip('!') for p in phrases]
 # токены: (слово, вид) вид: '' | 'acc' | 'cap' | 'num'
 def toks(p):
     out = []
@@ -63,13 +66,29 @@ def disp(w, kind):
         return w if core[:1].isupper() else w.lower()
     return w.upper()
 POP = r'\fad(80,0)\fscx85\fscy85\t(0,110,\fscx100\fscy100)'
-ev, busy = [], []
+ev, busy, hide = [], [], set()
 X0, MAXW = 108, 760
 for i, t in enumerate(T):
     ks = [k for k, f in enumerate(flat) if f[2] == i and f[1]]
     if not ks: continue
     a0 = S[ks[0]]; a1 = max(pend[i] - 0.05, a0 + 1.2)
-    busy.append((a0 - 0.1, a1))
+    if i in HOOK:   # хук как у Артура: жёлтая строка Druk Cyr, крупный белый Druk Wide, рукописный акцент
+        busy.append((pstart[i] - 0.1, pend[i]))
+        y, x, prev = 300, 0.0, None
+        FC = ImageFont.truetype(str(ROOT / 'fonts/DrukCyr-Super.ttf'), 100)
+        for k in ks:
+            w, kind = flat[k][0], flat[k][1]; txt = disp(w, kind)
+            if kind == 'num': fs, tag, step, f_, kk = 185, "\\fnDruk Cyr\\b0\\fs185\\1c&H0000E6FF&", 170, FC, 0.76
+            elif kind == 'cap': fs, tag, step, f_, kk = 110, "\\fs110", 118, FD, 0.86
+            else: fs, tag, step, f_, kk = 230, "\\fnOuvality\\b0\\fs230\\1c&H0000E6FF&\\bord0\\shad3", 150, FO, 0.82
+            wd = f_.getlength(txt) * fs / 100 * kk
+            if prev is not None and (kind != prev or x + 25 + wd > 860): y += pstep; x = 0.0
+            elif x: x += 25
+            yy = y - (60 if kind == 'acc' else 0)
+            ev.append(f"Dialogue: 1,{ts(S[k])},{ts(pend[i] - 0.05)},T,,0,0,0,,{{\\an7\\pos({108 + x:.0f},{yy}){tag}{POP}}}{txt}")
+            x += wd; prev, pstep = kind, step
+        continue
+    hide.update(ks)
     nums = [k for k in ks if flat[k][1] == 'num']
     if nums:   # крупная цифра по центру: первое слово жёлтым, остальное белым
         y = int(H * 0.30)
@@ -92,7 +111,7 @@ for i, t in enumerate(T):
 # субтитры: по одному слову, строчными, только когда нет заголовка
 for k, (w, kind, i) in enumerate(flat):
     s_ = S[k]; e_ = S[k + 1] if k + 1 < len(flat) and S[k + 1] - s_ < 1.2 else E[k] + 0.25
-    if any(b0 <= s_ < b1 for b0, b1 in busy): continue
+    if k in hide or any(b0 <= s_ < b1 for b0, b1 in busy): continue   # субтитры пропускаем только у слов заголовка
     txt = w.replace('—', '-').strip('«»"').lower() if not w[:1].isupper() or k == 0 or flat[k - 1][0][-1:] in '.?!' else w.strip('«»"')
     txt = txt.rstrip('.,:;!?') or txt
     if txt[:1].isupper() and (k == 0 or flat[k - 1][0][-1:] in '.?!'): txt = txt.lower()
