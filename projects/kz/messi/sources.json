@@ -1,0 +1,132 @@
+[
+ {
+  "clip": "raw/00.mp4",
+  "from": 0.0,
+  "to": 2.6
+ },
+ {
+  "clip": "raw/01.mp4",
+  "from": 0.6,
+  "to": 1.6
+ },
+ {
+  "clip": "raw/02.mp4",
+  "from": 0.0,
+  "to": 2.0
+ },
+ {
+  "clip": "raw/03.mp4",
+  "from": 0.0,
+  "to": 1.2
+ },
+ {
+  "clip": "raw/04.mp4",
+  "from": 0.0,
+  "to": 1.6
+ },
+ {
+  "clip": "raw/05.mp4",
+  "from": 0.0,
+  "to": 1.5
+ },
+ {
+  "clip": "raw/06.mp4",
+  "from": 0.0,
+  "to": 3.3
+ },
+ {
+  "clip": "raw/07.mp4",
+  "from": 0.0,
+  "to": 1.2
+ },
+ {
+  "clip": "raw/08.mp4",
+  "from": 0.0,
+  "to": 1.3
+ },
+ {
+  "clip": "raw/09.mp4",
+  "from": 0.0,
+  "to": 2.1
+ },
+ {
+  "clip": "raw/10.mp4",
+  "from": 0.0,
+  "to": 3.4
+ },
+ {
+  "clip": "raw/11.mp4",
+  "from": 0.0,
+  "to": 1.8
+ },
+ {
+  "clip": "raw/12.mp4",
+  "from": 0.0,
+  "to": 1.8
+ },
+ {
+  "clip": "raw/13.mp4",
+  "from": 0.0,
+  "to": 2.7
+ },
+ {
+  "clip": "raw/s12.mp4",
+  "from": 0.0,
+  "to": 7.0
+ },
+ {
+  "clip": "raw/14.mp4",
+  "from": 0.0,
+  "to": 3.9
+ },
+ {
+  "clip": "raw/15.mp4",
+  "from": 0.0,
+  "to": 1.4
+ },
+ {
+  "clip": "raw/16.mp4",
+  "from": 0.0,
+  "to": 1.5
+ },
+ {
+  "clip": "raw/17.mp4",
+  "from": 0.0,
+  "to": 3.43
+ },
+ {
+  "clip": "raw/18.mp4",
+  "from": 0.0,
+  "to": 1.4
+ },
+ {
+  "clip": "raw/19.mp4",
+  "from": 0.0,
+  "to": 1.3
+ },
+ {
+  "clip": "raw/s24.mp4",
+  "from": 0.0,
+  "to": 4.5
+ },
+ {
+  "clip": "raw/20.mp4",
+  "from": 0.0,
+  "to": 1.8
+ },
+ {
+  "clip": "raw/s60.mp4",
+  "from": 0.0,
+  "to": 8.0
+ },
+ {
+  "clip": "raw/21.mp4",
+  "from": 0.0,
+  "to": 1.83
+ },
+ {
+  "clip": "raw/22.mp4",
+  "from": 0.0,
+  "to": 2.7
+ }
+]
