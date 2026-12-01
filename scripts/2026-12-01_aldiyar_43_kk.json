@@ -7,7 +7,7 @@
   0,
   77.531
  ],
- "music": "calm/calm_01.m4a",
+ "music": "calm/calm_06.m4a",
  "music_db": -10,
  "names": [
   "Алдияр",
@@ -115,13 +115,8 @@
   "words": "a2.json"
  },
  "tail": {
-  "dur": 1.5,
-  "text": [
-   [
-    0.0,
-    "жазылып қой!"
-   ]
-  ]
+  "dur": 0,
+  "text": []
  },
  "shots": [
   {
