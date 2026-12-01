@@ -76,7 +76,7 @@ def layout(chunk, box, mode):
     """Раскладка слов чанка в box=(x0,y0,x1,y1). mode: white|full. -> [(x,y,img)]"""
     x0, y0, x1, y1 = box
     bw = x1 - x0
-    size = 150 if mode == 'white' else 128
+    size = 150 if mode == 'white' else 84
     while True:
         f = font(BIG, size)
         sp = size * 0.22
@@ -244,7 +244,9 @@ def main():
                              [[c[0] + i * 0.18, 0, w] for i, w in enumerate(c[1].split())])
     all_chunks += chunks(mid_words, t_mid - a)
     t_out = t_mid + (b - a)
-    for c in outro['text']:
+    if outro.get('script'):
+        all_chunks += chunks(align(outro['script'], json.load(open(src(outro['words'])))), t_out)
+    for c in outro.get('text', []) if not outro.get('script') else []:
         all_chunks += chunks([[t_out + c[0] + i * 0.18, 0, w] for i, w in enumerate(c[1].split())])
     t_tail = t_out + outro['dur']
     for c in plan['tail']['text']:
@@ -257,6 +259,19 @@ def main():
     shots = [dict(intro, kind='arthur', t0=0, t1=t_mid)]
     for s in plan['shots']:
         shots.append(dict(s, t0=t_mid + s['a'] - a, t1=t_mid + s['b'] - a))
+    # склейку двигаем на начало ближайшей фразы: текст следующего кадра не мелькает на предыдущем
+    starts = sorted(c['t'] for c in all_chunks)
+    for i in range(1, len(shots) - 0):
+        if i >= len(shots) or i == 1: continue
+        b0 = shots[i]['t0']
+        near = [t for t in starts if b0 - 1.0 < t < b0 - 0.01 and t > shots[i - 1]['t0'] + 0.8]
+        if near:
+            nb = max(near)
+            while True:  # цепочка близких фраз - режем по самой ранней
+                prev = [t for t in starts if nb - 0.9 < t < nb - 0.01 and t > shots[i - 1]['t0'] + 0.8]
+                if not prev: break
+                nb = min(prev)
+            shots[i - 1]['t1'] = shots[i]['t0'] = nb
     shots.append(dict(outro, kind='arthur', t0=t_out, t1=t_out + outro['dur']))
     shots.append(dict(kind='tail', t0=t_tail, t1=total))
 
