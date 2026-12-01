@@ -682,15 +682,16 @@ def transition(kind, prev, cur, p, W):
     return cur
 
 # ---------------- audio ----------------
-def _load(path, sr=48000):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(sr), "-"], capture_output=True).stdout
+def _load(path, sr=48000, lufs=None):
+    af = ["-af", "loudnorm=I=%s:TP=-1.5:LRA=11" % lufs] if lufs is not None else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, *af, "-f", "f32le", "-ac", "2", "-ar", str(sr), "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 
 def mix_audio(plan, voice_path, base, dur, sr=48000):
     """voice + quiet music bed (looped) + synthesized sub-bass hits on given words -> wav"""
-    v = _load(voice_path, sr); n = max(len(v), int(dur * sr)); out = np.zeros((n, 2), np.float32); out[:len(v)] += v
+    v = _load(voice_path, sr, plan.get("voice_lufs", -14)); n = max(len(v), int(dur * sr)); out = np.zeros((n, 2), np.float32); out[:len(v)] += v
     if plan.get("music"):
-        m = _load(os.path.join(base, plan["music"]), sr)
+        m = _load(os.path.join(base, plan["music"]), sr, plan.get("music_lufs", -14))
         if len(m):
             m = np.tile(m, (n // len(m) + 1, 1))[:n] * (10 ** (plan.get("music_db", -24) / 20))
             fade = int(sr * 1.0); m[-fade:] *= np.linspace(1, 0, fade)[:, None]
