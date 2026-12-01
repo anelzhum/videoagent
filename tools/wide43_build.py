@@ -37,15 +37,31 @@ def fix(word):
     core = re.sub(r'[^\w:\-]', '', word)
     low = core.lower()
     low = plan['fix'].get(low, low)
-    out = NAMES.get(low, low)
+    out = core if plan.get('keep_case') else NAMES.get(low, low)
     tail = word[len(word.rstrip('.,!?)')):]
     tail = tail.replace('.', '')
-    return out + (tail if tail in (',', '!', '?') else ''), low.strip(',') in KEY
+    return out + (tail if tail in (',', '!', '?') else ''), any(low.strip(',').startswith(k) for k in KEY)
+
+def align(script, ww):
+    """Текст сценария на тайминги распознанных слов (по доле символов)."""
+    norm = lambda x: re.sub(r'[^\w]', '', x)
+    cum, pos = [], 0
+    for st, en, w in ww:
+        n = max(1, len(norm(w))); cum.append((pos, pos + n, st, en)); pos += n
+    words = script.split(); tot = sum(max(1, len(norm(w))) for w in words); out, p = [], 0
+    for w in words:
+        c = p / tot * pos
+        for a0, a1, st, en in cum:
+            if c < a1:
+                out.append([st + (en - st) * (c - a0) / (a1 - a0), 0, w]); break
+        else: out.append([cum[-1][3], 0, w])
+        p += max(1, len(norm(w)))
+    return out
 
 def chunks(words, t0=0.0):
     """words: [start, end, text] -> чанки по 1-3 слова: [{'t':..., 'words':[(t, text, key)]}]"""
     res, cur = [], []
-    small = {'в', 'с', 'на', 'за', 'и', 'а', 'к', 'по', 'у', 'о', 'что', 'ведь', 'не', 'его', 'для', 'это', 'до'}
+    small = {'в', 'с', 'на', 'за', 'и', 'а', 'к', 'по', 'у', 'о', 'что', 'ведь', 'не', 'его', 'для', 'это', 'до', 'ал', 'және', 'бұл', 'оның'}
     for s, e, w in words:
         txt, key = fix(w)
         if not txt: continue
@@ -214,12 +230,16 @@ def main():
     intro = plan['intro']; outro = plan['outro']
     t_mid = intro['dur']
     mid_words = [w for w in vo if a <= w[0] < b]
+    if plan.get('script'):
+        mid_words = align(plan['script'], mid_words)
     for i in range(len(mid_words) - 1, 0, -1):  # «23 00» -> «23:00»
         if re.fullmatch(r'\d{1,2}', mid_words[i-1][2].strip('.,')) and re.fullmatch(r'[.:]?\d\d', mid_words[i][2]):
             mid_words[i-1] = [mid_words[i-1][0], mid_words[i][1], mid_words[i-1][2].strip('.,') + ':' + mid_words[i][2].lstrip('.:')]
             del mid_words[i]
     all_chunks = []
-    for c in intro['text']:
+    if intro.get('script'):
+        all_chunks += chunks(align(intro['script'], json.load(open(src(intro['words'])))))
+    for c in intro.get('text', []) if not intro.get('script') else []:
         all_chunks += chunks([[c[0], c[0] + .3, w] for w in c[1].split()] if False else
                              [[c[0] + i * 0.18, 0, w] for i, w in enumerate(c[1].split())])
     all_chunks += chunks(mid_words, t_mid - a)
@@ -267,19 +287,26 @@ def main():
     enc.stdin.close(); enc.wait()
 
     # звук: Артур + озвучка + Артур, музыка ровно на music_db тише, лимитер
+    def lufs(f):
+        r = subprocess.run(['ffmpeg', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
+    ref = (lufs(src(intro['src'])) + lufs(src(outro['src']))) / 2
+    g_in, g_out = -14 - lufs(src(intro['src'])), -14 - lufs(src(outro['src']))
+    g_vo = -14 - lufs(src(plan['voice']))
+    print(f'Артур {ref:.1f} LUFS, озвучка подгоняется к той же громкости')
     aud = out / 'voice.wav'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y',
                     '-i', src(intro['src']), '-ss', str(a), '-to', str(b), '-i', src(plan['voice']), '-i', src(outro['src']),
                     '-filter_complex',
-                    f"[0:a]atrim=0:{intro['dur']},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[x];"
-                    f"[1:a]loudnorm=I=-14:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[y];"
-                    f"[2:a]atrim=0:{outro['dur']},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[z];"
+                    f"[0:a]atrim=0:{intro['dur']},asetpts=N/SR/TB,volume={g_in}dB,aresample=48000,aformat=channel_layouts=stereo[x];"
+                    f"[1:a]volume={g_vo}dB,aresample=48000,aformat=channel_layouts=stereo[y];"
+                    f"[2:a]atrim=0:{outro['dur']},asetpts=N/SR/TB,volume={g_out}dB,aresample=48000,aformat=channel_layouts=stereo[z];"
                     f"[x][y][z]concat=n=3:v=0:a=1,apad=whole_dur={total}[v]", '-map', '[v]', str(aud)], check=True)
     md = plan.get('music_db', -17)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(out / 'video.mp4'), '-i', str(aud),
                     '-stream_loop', '-1', '-i', str(ROOT / 'music' / plan['music']),
                     '-filter_complex',
-                    f"[2:a]atrim=0:{total},loudnorm=I={-14 + md}:TP=-3,aresample=48000,aformat=channel_layouts=stereo,"
+                    f"[2:a]atrim=0:{total},volume={-14 + md - lufs(str(ROOT / "music" / plan["music"]))}dB,aresample=48000,aformat=channel_layouts=stereo,"
                     f"afade=t=out:st={total - 2}:d=2[m];[1:a][m]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]",
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                     str(out / plan['out'])], check=True)
