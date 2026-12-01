@@ -26,7 +26,7 @@ def dur(p):
 # --- таймлайн и кадры
 TAIL = CFG.get('tail', 3.2)
 PH_MAX = 4.5
-CLIP_MAX = 5.0   # один клип — не дольше 5 с за ролик (длинный общий план скучный)
+CLIP_MAX = CFG.get('clip_max', 5.0)   # один клип — не дольше 5 с за ролик (длинный общий план скучный)
 durs = [dur(p) for p in phrases]
 WORD_T = None
 if VOICE:
