@@ -97,7 +97,7 @@ python3 ~/vo/transcribe.py voice.m4a --lang ru
 - **Переход** `transition`: cut (стиль Артура) | whip | flash | zoom | blur | fade. `punch: ["#N"]` — короткий зум-толчок фона на слове.
 - **Звук:** `music` + `music_db` — фоновая музыка; `hits` — басовые удары на словах; `hit_db` — их громкость (по умолчанию -6).
 - **Элементы** (`pos` — доли кадра [x, y]; `size` — px при ширине 1080; цвета: white, accent, yellow, orange, red, green, blue, dark, #HEX; `t` — `"#N"` или секунды):
-  - `captions` — субтитры по одному слову: `from`, `to`, `fix`, `skip`, `pos` [0.5, 0.8], `size` 40.
+  - `captions` — субтитры по одному слову: `from`, `to`, `fix`, `skip`, `pos` [0.5, 0.8], `size` 40, `case` — `"lower"` (строчными — правило владельца) или капс по умолчанию.
   - `title` — строки слов. Слово: `[текст, "#N"]`, `[текст, "#N", цвет]` или `[текст, "#N", цвет, шрифт]`. Шрифты: heavy (Druk Wide) | callig (каллиграфия) | script (жирный рукописный) | serifnum (цифры с засечками) | serif (курсив) | sans. Параметры: `align` center|left; `gap` (0.02 — плотно, как у Артура); у строки `dx`/`dy` — сдвиг в долях размера, для наложения скрипта на капс; `anim` slam|pop|fade|rise|type.
   - `image` — `src` (PNG-вырезка человека/предмета, скриншот, фото), `t`, `pos`, `w`, `rot`, `border`, `anim` pop|drop|slide.
   - explainer-набор: `serif`, `tag`, `sticker`, `button`, `counter` (`style:"type"` для годов), `labels`, `cloud`, `checklist`.
@@ -419,7 +419,8 @@ def it_captions(cx, it, idx):
     if cur is None or cur in skip: return
     nxt = WORDS[cur + 1]["s"] if cur + 1 < len(WORDS) else WORDS[cur]["e"] + 0.4
     if cx.t > max(nxt, WORDS[cur]["e"] + 0.05) + (0.35 if cur == i1 else 0): return
-    txt = fix.get(str(cur), WORDS[cur]["w"].strip(",.!?:;—«»\"")).upper()
+    txt = fix.get(str(cur), WORDS[cur]["w"].strip(",.!?:;—«»\""))
+    txt = txt.lower() if it.get("case") == "lower" else txt.upper()
     if not txt: return
     ft = font(role, size); tw = ft.getlength(txt)
     if tw > W * MAXW: size *= W * MAXW / tw; ft = font(role, size); tw = ft.getlength(txt)

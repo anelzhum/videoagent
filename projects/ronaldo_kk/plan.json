@@ -1,0 +1,591 @@
+{
+ "audio": "voice.mp3",
+ "words": "words.json",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "accent": "#FFE600",
+ "grain": 0,
+ "vignette": 0,
+ "music": "music.m4a",
+ "music_db": -24,
+ "hits": [
+  "#0"
+ ],
+ "global": [
+  {
+   "kind": "captions",
+   "from": "#0",
+   "to": "#89",
+   "case": "lower",
+   "size": 40,
+   "pos": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.08,
+    0.22
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 62,
+     "words": [
+      [
+       "НЕГЕ РОНАЛДУ",
+       "#0",
+       "white"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "МЕССИДЕН",
+       "#1",
+       "white"
+      ],
+      [
+       "МЫҚТЫ?",
+       "#1",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 2.0,
+   "t": 0
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.06,
+    0.16
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 110,
+     "words": [
+      [
+       "1.",
+       "#4",
+       "accent"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "АНГЛИЯ",
+       "#4",
+       "white"
+      ],
+      [
+       "ИСПАНИЯ",
+       "#4",
+       "white"
+      ],
+      [
+       "ИТАЛИЯ",
+       "#4",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 12.0,
+   "t": 2.0
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.06,
+    0.16
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 110,
+     "words": [
+      [
+       "146",
+       "#22",
+       "accent"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "ҚҰРАМА",
+       "#23",
+       "white"
+      ],
+      [
+       "ҮШІН",
+       "#23",
+       "white"
+      ],
+      [
+       "ГОЛ",
+       "#23",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 20.0,
+   "t": 11.033332999999999
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.06,
+    0.16
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 110,
+     "words": [
+      [
+       "6",
+       "#38",
+       "accent"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "ӘЛЕМ",
+       "#39",
+       "white"
+      ],
+      [
+       "ЧЕМПИОНАТЫНДА",
+       "#39",
+       "white"
+      ],
+      [
+       "ГОЛ",
+       "#39",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 25.0,
+   "t": 19.033333
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.06,
+    0.16
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 110,
+     "words": [
+      [
+       "41",
+       "#49",
+       "accent"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "ЖАСТА",
+       "#49",
+       "white"
+      ],
+      [
+       "ДА",
+       "#50",
+       "white"
+      ],
+      [
+       "ГОЛ",
+       "#50",
+       "white"
+      ],
+      [
+       "СОҒАДЫ",
+       "#50",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 29.0,
+   "t": 23.633333
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.06,
+    0.16
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 110,
+     "words": [
+      [
+       "1000",
+       "#60",
+       "accent"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "ГОЛҒА",
+       "#60",
+       "white"
+      ],
+      [
+       "ЖУЫҚ",
+       "#60",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 32.0,
+   "t": 27.033333
+  },
+  {
+   "kind": "title",
+   "align": "left",
+   "pos": [
+    0.06,
+    0.16
+   ],
+   "gap": 0.02,
+   "anim": "pop",
+   "lines": [
+    {
+     "size": 62,
+     "words": [
+      [
+       "АЛ СЕН",
+       "#84",
+       "white"
+      ]
+     ]
+    },
+    {
+     "size": 58,
+     "words": [
+      [
+       "КІМНІҢ",
+       "#85",
+       "white"
+      ],
+      [
+       "ЖАНКҮЙЕРІСІҢ?",
+       "#85",
+       "white"
+      ]
+     ]
+    }
+   ],
+   "end": 44.95,
+   "t": 40.599999
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/00.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 2.0,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/01.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 3.633333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/02.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 5.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/03.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 6.533333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/04.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 8.033332999999999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/05.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 9.633332999999999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/06.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 11.033332999999999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/07.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 12.033332999999999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/08.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 14.233332999999998,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/09.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 16.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/10.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 17.833333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/11.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 19.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/12.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 20.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/13.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 22.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/14.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 23.633333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/15.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 25.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/16.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 27.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/17.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 29.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/18.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 30.633333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/19.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 32.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/20.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 33.533333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/21.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 35.033333,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/22.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 36.566666,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/23.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 38.066666,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/24.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 39.599999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/25.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 40.599999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/26.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 42.099999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/27.mp4"
+   },
+   "items": []
+  },
+  {
+   "start": 43.599999,
+   "transition": "cut",
+   "bg": {
+    "type": "video",
+    "src": "clips/28.mp4"
+   },
+   "items": []
+  }
+ ]
+}
