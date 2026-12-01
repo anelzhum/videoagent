@@ -318,10 +318,15 @@ def main():
                     f"[2:a]atrim=0:{outro['dur']},asetpts=N/SR/TB,volume={g_out}dB,aresample=48000,aformat=channel_layouts=stereo[z];"
                     f"[x][y][z]concat=n=3:v=0:a=1,apad=whole_dur={total}[v]", '-map', '[v]', str(aud)], check=True)
     md = plan.get('music_db', -17)
+    # музыку выравниваем по громкости (у треков бывает тихое вступление), затем плавный спад к концу
+    flat = out / 'music_flat.wav'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-stream_loop', '-1', '-ss', str(plan.get('music_start', 0)), '-i', str(ROOT / 'music' / plan['music']),
+                    '-t', str(total), '-af', 'dynaudnorm=f=500:g=31:m=30:p=0.9', str(flat)], check=True)
+    r0, r1 = plan.get('music_ramp', [0, 0])
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(out / 'video.mp4'), '-i', str(aud),
-                    '-stream_loop', '-1', '-i', str(ROOT / 'music' / plan['music']),
+                    '-i', str(flat),
                     '-filter_complex',
-                    f"[2:a]atrim=0:{total},volume={-14 + md - lufs(str(ROOT / "music" / plan["music"]))}dB,aresample=48000,aformat=channel_layouts=stereo,"
+                    f"[2:a]atrim=0:{total},volume={-14 + md - lufs(str(flat))}dB,volume='pow(10,({r0}+({r1}-{r0})*t/{total})/20)':eval=frame,aresample=48000,aformat=channel_layouts=stereo,"
                     f"afade=t=out:st={total - 2}:d=2[m];[1:a][m]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]",
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                     str(out / plan['out'])], check=True)
