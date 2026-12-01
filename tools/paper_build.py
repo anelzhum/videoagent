@@ -156,7 +156,7 @@ def draw_scene(img, i, tl):
     elif sc.get('swap'):         # две карточки меняются местами
         e = ent(); s = ease((a - D * 0.45) / 0.7)
         xl, xr = 330, 760
-        ca, cb = card(cards[0], 420, 560), card(cards[1], 420, 560)
+        cr = sc.get('crops', [None, None]); ca, cb = card(cards[0], 420, 560, cr[0]), card(cards[1], 420, 560, cr[1])
         ya, yb = CY - 30 * math.sin(math.pi * s) * 4, CY + 30 * math.sin(math.pi * s) * 4
         place(img, ca, xl + (xr - xl) * s + drift * 0.5, ya + 120 * (1 - e), -4 + 8 * s, 1.0, e)
         place(img, cb, xr - (xr - xl) * s + drift * 0.5, yb + 120 * (1 - e), 4 - 8 * s, 1.0, e)
