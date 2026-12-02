@@ -92,6 +92,8 @@
 кадры — `projects/kz/<герой>/sources.json` (+ `config.json`: lang, music_db, sub_anim false, hook_count),
 запуск: `python3 tools/kz_build.py <Герой> <сценарий.md> projects/kz/<герой> calm/<трек> projects/kz/<герой>/sources.json <голос.mp3>`.
 Навык voiceover-overlays и videoagent render напрямую для роликов Артура не использовать.
+Рус и каз монтируются одинаково (меняется только язык). Сборщик сам запускает `tools/check_build.py` —
+с ошибками проверки ролик не сдавать.
 
 ## Библиотека кадров — Google Диск
 Папка `videoagent-library` (подпапки `messi`, `ronaldo`, `bellingham`): чистые фото и видео без текста.

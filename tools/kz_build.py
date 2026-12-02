@@ -18,6 +18,10 @@ text = Path(md).read_text(encoding='utf-8')
 sec = re.search(r'^## \d+\. ' + re.escape(hero) + r'\s*$(.*?)(?=^## |\Z)', text, re.S | re.M).group(1)
 phrases = [m.group(1).strip() for m in re.finditer(r'^\d+\. (.+)$', sec, re.M)]
 sources = json.load(open(srcf))
+# язык: из config.json, иначе по буквам текста (казахские ә ғ қ ң ө ұ ү һ і → kk). Монтаж для ru и kk одинаковый.
+LANG = CFG.get('lang') or ('kk' if re.search(r'[әғқңөұүһіӘҒҚҢӨҰҮҺІ]', ' '.join(phrases)) else 'ru')
+LANG = {'kz': 'kk'}.get(LANG, LANG)
+print('язык:', LANG)
 
 def dur(p):
     n = len(p.replace('*', '').replace(' / ', ' '))
@@ -35,7 +39,8 @@ if VOICE:
     VOICE = str(Path(VOICE).resolve())
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
     pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
-    segs, _ = WhisperModel('small', compute_type='int8').transcribe(pcm, language=CFG.get('lang', 'kk'), word_timestamps=True)
+    segs, _ = WhisperModel(CFG.get('whisper_model', 'medium'), compute_type='int8').transcribe(
+        pcm, language=LANG, word_timestamps=True, initial_prompt=' '.join(phrases).replace('*', '').replace(' / ', ' ')[:800])
     heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
     norm = lambda x: re.sub(r'[^0-9a-zа-яёәғқңөұүһі]', '', x.lower())
     # выравнивание по буквам: каждому слову сценария — время слова в речи
@@ -53,12 +58,22 @@ if VOICE:
     mp = {}
     for blk in difflib.SequenceMatcher(a=sc_, b=hc, autojunk=False).get_matching_blocks():
         for j in range(blk.size): mp.setdefault(sidx[blk.a + j], heard[hidx[blk.b + j]][1])
-    WORD_T = []
-    last = 0.0
+    # время слова = по совпавшим буквам; несовпавшие слова — между соседними совпавшими (без накопления сдвига)
+    WORD_T = [mp.get(k) for k in range(len(sw))]
+    last = -1.0
+    for k, tt in enumerate(WORD_T):
+        if tt is not None and tt < last: WORD_T[k] = None
+        elif tt is not None: last = tt
+    known = [k for k, tt in enumerate(WORD_T) if tt is not None]
+    SYNC = len(known) / max(len(sw), 1)
     for k in range(len(sw)):
-        tt = mp.get(k)
-        if tt is None or tt < last: tt = last + 0.05
-        WORD_T.append(tt); last = tt
+        if WORD_T[k] is not None: continue
+        a = max([j for j in known if j < k], default=None); b = min([j for j in known if j > k], default=None)
+        ta = WORD_T[a] if a is not None else 0.0
+        tb = WORD_T[b] if b is not None else (heard[-1][2] if heard else ta + 0.4 * (k - (a or 0)))
+        ia = a if a is not None else -1; ib = b if b is not None else len(sw)
+        WORD_T[k] = ta + (tb - ta) * (k - ia) / (ib - ia)
+    print(f'совпадение текста с голосом: {SYNC:.0%}')
     vend = heard[-1][2] if heard else 0
     # длительности фраз = от первого слова фразы до первого слова следующей
     starts, k = [], 0
@@ -217,16 +232,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 (hdir / 'titles.ass').write_text(head + '\n'.join(ev) + '\n', encoding='utf-8')
 subprocess.run(['videoagent', 'render', str(hdir), '--music', music, '--no-subs'], check=True, cwd=ROOT, capture_output=True)
-out = hdir / (f"{hero}_{CFG.get('lang', 'kz')}_voice.mp4" if VOICE else f'{hero}_kz.mp4')
+out = hdir / (f"{hero}_{LANG}_voice.mp4" if VOICE else f'{hero}_{LANG}.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(hdir / 'final.mp4'), '-vf', f"subtitles=titles.ass:fontsdir={ROOT / 'fonts'}",
                 '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-pix_fmt', 'yuv420p',
                 '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', str(out)], check=True, cwd=hdir)
 if CFG.get('sub_anim', True):
-  anim = hdir / 'sub_kk.mov'
-  subprocess.run(['python3', str(ROOT / 'tools/subscribe_anim.py'), '--lang', 'kk', '--out', str(anim)], check=True, capture_output=True)
+  anim = hdir / f'sub_{LANG}.mov'
+  subprocess.run(['python3', str(ROOT / 'tools/subscribe_anim.py'), '--lang', LANG, '--out', str(anim)], check=True, capture_output=True)
   tmp = hdir / 'with_sub.mp4'
   subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out), '-itsoffset', f'{t:.3f}', '-i', str(anim), '-filter_complex',
                   '[0:v][1:v]overlay=0:0:eof_action=pass[v]', '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '20',
                   '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', str(tmp)], check=True)
   tmp.replace(out)
 print(out, round(total, 1), 's,', len(phrases), 'фраз,', si, 'кадров')
+# автопроверка по STANDARD.md: при ошибке ролик не сдаётся
+json.dump(dict(lang=LANG, sync=SYNC if VOICE else None, x0=X0, maxw=MAXW, ev=ev), open(hdir / 'build_meta.json', 'w'), ensure_ascii=False)
+rc = subprocess.run(['python3', str(ROOT / 'tools/check_build.py'), str(hdir), str(out)]).returncode
+if rc: sys.exit('ПРОВЕРКА НЕ ПРОЙДЕНА — ролик не сдавать, исправить ошибки выше')
