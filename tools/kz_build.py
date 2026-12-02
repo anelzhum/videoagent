@@ -196,9 +196,14 @@ ev = []
 for i, p in enumerate(phrases):
     s = scenes[i]
     hook = i < CFG.get('hook_count', 2)
-    sd, so = (58, 135) if hook else (42, 115)          # размеры: хук крупнее, дальше умеренно
+    # размер по длине слов (как у Артура, DfxvZ0oxk9A): самый крупный, при котором фраза влезает в 760 px
+    # и в ≤ 2 строки (хук) / ≤ 3 строки; короткие слова — крупно, длинные — мельче. Ouvality — пропорционально.
+    lo, hi, ratio, maxl = (46, 80, 2.33, 2) if hook else (36, 58, 2.7, 3)
+    for sd in range(hi, lo - 1, -2):
+        so = round(sd * ratio); lines = layout(p, sd, so, sd * 1.25)
+        if len(lines) <= maxl and all(l[-1][2] + (FO if l[-1][1] else FD).getlength(l[-1][0]) * ((so if l[-1][1] else sd) / 100)
+                                      * (K_O if l[-1][1] else K_D) <= MAXW for l in lines): break
     lead = sd * 1.25
-    lines = layout(p, sd, so, lead)
     n = sum(len(l) for l in lines)
     y0 = int(H * CFG.get('hook_y', 0.17)) if hook else int(H * 0.52)
     end = s['end'] - 0.05 if i < len(phrases) - 1 else t
