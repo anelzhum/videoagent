@@ -1,0 +1,25 @@
+# DhNWVHZNgVA - расшифровка (whisper small, возможны ошибки)
+
+- 0.0-2.5  Three, two, one!
+- 9.0-10.5  Hey, you okay?
+- 10.5-12.5  Of course. I just wanted a healthy baby. I'm happy.
+- 12.5-14.0  She doesn't need to.
+- 17.0-18.2  More tea, Your Majesty?
+- 18.2-19.1  Just a little, please.
+- 19.1-20.6  It's very hot, Daddy. Blow.
+- 22.5-24.6  Hold still, Daddy. You're gonna be so pretty.
+- 24.6-25.6  Pretty. Great.
+- 27.2-28.2  Now we dance.
+- 28.2-30.2  One, two, three. One, two, three.
+- 32.2-34.2  I'm home.
+- 34.2-36.2  Ariel is the best princess.
+- 36.2-38.2  Ariel gave up her voice for a guy she met once. Belle reads books.
+- 38.2-40.2  But Ariel has a tail.
+- 40.2-42.2  Okay. The tail is a strong argument.
+- 42.2-44.2  Don't say anything.
+- 46.2-48.2  Anything happens, they call me. I'm right here.
+- 48.2-50.2  Daddy, it's just school.
+- 51.2-53.2  Honey, we can go.
+- 53.2-55.2  I'm gonna stay. Just a little.
+- 56.2-59.2  Daddy, you raided?
+- 59.2-60.2  Yeah.
