@@ -14,7 +14,7 @@
 
 ### Замира
 ```
-Use the attached photos of this woman as the exact identity reference; keep her real facial features, age and skin tone unchanged. Candid cinematic character frame from a 1997 New Year's Eve romantic comedy. Long glossy hair in a polished voluminous 90s blowout with soft waves, swept away from her face, both eyes fully visible. Soft 90s makeup, warm rose-brown lip liner, satin lips, pearl earrings. Black double-breasted wool coat with gold buttons, cream knitted scarf, cream mittens. Standing at an old snowy street New Year tree market with warm string lights. Playful, slightly guarded expression, glancing just past the camera. Medium three-quarter portrait, eye level. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached photos of this woman as the exact identity reference; keep her real facial features, age and skin tone unchanged. Candid cinematic character frame from a 1997 New Year's Eve romantic comedy. Her own dark brown shoulder-length hair, same length, in a soft voluminous 90s blowout, both eyes fully visible. Soft 90s makeup, warm rose-brown lip liner, satin lips, pearl earrings. Black double-breasted wool coat with gold buttons, cream knitted scarf, cream mittens. Standing at an old snowy street New Year tree market with warm string lights. Playful, slightly guarded expression, glancing just past the camera. Medium three-quarter portrait, eye level. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 
 ### Артур
@@ -29,7 +29,7 @@ Use the attached photos of this man as the exact identity reference; keep his re
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Medium shot at an old snowy street New Year tree market with warm string lights: ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout) on the left grabs the trunk of the very last small fir tree, breathless from running; from the right edge of frame only a man's hand in a brown wool sleeve grabs the same trunk. Falling snow, blurred empty stalls behind. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Medium shot at an old snowy street New Year tree market with warm string lights: ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair) on the left grabs the trunk of the very last small fir tree, breathless from running; from the right edge of frame only a man's hand in a brown wool sleeve grabs the same trunk. Falling snow, blurred empty stalls behind. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
@@ -41,7 +41,7 @@ Handheld camera moves back as she runs in and grabs the tree; a second later the
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Tight two-shot through snowy fir branches: ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout) peeks out on the left, ARTUR (brown wool overcoat, cream cable-knit turtleneck) peeks out on the right, the tree trunk between them, both surprised, eyes locked. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Tight two-shot through snowy fir branches: ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair) peeks out on the left, ARTUR (brown wool overcoat, cream cable-knit turtleneck) peeks out on the right, the tree trunk between them, both surprised, eyes locked. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
@@ -65,7 +65,7 @@ He tightens his grip on the tree, tilts his head and smiles. Very slow push-in. 
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Over ARTUR's blurred right shoulder: close-up of ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout), one eyebrow raised, amused and sceptical, snow on her eyelashes. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Over ARTUR's blurred right shoulder: close-up of ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair), one eyebrow raised, amused and sceptical, snow on her eyelashes. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
@@ -101,7 +101,7 @@ The hand shifts on the trunk and the ring catches the light. Static macro shot. 
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Close-up of ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout), eyes looking down to the right, smile fading, suspicious. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Close-up of ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair), eyes looking down to the right, smile fading, suspicious. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
@@ -137,7 +137,7 @@ The mitten slides off slowly, revealing the ring. Static macro shot. Natural sub
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Close-up of ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout), trying to stay serious, a warm mischievous smile breaking through. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Close-up of ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair), trying to stay serious, a warm mischievous smile breaking through. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
@@ -149,7 +149,7 @@ She holds a serious look for a beat, then smiles. Slow push-in. Natural subtle a
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Medium shot: a heavy clump of snow has just fallen from a branch onto ARTUR (brown wool overcoat, cream cable-knit turtleneck), snow on his hair and shoulders, he blinks, stunned; ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout) on the left laughs. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Medium shot: a heavy clump of snow has just fallen from a branch onto ARTUR (brown wool overcoat, cream cable-knit turtleneck), snow on his hair and shoulders, he blinks, stunned; ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair) on the left laughs. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
@@ -161,7 +161,7 @@ A clump of snow drops onto his head; he freezes and blinks; she laughs and turns
 
 Картинка:
 ```
-Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Wide shot from behind on an old snowy street glowing with garlands: ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, polished 90s blowout) walks on the left, ARTUR (brown wool overcoat, cream cable-knit turtleneck) on the right carries the small fir tree on his shoulder, she holds his arm, footprints in fresh snow. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
+Use the attached character images as the exact identity, hair and wardrobe reference; keep the faces unchanged. Candid cinematic film frame from a 1997 romantic comedy set on New Year's Eve. Wide shot from behind on an old snowy street glowing with garlands: ZAMIRA (black double-breasted wool coat with gold buttons, cream knitted scarf and mittens, pearl earrings, dark brown shoulder-length hair) walks on the left, ARTUR (brown wool overcoat, cream cable-knit turtleneck) on the right carries the small fir tree on his shoulder, she holds his arm, footprints in fresh snow. Warm amber string lights against cool blue snowy dusk. Shot on 35mm film, organic grain, restrained halation, natural skin texture, shallow depth of field, sophisticated nostalgic color grading, cinematic. Vertical 9:16, no text, no logos, no watermark.
 ```
 Движение:
 ```
