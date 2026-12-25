@@ -174,7 +174,7 @@ FD = ImageFont.truetype(FONT, 100); FO = ImageFont.truetype(OUV, 100)
 K_D, K_O = 0.86, 0.82          # замерено: ширина в libass / ширина в PIL
 X0, MAXW = 108, 760            # безопасная зона: x 0.10…0.80
 # имена = слова с заглавной не в начале предложения (для Ouvality: имена с заглавной, остальное строчными)
-names = set()
+names = set(CFG.get('names', []))   # имена, стоящие первыми в фразе, сборщик сам не узнает — дописать в config
 for p in phrases:
     toks = re.sub(r'[*«»"]', '', p).split()
     for k, w in enumerate(toks):

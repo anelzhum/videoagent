@@ -1,0 +1,471 @@
+{
+ "config": {
+  "lang": "kk",
+  "music_db": -12,
+  "sub_anim": false,
+  "hook_count": 3,
+  "tail": 1.6,
+  "tail_last": true,
+  "hook_y": 0.43,
+  "acc_gap": true,
+  "names": [
+   "Кашинаш"
+  ]
+ },
+ "cuts": [
+  {
+   "n": "02fish",
+   "src": "yt/main.mp4",
+   "ss": 279.0,
+   "d": 3.6,
+   "cx": 0.55
+  },
+  {
+   "n": "03face",
+   "src": "yt/main.mp4",
+   "ss": 420.7,
+   "d": 2.7,
+   "cx": 0.6
+  },
+  {
+   "n": "04sea",
+   "src": "yt/main.mp4",
+   "ss": 498.6,
+   "d": 2.3,
+   "cx": 0.4
+  },
+  {
+   "n": "04boats",
+   "src": "yt/main.mp4",
+   "ss": 208.4,
+   "d": 2.5,
+   "cx": 0.45
+  },
+  {
+   "n": "05drone",
+   "src": "yt/qd28Slddeao.mp4",
+   "ss": 322,
+   "d": 3,
+   "cx": 0.45
+  },
+  {
+   "n": "06boat",
+   "src": "yt/0XK13rSfXks.mp4",
+   "ss": 2,
+   "d": 2.5,
+   "cx": 0.385,
+   "z": 1.6,
+   "cy": 0.55
+  },
+  {
+   "n": "06old",
+   "src": "yt/main.mp4",
+   "ss": 650.1,
+   "d": 1.65,
+   "cx": 0.6
+  },
+  {
+   "n": "07net",
+   "src": "yt/main.mp4",
+   "ss": 510.1,
+   "d": 2.3,
+   "cx": 0.55
+  },
+  {
+   "n": "07net2",
+   "src": "yt/main.mp4",
+   "ss": 735.3,
+   "d": 2.2,
+   "cx": 0.45
+  },
+  {
+   "n": "07sard",
+   "src": "yt/main.mp4",
+   "ss": 1020.7,
+   "d": 2.2,
+   "cx": 0.5
+  },
+  {
+   "n": "08street",
+   "src": "yt/main.mp4",
+   "ss": 665,
+   "d": 3,
+   "cx": 0.5
+  },
+  {
+   "n": "10bake",
+   "src": "yt/rD7-q9txgl0.mp4",
+   "ss": 0,
+   "d": 2.5,
+   "cx": 0.45
+  },
+  {
+   "n": "10paint",
+   "src": "yt/CNJx4cNIqcI.mp4",
+   "ss": 1,
+   "d": 2.5,
+   "cx": 0.5
+  },
+  {
+   "n": "10build",
+   "src": "yt/4VnNd5hwDSQ.mp4",
+   "ss": 0,
+   "d": 2.5,
+   "cx": 0.3
+  },
+  {
+   "n": "11jug",
+   "src": "yt/WeDHGMsGSMI.mp4",
+   "ss": 0,
+   "d": 2,
+   "cx": 0.45
+  },
+  {
+   "n": "11kids",
+   "src": "yt/wDaD29KA40I.mp4",
+   "ss": 0.3,
+   "d": 2.6,
+   "cx": 0.5
+  },
+  {
+   "n": "14hull",
+   "src": "yt/main.mp4",
+   "ss": 18.2,
+   "d": 0.95,
+   "cx": 0.45,
+   "delogo": [
+    660,
+    345,
+    50,
+    50
+   ]
+  },
+  {
+   "n": "16board",
+   "src": "yt/main.mp4",
+   "ss": 193.6,
+   "d": 2.4,
+   "cx": 0.55
+  },
+  {
+   "n": "17walk",
+   "src": "yt/main.mp4",
+   "ss": 432.2,
+   "d": 2.7,
+   "cx": 0.5
+  },
+  {
+   "n": "17ship",
+   "src": "yt/main.mp4",
+   "ss": 213.9,
+   "d": 1.4,
+   "cx": 0.65
+  },
+  {
+   "n": "18talk",
+   "src": "yt/main.mp4",
+   "ss": 465.2,
+   "d": 3.0,
+   "cx": 0.65
+  },
+  {
+   "n": "18port",
+   "src": "yt/main.mp4",
+   "ss": 268.3,
+   "d": 2.5,
+   "cx": 0.4
+  },
+  {
+   "n": "19ship",
+   "src": "yt/main.mp4",
+   "ss": 423.9,
+   "d": 2.6,
+   "cx": 0.45
+  },
+  {
+   "n": "20face",
+   "src": "yt/main.mp4",
+   "ss": 472.4,
+   "d": 2.5,
+   "cx": 0.65
+  },
+  {
+   "n": "21laugh",
+   "src": "yt/main.mp4",
+   "ss": 484.75,
+   "d": 1.88,
+   "cx": 0.65,
+   "z": 1,
+   "cy": 0.5
+  },
+  {
+   "n": "22sea",
+   "src": "yt/main.mp4",
+   "ss": 233,
+   "d": 2.8,
+   "cx": 0.4
+  },
+  {
+   "n": "23end",
+   "src": "yt/main.mp4",
+   "ss": 242.4,
+   "d": 4.6,
+   "cx": 0.58
+  },
+  {
+   "n": "xdeck",
+   "src": "yt/main.mp4",
+   "ss": 199.2,
+   "d": 2.6,
+   "cx": 0.42
+  },
+  {
+   "n": "14port",
+   "src": "yt/main.mp4",
+   "ss": 791.65,
+   "d": 1.9,
+   "cx": 0.5
+  },
+  {
+   "n": "09hands",
+   "src": "yt/main.mp4",
+   "ss": 98.2,
+   "d": 2.4,
+   "cx": 0.45
+  },
+  {
+   "n": "05coast",
+   "src": "yt/qd28Slddeao.mp4",
+   "ss": 300,
+   "d": 3,
+   "cx": 0.45
+  },
+  {
+   "n": "22wall",
+   "src": "yt/main.mp4",
+   "ss": 610.95,
+   "d": 2.4,
+   "cx": 0.68,
+   "z": 1.35,
+   "cy": 0.85
+  },
+  {
+   "n": "17dusk",
+   "src": "yt/main.mp4",
+   "ss": 28.2,
+   "d": 1.75,
+   "cx": 0.5
+  },
+  {
+   "n": "23moon",
+   "src": "yt/main.mp4",
+   "ss": 1026.0,
+   "d": 2.0,
+   "cx": 0.55
+  },
+  {
+   "n": "xhand",
+   "src": "yt/main.mp4",
+   "ss": 454.95,
+   "d": 2.3,
+   "cx": 0.61
+  },
+  {
+   "n": "21laugh2",
+   "src": "yt/main.mp4",
+   "ss": 484.5,
+   "d": 2.1,
+   "cx": 0.65,
+   "z": 1,
+   "cy": 0.5
+  }
+ ],
+ "sources": [
+  {
+   "photo": "pics/shout.jpg",
+   "at": 1
+  },
+  {
+   "photo": "pics/real.jpg",
+   "at": 2
+  },
+  {
+   "photo": "pics/cap.jpg",
+   "at": 3
+  },
+  {
+   "clip": "raw/xhand.mp4",
+   "from": 0.0,
+   "to": 2.3,
+   "at": 4,
+   "src": "yt/main.mp4@454.95"
+  },
+  {
+   "clip": "raw/22sea.mp4",
+   "from": 0.0,
+   "to": 2.8,
+   "at": 5,
+   "src": "yt/main.mp4@233"
+  },
+  {
+   "clip": "raw/05church.mp4",
+   "from": 0.0,
+   "to": 3.0,
+   "at": 6,
+   "src": "yt/qd28Slddeao.mp4@(дрон)"
+  },
+  {
+   "clip": "raw/06old.mp4",
+   "from": 0.0,
+   "to": 1.65,
+   "at": 7,
+   "src": "yt/main.mp4@650.1"
+  },
+  {
+   "clip": "raw/06boat.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 8,
+   "src": "yt/0XK13rSfXks.mp4@2"
+  },
+  {
+   "clip": "raw/08street.mp4",
+   "from": 0.0,
+   "to": 3,
+   "at": 9,
+   "src": "yt/main.mp4@665"
+  },
+  {
+   "clip": "raw/10bake.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 10,
+   "src": "yt/rD7-q9txgl0.mp4@0"
+  },
+  {
+   "clip": "raw/10build.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 11,
+   "src": "yt/4VnNd5hwDSQ.mp4@0"
+  },
+  {
+   "clip": "raw/10paint.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 12,
+   "src": "yt/CNJx4cNIqcI.mp4@1"
+  },
+  {
+   "clip": "raw/11kids.mp4",
+   "from": 0.0,
+   "to": 2.6,
+   "at": 13,
+   "src": "yt/wDaD29KA40I.mp4@0.3"
+  },
+  {
+   "clip": "raw/11jug.mp4",
+   "from": 0.0,
+   "to": 2,
+   "at": 13,
+   "src": "yt/WeDHGMsGSMI.mp4@0"
+  },
+  {
+   "photo": "pics/cr_up.jpg",
+   "at": 14
+  },
+  {
+   "photo": "pics/pt.jpg",
+   "at": 15
+  },
+  {
+   "clip": "raw/07net2.mp4",
+   "from": 0.0,
+   "to": 2.2,
+   "at": 16,
+   "src": "yt/main.mp4@735.3"
+  },
+  {
+   "clip": "raw/07sard.mp4",
+   "from": 0.0,
+   "to": 2.2,
+   "at": 16,
+   "src": "yt/main.mp4@1020.7"
+  },
+  {
+   "clip": "raw/14hull.mp4",
+   "from": 0.0,
+   "to": 0.95,
+   "at": 17,
+   "src": "yt/main.mp4@18.2"
+  },
+  {
+   "photo": "pics/jog.jpg",
+   "at": 18
+  },
+  {
+   "clip": "raw/04boats.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 18,
+   "src": "yt/main.mp4@208.4"
+  },
+  {
+   "clip": "raw/17walk.mp4",
+   "from": 0.0,
+   "to": 2.7,
+   "at": 19,
+   "src": "yt/main.mp4@432.2"
+  },
+  {
+   "clip": "raw/xdeck.mp4",
+   "from": 0.0,
+   "to": 2.6,
+   "at": 20,
+   "src": "yt/main.mp4@199.2"
+  },
+  {
+   "clip": "raw/20face.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 21,
+   "src": "yt/main.mp4@472.4"
+  },
+  {
+   "clip": "raw/17dusk.mp4",
+   "from": 0.0,
+   "to": 1.75,
+   "at": 22,
+   "src": "yt/main.mp4@28.2"
+  },
+  {
+   "clip": "raw/19ship.mp4",
+   "from": 0.0,
+   "to": 2.6,
+   "at": 23,
+   "src": "yt/main.mp4@423.9"
+  },
+  {
+   "clip": "raw/18port.mp4",
+   "from": 0.0,
+   "to": 2.5,
+   "at": 24,
+   "src": "yt/main.mp4@268.3"
+  },
+  {
+   "clip": "raw/21laugh2.mp4",
+   "from": 0.0,
+   "to": 2.1,
+   "at": 25,
+   "src": "yt/main.mp4@484.5"
+  },
+  {
+   "clip": "raw/23end.mp4",
+   "from": 0.0,
+   "to": 4.6
+  }
+ ],
+ "videos": {
+  "yt/main.mp4": "youtube TjPVnJcXRis"
+ }
+}
