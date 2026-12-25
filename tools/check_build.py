@@ -58,6 +58,9 @@ if meta.get('sync') is not None:
     if meta['sync'] < 0.6: errors.append(f'текст сценария совпал с голосом только на {meta["sync"]:.0%} — прислан не тот текст или не та озвучка?')
     elif meta['sync'] < 0.8: warns.append(f'текст совпал с голосом на {meta["sync"]:.0%} — проверить, что слова появляются вовремя')
 
+for p in meta.get('lost', []):
+    errors.append(f'фраза не найдена в голосе, её время - догадка: «{p}»')
+
 # --- громкость
 r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(video), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True)
 lufs = re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)

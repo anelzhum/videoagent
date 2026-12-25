@@ -3,7 +3,7 @@ python3 tools/kz_build.py <герой> <md-файл сценариев> <пап�
 sources.json: список кадров по порядку: {"clip": "raw/ID.mp4", "from": сек} | {"photo": "path.jpg"} | {"crop": [w,h,x,y]}
 Фразы берутся из раздела «## N. <Заголовок>» md-файла (нумерованные строки), *слово* — жёлтым.
 """
-import json, re, subprocess, sys
+import os, json, re, subprocess, sys
 from pathlib import Path
 from PIL import ImageFont
 
@@ -39,14 +39,8 @@ if VOICE:
     VOICE = str(Path(VOICE).resolve())
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
     pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
-    segs, _ = WhisperModel(CFG.get('whisper_model', 'medium'), compute_type='int8').transcribe(
-        pcm, language=LANG, word_timestamps=True, initial_prompt=' '.join(phrases).replace('*', '').replace(' / ', ' ')[:800])
-    heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
+    _model = WhisperModel(CFG.get('whisper_model', 'medium'), compute_type='int8')
     norm = lambda x: re.sub(r'[^0-9a-zа-яёәғқңөұүһі]', '', x.lower())
-    # выравнивание по буквам: каждому слову сценария — время слова в речи
-    hc, hidx = '', []
-    for k, (w, a_, b_) in enumerate(heard):
-        n = norm(w); hc += n; hidx += [k] * len(n)
     def _toks(p):
         out = []
         for part in re.split(r'\*', p.replace(' / ', ' ')): out += part.split()
@@ -55,9 +49,22 @@ if VOICE:
     sc_, sidx = '', []
     for k, w in enumerate(sw):
         n = norm(w); sc_ += n; sidx += [k] * len(n)
-    mp = {}
-    for blk in difflib.SequenceMatcher(a=sc_, b=hc, autojunk=False).get_matching_blocks():
-        for j in range(blk.size): mp.setdefault(sidx[blk.a + j], heard[hidx[blk.b + j]][1])
+    def listen(prompt):
+        """Распознать голос и выровнять по буквам: каждому слову сценария — время слова в речи."""
+        segs, _ = _model.transcribe(pcm, language=LANG, word_timestamps=True, initial_prompt=prompt)
+        heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
+        hc, hidx = '', []
+        for k, (w, a_, b_) in enumerate(heard):
+            n = norm(w); hc += n; hidx += [k] * len(n)
+        mp = {}
+        for blk in difflib.SequenceMatcher(a=sc_, b=hc, autojunk=False).get_matching_blocks():
+            for j in range(blk.size): mp.setdefault(sidx[blk.a + j], heard[hidx[blk.b + j]][1])
+        return heard, mp
+    # полный текст в подсказке иногда заставляет модель пропустить начало записи — тогда слушаем ещё раз без неё
+    heard, mp = listen(' '.join(phrases).replace('*', '').replace(' / ', ' ')[:800])
+    if len(mp) < 0.95 * len([w for w in sw if norm(w)]):
+        alt = listen(None)
+        if len(alt[1]) > len(mp): heard, mp = alt
     # время слова = по совпавшим буквам; несовпавшие слова — между соседними совпавшими (без накопления сдвига)
     WORD_T = [mp.get(k) for k in range(len(sw))]
     last = -1.0
@@ -65,7 +72,7 @@ if VOICE:
         if tt is not None and tt < last: WORD_T[k] = None
         elif tt is not None: last = tt
     known = [k for k, tt in enumerate(WORD_T) if tt is not None]
-    SYNC = len(known) / max(len(sw), 1)
+    SYNC = len(known) / max(len([w for w in sw if norm(w)]), 1)
     for k in range(len(sw)):
         if WORD_T[k] is not None: continue
         a = max([j for j in known if j < k], default=None); b = min([j for j in known if j > k], default=None)
@@ -75,6 +82,11 @@ if VOICE:
         WORD_T[k] = ta + (tb - ta) * (k - ia) / (ib - ia)
     print(f'совпадение текста с голосом: {SYNC:.0%}')
     vend = heard[-1][2] if heard else 0
+    LOST, k = [], 0   # фразы, где не распозналось ни одного слова: их время — догадка
+    for p in phrases:
+        n = len(_toks(p))
+        if not any(j in known for j in range(k, k + n)): LOST.append(p.replace('*', '').replace(' / ', ' '))
+        k += n
     # длительности фраз = от первого слова фразы до первого слова следующей
     starts, k = [], 0
     for p in phrases:
@@ -206,12 +218,26 @@ for i, p in enumerate(phrases):
     lead = sd * 1.25
     n = sum(len(l) for l in lines)
     y0 = int(H * CFG.get('hook_y', 0.17)) if hook else int(H * 0.52)
-    end = s['end'] - 0.05 if i < len(phrases) - 1 else t
+    # последняя фраза висит до конца хвоста, если нет анимации подписки (она занимает хвост)
+    end = s['end'] - 0.05 if i < len(phrases) - 1 else (t if CFG.get('sub_anim', True) else total)
     reveal = min(0.55 * (end - s['start']), 0.32 * n)  # слова набегают за первую половину фразы
     WI = sum(len([w for part in re.split(r'\*', q.replace(' / ', ' ')) for w in part.split()]) for q in phrases[:i])
     k = 0
+    ys = [y0 + li * lead for li in range(len(lines))]
+    if CFG.get('acc_gap'):   # рукописное слово не наезжает на строку выше: раздвигаем строки, блок остаётся в зоне
+        for li in range(1, len(lines)):
+            need = 0.0
+            for txt, acc, x in lines[li]:
+                w_ = (FO if acc else FD).getlength(txt) * ((so if acc else sd) / 100) * (K_O if acc else K_D)
+                above = [a for a in lines[li - 1] if a[2] < x + w_ and a[2] + (FO if a[1] else FD).getlength(a[0])
+                         * ((so if a[1] else sd) / 100) * (K_O if a[1] else K_D) > x]
+                if acc and above: need = max(need, -FO.getbbox(txt, anchor='ls')[1] * so / 100 * K_O + 0.12 * sd)
+            push = max(0.0, need - (ys[li] - ys[li - 1]))
+            ys[li:] = [v + push for v in ys[li:]]
+        up = 0 if hook else ys[-1] - (y0 + (len(lines) - 1) * lead)
+        ys = [v - up for v in ys]
     for li, line in enumerate(lines):
-        y = y0 + li * lead
+        y = ys[li]
         for txt, acc, x in line:
             st = (WORD_T[WI + k] if WORD_T else s['start'] + 0.05 + reveal * k / max(n, 1)); k += 1
             base = y + 0.94 * sd                     # общая базовая линия строки
@@ -236,7 +262,9 @@ Style: O,Ouvality,128,&H0000E6FF,&H0000E6FF,&H00000000,&H80000000,0,0,0,0,100,10
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 (hdir / 'titles.ass').write_text(head + '\n'.join(ev) + '\n', encoding='utf-8')
-subprocess.run(['videoagent', 'render', str(hdir), '--music', music, '--no-subs'], check=True, cwd=ROOT, capture_output=True)
+# TITLES_ONLY=1 — кадры и звук не менялись: заново вшить только титры в готовый final.mp4
+if not (os.environ.get('TITLES_ONLY') and (hdir / 'final.mp4').exists()):
+  subprocess.run(['videoagent', 'render', str(hdir), '--music', music, '--no-subs'], check=True, cwd=ROOT, capture_output=True)
 out = hdir / (f"{hero}_{LANG}_voice.mp4" if VOICE else f'{hero}_{LANG}.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(hdir / 'final.mp4'), '-vf', f"subtitles=titles.ass:fontsdir={ROOT / 'fonts'}",
                 '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-pix_fmt', 'yuv420p',
@@ -251,6 +279,6 @@ if CFG.get('sub_anim', True):
   tmp.replace(out)
 print(out, round(total, 1), 's,', len(phrases), 'фраз,', si, 'кадров')
 # автопроверка по STANDARD.md: при ошибке ролик не сдаётся
-json.dump(dict(lang=LANG, sync=SYNC if VOICE else None, x0=X0, maxw=MAXW, ev=ev), open(hdir / 'build_meta.json', 'w'), ensure_ascii=False)
+json.dump(dict(lang=LANG, sync=SYNC if VOICE else None, lost=LOST if VOICE else [], x0=X0, maxw=MAXW, ev=ev), open(hdir / 'build_meta.json', 'w'), ensure_ascii=False)
 rc = subprocess.run(['python3', str(ROOT / 'tools/check_build.py'), str(hdir), str(out)]).returncode
 if rc: sys.exit('ПРОВЕРКА НЕ ПРОЙДЕНА — ролик не сдавать, исправить ошибки выше')
