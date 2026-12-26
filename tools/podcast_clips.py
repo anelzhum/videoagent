@@ -86,20 +86,20 @@ class Layer:
         x0, y0, x1, y1 = im.getbbox(); a = np.asarray(im)[y0:y1, x0:x1].astype(np.float32)
         self.box = (x0, y0, x1, y1); self.al = a[..., 3:] / 255; self.c = a[..., 2::-1] * self.al
 
-    def put(self, f, dy=0):
-        x0, y0, x1, y1 = self.box; y0 += dy; y1 += dy; r = f[y0:y1, x0:x1]
+    def put(self, f):
+        x0, y0, x1, y1 = self.box; r = f[y0:y1, x0:x1]
         f[y0:y1, x0:x1] = (r * (1 - self.al) + self.c).astype(np.uint8)
 
 
-SPLIT_H, SPLIT_FACE = 640, .58  # высота окна одного спикера в исходнике; где в половине экрана центр лица
+SPLIT_H, SPLIT_FACE = 736, (.58, .21)  # высота окна спикера в исходнике; центр лица в верхней и нижней половине (нижнее лицо - выше субтитра и логотипа)
 
 
 def split_boxes(shot, pair):
     """окна (x, y, w, h) в исходнике для верхней и нижней половины"""
     w, B = SPLIT_H * 9 // 8, []
-    for who in pair:
+    for who, fc in zip(pair, SPLIT_FACE):
         p = window(shot, who); cx, cy = np.median([q[1] for q in p]), np.median([q[2] for q in p])
-        B.append((int(min(max(cx - w / 2, 0), SW - w)) // 2 * 2, int(max(cy - SPLIT_H * SPLIT_FACE, 0)) // 2 * 2, w, SPLIT_H))
+        B.append((int(min(max(cx - w / 2, 0), SW - w)) // 2 * 2, int(max(cy - SPLIT_H * fc, 0)) // 2 * 2, w, SPLIT_H))
     return B
 
 
@@ -223,8 +223,6 @@ def render(specf, out):
     # лёгкое затемнение под заголовком, субтитрами и логотипом - чтобы белый текст читался на светлых вставках
     yy = np.arange(H, dtype=np.float32); shade = 1 - .42 * np.exp(-((yy - 235) / 130) ** 2) - .45 * np.exp(-((yy - 1370) / 120) ** 2); shade = shade[:, None, None].astype(np.float32)
 
-    shade2 = 1 - .42 * np.exp(-((yy - 235) / 130) ** 2) - .5 * np.exp(-((yy - 960) / 110) ** 2); shade2 = shade2[:, None, None].astype(np.float32)
-
     def ovframe(d, n):
         L = max(1, d['b'] - d['a']); u = (n - d['a']) / L
         if 'frames' in d:
@@ -290,17 +288,16 @@ def render(specf, out):
             d = next((d for d in ov if d['a'] <= n < d['b']), None)
             if d: fr = (ovframe(d, n) * shade).astype(np.uint8)
             elif two:
-                fr = (cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC) * shade2).astype(np.uint8); fr[H // 2 - 3:H // 2 + 3] = 255
+                fr = (cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC) * shade).astype(np.uint8); fr[H // 2 - 3:H // 2 + 3] = 255
             else:
                 cx = np.interp(t0f + k, ks, xs) if track else cxm
                 cx = min(max(cx, hw), SW - hw); fr = warp(f, cx - rx0, cy - ry0, h)
-            sdy = 0 if d or not two else -1
-            title.put(fr); logo.put(fr, sdy and 985 - logo.box[1])
+            title.put(fr); logo.put(fr)
             g_ = next((g for g in grp if g[0] <= n / FPS < g[1]), None)
             if g_:
                 w = g_[2].upper()
                 if w not in sublayers: sublayers[w] = Layer(text_layer([(w, fit(w, 'Montserrat-Black.ttf', 880, 58), 'white', 0)], 1348))
-                sublayers[w].put(fr, sdy and 928 - 1348)
+                sublayers[w].put(fr)
             enc.stdin.write(fr.tobytes()); n += 1
         if pr: pr.stdout.close(); pr.wait()
     enc.stdin.close(); enc.wait(); os.remove(wav)
