@@ -72,7 +72,7 @@ trump трамп putin путин war_ войн санкци sanctions election 
 шахмат чм+2026_ ufc_ mma_ бокс боев_ дзюдо баскетбол волейбол футзал гандбол биатлон киберспорт cs2_ molodoy рыбакин соболенко
 чемпионате+казахстана cricket nba_ nfl_ boxeo boxed_ darts tennis теннис хокке`;
 
-// Чему бот учится на реакциях. Первое слово - название, дальше слова, по которым тема узнаётся
+// Чему бот учится на оценках команды. Первое слово - название, дальше слова, по которым тема узнаётся
 const LEARN = `Месси messi месси | Роналду ronaldo роналду криштиану cristiano | Мбаппе mbappe мбаппе | Холанд haaland холанд
 | Ямаль yamal ямал | Винисиус vinicius винисиус вини_ | Беллингем bellingham беллингем | Салах salah_ салах | Неймар neymar неймар
 | Кейн kane_ кейн_ кейна_ кейну_ кейном_ | Левандовски lewandowski левандовск | Модрич modric модрич | Гвардиола guardiola гвардиол
@@ -99,9 +99,8 @@ function start() {
   const state = {seen: items.filter(i => score_(i) >= 3).map(i => i.id), recent: []};
   save_(state);
   removeOld_();
-  updates_(); // с этого момента Telegram запоминает для нас реакции
   if (!send_('⚽ Бот включён. Буду присылать громкие футбольные новости сразу, как они выйдут.\n\n'
-      + 'Ставьте на новости реакции: 👍 интересно, 👎 не интересно. Я буду учиться и присылать больше того, что вам нравится.')) {
+      + 'Под каждой новостью будут кнопки: 👍 интересно, 👎 не интересно. Нажимайте, и я буду присылать больше того, что вам нравится.')) {
     throw new Error('Токен верный, но сообщение в чат не ушло. Проверьте, что бот добавлен в чат.');
   }
   ScriptApp.newTrigger('check').timeBased().everyMinutes(5).create();
@@ -116,14 +115,14 @@ function stop() {
 // Показывает в журнале, чему бот научился
 function stats() {
   const w = weights_(), names = Object.keys(w).sort((a, b) => pref_(w[b]) - pref_(w[a]));
-  console.log(names.length ? names.map(k => k + ': 👍 ' + w[k][0] + ', 👎 ' + w[k][1]).join('\n') : 'Реакций пока нет.');
+  console.log(names.length ? names.map(k => k + ': 👍 ' + w[k][0] + ', 👎 ' + w[k][1]).join('\n') : 'Оценок пока нет.');
 }
 
 function check() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return; // прошлая проверка ещё идёт
   try {
-    try { learn_(); } catch (e) { console.log('Реакции прочитать не удалось'); } // новости важнее
+    try { learn_(); } catch (e) { console.log('Оценки прочитать не удалось'); } // новости важнее
     const state = read_(), now = Date.now(), w = weights_();
     const fresh = load_()
       .filter(i => i.time <= now + 6e5 && now - i.time < MAX_AGE_HOURS * 36e5)
@@ -137,9 +136,9 @@ function check() {
       const title = ru_(i.title), key = stems_(title);
       if (!state.recent.some(r => same_(r, key))) {
         const text = (isKz_(i) ? '🇰🇿 ' : '⚡ ') + title + (i.text ? '\n\n' + ru_(i.text) : '') + '\n\n' + i.source + ': ' + i.link;
-        const messageId = send_(text);
+        const messageId = send_(text, true);
         if (!messageId) break; // не помечаем: попробуем через 5 минут
-        PropertiesService.getScriptProperties().setProperty('m_' + messageId, JSON.stringify(tags_(i)));
+        PropertiesService.getScriptProperties().setProperty('m_' + messageId, JSON.stringify({tags: tags_(i), votes: {}}));
         sent++;
       }
       state.recent.push(key);
@@ -156,12 +155,45 @@ function check() {
 
 function api_(method) { return 'https://api.telegram.org/bot' + TOKEN.trim() + '/' + method; }
 
-function send_(text) {
+// Нажатия на кнопки приходят сюда сразу, если проект опубликован как веб-приложение
+function doPost(e) {
+  try {
+    if (e.parameter.k === key_()) vote_(JSON.parse(e.postData.contents).callback_query);
+  } catch (err) {
+    console.log('Не удалось учесть оценку');
+  }
+  return HtmlService.createHtmlOutput('ok');
+}
+
+function key_() { // чтобы чужие не могли слать сюда оценки
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, TOKEN.trim() + ':votes')
+    .map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+
+function buttons_(up, down) {
+  return {inline_keyboard: [[
+    {text: '👍 Интересно' + (up ? ' ' + up : ''), callback_data: '1'},
+    {text: '👎 Не интересно' + (down ? ' ' + down : ''), callback_data: '-1'},
+  ]]};
+}
+
+function call_(method, data) {
+  try {
+    return JSON.parse(UrlFetchApp.fetch(api_(method), {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(data),
+    }).getContentText());
+  } catch (e) {
+    return {ok: false};
+  }
+}
+
+function send_(text, withButtons) {
   try {
     const r = UrlFetchApp.fetch(api_('sendMessage'), {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       payload: JSON.stringify({chat_id: CHAT_ID, text: text.slice(0, 4000),
-        link_preview_options: {is_disabled: /t\.me\//.test(text)}}),
+        link_preview_options: {is_disabled: /t\.me\//.test(text)},
+        reply_markup: withButtons ? buttons_(0, 0) : undefined}),
     });
     if (r.getResponseCode() === 200) return JSON.parse(r.getContentText()).result.message_id;
     console.log('Telegram отказал: ' + r.getContentText());
@@ -270,45 +302,49 @@ function score_(i) {
   return what ? who + what : Math.min(who, 2); // 2 - обычно мало, но может поднять любимая тема
 }
 
-// ---------- обучение на реакциях ----------
+// ---------- обучение на оценках ----------
 
-function updates_() {
-  const p = PropertiesService.getScriptProperties();
-  const r = JSON.parse(UrlFetchApp.fetch(api_('getUpdates'), {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    payload: JSON.stringify({offset: Number(p.getProperty('offset') || 0), limit: 100, allowed_updates: ['message_reaction']}),
-  }).getContentText());
-  if (!r.ok || !r.result.length) return [];
-  p.setProperty('offset', String(r.result[r.result.length - 1].update_id + 1));
-  return r.result;
-}
-
+// Запасной путь, пока веб-приложение не подключено: забираем нажатия раз в 5 минут
 function learn_() {
-  const p = PropertiesService.getScriptProperties(), list = updates_();
-  if (!list.length) return;
-  const w = weights_();
-  list.forEach(u => {
-    const m = u.message_reaction;
-    if (!m || String(m.chat.id) !== CHAT_ID) return;
-    const saved = p.getProperty('m_' + m.message_id);
-    if (!saved) return; // реакция не на новость бота
-    const was = mood_(m.old_reaction), now = mood_(m.new_reaction);
-    if (was === now) return;
-    JSON.parse(saved).forEach(t => {
-      const v = w[t] || (w[t] = [0, 0]);
-      if (was) v[was > 0 ? 0 : 1] = Math.max(0, v[was > 0 ? 0 : 1] - 1); // человек передумал
-      if (now) v[now > 0 ? 0 : 1]++;
-      if (v[0] + v[1] > 60) { v[0] = Math.round(v[0] / 2); v[1] = Math.round(v[1] / 2); } // вкусы меняются
-    });
-  });
-  p.setProperty('weights', JSON.stringify(w));
+  const p = PropertiesService.getScriptProperties();
+  const r = call_('getUpdates', {offset: Number(p.getProperty('offset') || 0), limit: 100, allowed_updates: ['callback_query']});
+  if (r.ok && r.result.length) {
+    r.result.forEach(u => vote_(u.callback_query));
+    p.setProperty('offset', String(r.result[r.result.length - 1].update_id + 1));
+  }
   removeOld_();
 }
 
-function mood_(reactions) { // 1 - нравится, -1 - нет, 0 - непонятно
-  const e = (reactions || []).map(r => r.emoji || '').join(' ').replace(/\uFE0F/g, '');
-  if (/👎|💩|🤮|🥱|😴|🖕/.test(e)) return -1;
-  return /👍|❤|🔥|👏|😁|🤣|😱|🤯|🎉|🤩|🏆|💯|😍|⚡|🙏|👌|😂/.test(e) ? 1 : 0;
+function vote_(q) {
+  if (!q || !q.message || String(q.message.chat.id) !== CHAT_ID || !/^-?1$/.test(q.data)) return;
+  const p = PropertiesService.getScriptProperties(), name = 'm_' + q.message.message_id;
+  const lock = LockService.getUserLock();
+  lock.waitLock(20000);
+  let saved, now;
+  try {
+    saved = JSON.parse(p.getProperty(name) || 'null');
+    if (!saved || saved.last === q.id) return; // старое сообщение или Telegram прислал нажатие повторно
+    const was = saved.votes[q.from.id] || 0;
+    now = Number(q.data) === was ? 0 : Number(q.data); // второе нажатие снимает оценку
+    if (now) saved.votes[q.from.id] = now; else delete saved.votes[q.from.id];
+    saved.last = q.id;
+    p.setProperty(name, JSON.stringify(saved));
+    const w = weights_();
+    saved.tags.forEach(t => {
+      const v = w[t] || (w[t] = [0, 0]);
+      if (was) v[was > 0 ? 0 : 1] = Math.max(0, v[was > 0 ? 0 : 1] - 1);
+      if (now) v[now > 0 ? 0 : 1]++;
+      if (v[0] + v[1] > 60) { v[0] = Math.round(v[0] / 2); v[1] = Math.round(v[1] / 2); } // вкусы меняются
+    });
+    p.setProperty('weights', JSON.stringify(w));
+  } finally {
+    lock.releaseLock();
+  }
+  call_('answerCallbackQuery', {callback_query_id: q.id,
+    text: now > 0 ? '👍 Учту, пришлю больше такого' : now < 0 ? '👎 Учту, такого будет меньше' : 'Оценка снята'});
+  const all = Object.keys(saved.votes).map(u => saved.votes[u]);
+  call_('editMessageReplyMarkup', {chat_id: CHAT_ID, message_id: q.message.message_id,
+    reply_markup: buttons_(all.filter(v => v > 0).length, all.filter(v => v < 0).length)});
 }
 
 function weights_() {
