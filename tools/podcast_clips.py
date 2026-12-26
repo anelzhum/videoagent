@@ -161,9 +161,7 @@ def window(shot, who):
     return pts
 
 
-def render(specf, out):
-    spec = json.load(open(specf)); sh = spec['shots']; shots = [x for f in ([sh] if isinstance(sh, str) else sh) for x in json.load(open(f))]; [x.setdefault('plate', False) for x in shots]; video = spec['video']
-    segs = build_segments(spec, shots)
+def statics(spec):
     # статичные слои
     t1, t2 = spec['title']
     f1 = fit(t1, 'DrukWideCyr-Bold.otf', 900, 60); f2 = fit(t2, 'DrukWideCyr-Bold.otf', 900, 60)
@@ -176,6 +174,13 @@ def render(specf, out):
         base.alpha_composite(title); title = base
     title = Layer(title)
     logo = Layer(Image.open(spec['logo']).convert('RGBA').resize((W, H), Image.LANCZOS))
+    return title, logo
+
+
+def render(specf, out):
+    spec = json.load(open(specf)); sh = spec['shots']; shots = [x for f in ([sh] if isinstance(sh, str) else sh) for x in json.load(open(f))]; [x.setdefault('plate', False) for x in shots]; video = spec['video']
+    segs = build_segments(spec, shots)
+    title, logo = statics(spec)
     # время исходника -> время ролика
     def o(t):
         acc = 0
@@ -324,6 +329,37 @@ def render(specf, out):
     json.dump(info, open(out + '.segs.json', 'w')); print(out, f'{n / FPS:.1f} s, gain {g:.1f} dB')
 
 
+def add_tail(specf, clip, out):
+    """концовка spec['tail']: оригинал видео со своим звуком на размытом фоне, не растянут; заголовок, логотип и титры на своих местах.
+    tail: {src, ss, to, crop: [x, y, w, h] в долях, y: верх картинки, subs: [[с, по, текст] от начала исходника]}"""
+    spec = json.load(open(specf)); t = spec['tail']; title, logo = statics(spec); D = t['to'] - t['ss']; N = round(D * FPS)
+    x, y, w, h = t['crop']; c = f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}"; cut = ['-ss', str(t['ss']), '-t', str(D + .2), '-i', t['src']]
+    pr = subprocess.Popen(['ffmpeg', '-v', 'error', *cut, '-an', '-filter_complex',
+                           f"[0:v]fps={FPS},{c},split[p][q];[p]crop=min(iw\\,ih*9/16):ih,scale=270:480,gblur=sigma=14,scale={W}:{H}:flags=bicubic,eq=brightness=-0.12[b];"
+                           f"[q]scale={W}:-2:flags=lanczos[f];[b][f]overlay=0:{t.get('y', 330)},format=bgr24", '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    tv, ta = out + '.t.mp4', out + '.t.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *cut, '-vn', '-ac', '2', '-ar', '48000', '-af', f'highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=8:release=150,afade=t=in:d=0.05,afade=t=out:st={D - .5}:d=0.5', '-t', str(D), ta], check=True)
+    g = -14 - lufs(ta)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
+                            '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', tv], stdin=subprocess.PIPE)
+    L = {q[2]: Layer(text_layer([(q[2].upper(), fit(q[2].upper(), 'Montserrat-Black.ttf', 880, 58), 'white', 0)], 1348)) for q in t.get('subs', [])}; fr = None
+    for n in range(N):
+        r = pr.stdout.read(W * H * 3)
+        if len(r) == W * H * 3: src = r
+        fr = np.frombuffer(src, np.uint8).reshape(H, W, 3).copy(); title.put(fr); logo.put(fr)
+        q = next((q for q in t.get('subs', []) if q[0] <= t['ss'] + n / FPS < q[1]), None)
+        if q: L[q[2]].put(fr)
+        enc.stdin.write(fr.tobytes())
+    enc.stdin.close(); enc.wait(); pr.stdout.close(); pr.wait()
+    lst = out + '.txt'; open(lst, 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in (clip, tv)))
+    vd = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', clip], capture_output=True, text=True).stdout)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', clip, '-i', ta, '-filter_complex',
+                    f'[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{vd}[a];[2:a]volume={g:.2f}dB,alimiter=limit=0.84:level=false,aformat=channel_layouts=stereo[b];[a][b]concat=n=2:v=0:a=1[x]',
+                    '-map', '0:v', '-map', '[x]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
+    for f in (tv, ta, lst): os.remove(f)
+    print(out, f'{vd + D:.1f} s')
+
+
 def lufs(f, *pre):
     m = subprocess.run(['ffmpeg', '-nostats', *pre, '-i', f, '-vn', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(m[m.rindex('I:') + 2:].split()[0])
@@ -347,4 +383,5 @@ def add_music(src, track, out, db=-15., ss=0.):
 if __name__ == '__main__':
     if sys.argv[1] == 'analyze': analyze(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5])
     elif sys.argv[1] == 'music': add_music(*sys.argv[2:5], *map(float, sys.argv[5:7]))
+    elif sys.argv[1] == 'tail': add_tail(*sys.argv[2:5])
     else: render(sys.argv[2], sys.argv[3])

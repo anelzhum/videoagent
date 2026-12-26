@@ -36,10 +36,11 @@ for (a,b,src,txt) in C['P']:
             k=e
         else: k+=1
     for t,(x,y) in zip(T,al): words.append([round(max(x,a),2),round(min(y,b),2),t.replace('_',' ')])
-
-out=dict(video='dl/src.mp4',shots=C['SH'],logo='a/logo.png',emoji=f"a/big_{C['E']}.png",title=C['TT'],parts=[[a,b] for a,b,_,_ in C['P']],cam=C.get('CAM',[]),words=words,overlays=C['OV'])
+S='/tmp/claude-0/s/825647259035/scratchpad/'
+out=dict(video='dl/src.mp4',shots=C['SH'],logo='/root/.claude/uploads/21d96782-8f10-5bed-984c-3a622d0cd989/878c41ae-image.png',emoji=f"a/big_{C['E']}.png",title=C['TT'],parts=[[a,b] for a,b,_,_ in C['P']],cam=C.get('CAM',[]),words=words,overlays=C['OV'])
 if 'PT' in C: out['plate_top']=C['PT']
 if 'PY' in C: out['plate_y']=C['PY']
 if 'SPLIT' in C: out['split']=C['SPLIT']
+if 'TAIL' in C: out['tail']=C['TAIL']
 json.dump(out,open(sys.argv[1].replace('.py','.json'),'w'),ensure_ascii=False,indent=0)
 print(sys.argv[1],'%.1f s'%sum(b-a for a,b,_,_ in C['P']),' '.join(f'{w[0]:.1f}{w[2]}' for w in words))
