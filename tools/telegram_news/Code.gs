@@ -72,6 +72,23 @@ trump трамп putin путин war_ войн санкци sanctions election 
 шахмат чм+2026_ ufc_ mma_ бокс боев_ дзюдо баскетбол волейбол футзал гандбол биатлон киберспорт cs2_ molodoy рыбакин соболенко
 чемпионате+казахстана cricket nba_ nfl_ boxeo boxed_ darts tennis теннис хокке`;
 
+// Чему бот учится на реакциях. Первое слово - название, дальше слова, по которым тема узнаётся
+const LEARN = `Месси messi месси | Роналду ronaldo роналду криштиану cristiano | Мбаппе mbappe мбаппе | Холанд haaland холанд
+| Ямаль yamal ямал | Винисиус vinicius винисиус вини_ | Беллингем bellingham беллингем | Салах salah_ салах | Неймар neymar неймар
+| Кейн kane_ кейн_ кейна_ кейну_ кейном_ | Левандовски lewandowski левандовск | Модрич modric модрич | Гвардиола guardiola гвардиол
+| Моуринью mourinho моуринью | Анчелотти ancelotti анчелотти | Почеттино pochettino почеттино | Эндрик endrick эндрик
+| Фоден foden фоден | Александер-Арнольд alexander+arnold александер+арнольд | Дембеле dembele дембеле | Рафинья raphinha рафинь
+| Лукаку lukaku лукаку | Олисе olise_ олисе | Лаутаро lautaro лаутаро | Сатпаев satpaev сатпаев сәтбаев | Хусанов khusanov хусанов
+| Реал real+madrid реал_ реала_ реалу_ реалом_ реале_ | Барселона barcelona барселон barca барса
+| Манчестер_Юнайтед man+utd man+united manchester+united манчестер+юнайтед мю_ | Манчестер_Сити man+city manchester+city манчестер+сити
+| Ливерпуль liverpool ливерпул | Челси chelsea челси | Арсенал arsenal арсенал | Бавария bayern бавари | ПСЖ psg_ псж_
+| Ювентус juventus ювентус | Милан milan_ милан | Интер inter_ интер_ интера_ | Кайрат kairat кайрат қайрат
+| тема_трансферы transfer трансфер fichaj move_ переход перейти аренд bid_ interest интерес target подписать предлож
+| тема_увольнения sacked sacks увол отставк destitu cesado | тема_травмы injur травм lesion выбыл
+| тема_рекорды record_ records_ рекорд впервые first+time | тема_скандалы scandal скандал conflict конфликт
+| тема_курьёзы own+goal автогол gol+en+propia курьез | тема_голы забил goals_ goles голов_ hat+trick хет+трик ассист
+| тема_контракты contract контракт contrato new+deal | тема_цитаты высказал ответил прокомментир заявил says_ told_ рассказал_`;
+
 function start() {
   const me = JSON.parse(UrlFetchApp.fetch(api_('getMe'), {muteHttpExceptions: true}).getContentText());
   if (!me.ok) throw new Error('Telegram не принял токен. Проверьте, что он вставлен целиком, между кавычками.');
@@ -81,7 +98,10 @@ function start() {
   // всё, что уже вышло, считаем виденным, чтобы не прислать старое
   const state = {seen: items.filter(i => score_(i) >= 3).map(i => i.id), recent: []};
   save_(state);
-  if (!send_('⚽ Бот включён. Буду присылать громкие футбольные новости сразу, как они выйдут.')) {
+  removeOld_();
+  updates_(); // с этого момента Telegram запоминает для нас реакции
+  if (!send_('⚽ Бот включён. Буду присылать громкие футбольные новости сразу, как они выйдут.\n\n'
+      + 'Ставьте на новости реакции: 👍 интересно, 👎 не интересно. Я буду учиться и присылать больше того, что вам нравится.')) {
     throw new Error('Токен верный, но сообщение в чат не ушло. Проверьте, что бот добавлен в чат.');
   }
   ScriptApp.newTrigger('check').timeBased().everyMinutes(5).create();
@@ -93,15 +113,22 @@ function stop() {
   console.log('Бот остановлен.');
 }
 
+// Показывает в журнале, чему бот научился
+function stats() {
+  const w = weights_(), names = Object.keys(w).sort((a, b) => pref_(w[b]) - pref_(w[a]));
+  console.log(names.length ? names.map(k => k + ': 👍 ' + w[k][0] + ', 👎 ' + w[k][1]).join('\n') : 'Реакций пока нет.');
+}
+
 function check() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return; // прошлая проверка ещё идёт
   try {
-    const state = read_(), now = Date.now();
+    try { learn_(); } catch (e) { console.log('Реакции прочитать не удалось'); } // новости важнее
+    const state = read_(), now = Date.now(), w = weights_();
     const fresh = load_()
       .filter(i => i.time <= now + 6e5 && now - i.time < MAX_AGE_HOURS * 36e5)
       .filter(i => state.seen.indexOf(i.id) < 0)
-      .map(i => Object.assign(i, {score: score_(i)}))
+      .map(i => Object.assign(i, {score: taste_(i, w)}))
       .filter(i => i.score >= 3)
       .sort((a, b) => b.score - a.score || b.time - a.time);
     let sent = 0;
@@ -110,7 +137,9 @@ function check() {
       const title = ru_(i.title), key = stems_(title);
       if (!state.recent.some(r => same_(r, key))) {
         const text = (isKz_(i) ? '🇰🇿 ' : '⚡ ') + title + (i.text ? '\n\n' + ru_(i.text) : '') + '\n\n' + i.source + ': ' + i.link;
-        if (!send_(text)) break; // не помечаем: попробуем через 5 минут
+        const messageId = send_(text);
+        if (!messageId) break; // не помечаем: попробуем через 5 минут
+        PropertiesService.getScriptProperties().setProperty('m_' + messageId, JSON.stringify(tags_(i)));
         sent++;
       }
       state.recent.push(key);
@@ -134,12 +163,12 @@ function send_(text) {
       payload: JSON.stringify({chat_id: CHAT_ID, text: text.slice(0, 4000),
         link_preview_options: {is_disabled: /t\.me\//.test(text)}}),
     });
-    if (r.getResponseCode() === 200) return true;
+    if (r.getResponseCode() === 200) return JSON.parse(r.getContentText()).result.message_id;
     console.log('Telegram отказал: ' + r.getContentText());
   } catch (e) {
     console.log('Нет связи с Telegram'); // текст ошибки не пишем: в нём может быть токен
   }
-  return false;
+  return 0;
 }
 
 function load_() {
@@ -238,7 +267,82 @@ function score_(i) {
   if (/ (own goal|автогол|gol en propia) /.test(title)) return 3; // курьёзы берём с любыми командами
   if (!who) return has_(title, BIG) && has_(all, STARS) ? 3 : 0;
   const what = has_(title, BIG) ? 2 : has_(all, BIG + ' ' + NEWS) ? 1 : 0;
-  return what ? who + what : 0;
+  return what ? who + what : Math.min(who, 2); // 2 - обычно мало, но может поднять любимая тема
+}
+
+// ---------- обучение на реакциях ----------
+
+function updates_() {
+  const p = PropertiesService.getScriptProperties();
+  const r = JSON.parse(UrlFetchApp.fetch(api_('getUpdates'), {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({offset: Number(p.getProperty('offset') || 0), limit: 100, allowed_updates: ['message_reaction']}),
+  }).getContentText());
+  if (!r.ok || !r.result.length) return [];
+  p.setProperty('offset', String(r.result[r.result.length - 1].update_id + 1));
+  return r.result;
+}
+
+function learn_() {
+  const p = PropertiesService.getScriptProperties(), list = updates_();
+  if (!list.length) return;
+  const w = weights_();
+  list.forEach(u => {
+    const m = u.message_reaction;
+    if (!m || String(m.chat.id) !== CHAT_ID) return;
+    const saved = p.getProperty('m_' + m.message_id);
+    if (!saved) return; // реакция не на новость бота
+    const was = mood_(m.old_reaction), now = mood_(m.new_reaction);
+    if (was === now) return;
+    JSON.parse(saved).forEach(t => {
+      const v = w[t] || (w[t] = [0, 0]);
+      if (was) v[was > 0 ? 0 : 1] = Math.max(0, v[was > 0 ? 0 : 1] - 1); // человек передумал
+      if (now) v[now > 0 ? 0 : 1]++;
+      if (v[0] + v[1] > 60) { v[0] = Math.round(v[0] / 2); v[1] = Math.round(v[1] / 2); } // вкусы меняются
+    });
+  });
+  p.setProperty('weights', JSON.stringify(w));
+  removeOld_();
+}
+
+function mood_(reactions) { // 1 - нравится, -1 - нет, 0 - непонятно
+  const e = (reactions || []).map(r => r.emoji || '').join(' ').replace(/\uFE0F/g, '');
+  if (/👎|💩|🤮|🥱|😴|🖕/.test(e)) return -1;
+  return /👍|❤|🔥|👏|😁|🤣|😱|🤯|🎉|🤩|🏆|💯|😍|⚡|🙏|👌|😂/.test(e) ? 1 : 0;
+}
+
+function weights_() {
+  return JSON.parse(PropertiesService.getScriptProperties().getProperty('weights') || '{}');
+}
+
+function pref_(v) { // от -1 (не нравится) до 1; пока голосов меньше трёх, выводов не делаем
+  return v && v[0] + v[1] >= 3 ? (v[0] - v[1]) / (v[0] + v[1] + 3) : 0;
+}
+
+function tags_(i) {
+  const text = norm_(i.title + ' ' + i.text), out = ['источник ' + i.source];
+  if (isKz_(i)) out.push('Казахстан');
+  LEARN.split('|').forEach(g => {
+    const words = g.trim().split(/\s+/);
+    if (has_(text, words.slice(1).join(' '))) out.push(words[0].replace(/_/g, ' '));
+  });
+  return out;
+}
+
+function taste_(i, w) { // оценка новости с учётом вкусов команды
+  const base = score_(i);
+  if (base < 2) return 0;
+  let add = 0;
+  tags_(i).forEach(t => { add += pref_(w[t]) * (/^источник/.test(t) ? 1 : 2); });
+  const total = base + Math.max(-2, Math.min(2, add));
+  // каждую десятую нелюбимую всё же показываем: вдруг вкусы изменились
+  if (base >= 3 && total < 3 && parseInt(i.id, 36) % 10 === 0) return 3;
+  return total;
+}
+
+function removeOld_() { // помним последние 300 сообщений
+  const p = PropertiesService.getScriptProperties();
+  p.getKeys().filter(k => /^m_/.test(k)).sort((a, b) => b.slice(2) - a.slice(2)).slice(300).forEach(k => p.deleteProperty(k));
 }
 
 function isKz_(i) {
