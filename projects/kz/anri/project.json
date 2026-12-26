@@ -12,7 +12,7 @@
   "audio": "",
   "music": "",
   "music_volume": 0.12,
-  "music_db": 0.0,
+  "music_db": -17.0,
   "tail": 1.5,
   "max_shot": 4.0,
   "sources": [
@@ -30,7 +30,7 @@
  "scenes": [
   {
    "index": 0,
-   "text": "Тьерри Анри назвал один из лучших пасов в своей карьере.",
+   "text": "Тьерри Анри назвал лучший ассист в своей карьере.",
    "query": "",
    "sources": [],
    "url": "",
@@ -38,11 +38,11 @@
    "fixed_duration": null,
    "voice": "",
    "start": 0.0,
-   "end": 4.3,
+   "end": 3.56,
    "shots": [
     {
      "start": 0.0,
-     "end": 4.3,
+     "end": 3.56,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 13.6+4.1",
      "source_start": 0.0,
@@ -56,19 +56,19 @@
   },
   {
    "index": 1,
-   "text": "И отдал его не Зидан, хотя они вместе играли за Францию.",
+   "text": "И отдал его не Зидан,",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 4.3,
-   "end": 8.6,
+   "start": 3.56,
+   "end": 5.32,
    "shots": [
     {
-     "start": 4.3,
-     "end": 6.45,
+     "start": 3.56,
+     "end": 5.32,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -77,10 +77,24 @@
      "origin": "/home/user/videoagent/projects/kz/anri/pics/zid.jpg",
      "candidates": [],
      "blur": []
-    },
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "text": "хотя они вместе играли за Францию.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 5.32,
+   "end": 7.16,
+   "shots": [
     {
-     "start": 6.45,
-     "end": 8.6,
+     "start": 5.32,
+     "end": 7.16,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -93,20 +107,20 @@
    ]
   },
   {
-   "index": 2,
-   "text": "И не Месси, хотя они вместе играли в «Барселоне».",
+   "index": 3,
+   "text": "И не Месси,",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 8.6,
-   "end": 12.46,
+   "start": 7.16,
+   "end": 8.04,
    "shots": [
     {
-     "start": 8.6,
-     "end": 10.53,
+     "start": 7.16,
+     "end": 8.04,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -115,10 +129,24 @@
      "origin": "/home/user/videoagent/projects/kz/anri/pics/messi.jpg",
      "candidates": [],
      "blur": []
-    },
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "text": "хотя они вместе играли в «Барселоне».",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 8.04,
+   "end": 10.16,
+   "shots": [
     {
-     "start": 10.53,
-     "end": 12.46,
+     "start": 8.04,
+     "end": 10.16,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -131,20 +159,20 @@
    ]
   },
   {
-   "index": 3,
-   "text": "Может, Аршавин? Они же пересеклись в «Арсенале».",
+   "index": 5,
+   "text": "Может, Аршавин?",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 12.46,
-   "end": 16.26,
+   "start": 10.16,
+   "end": 11.4,
    "shots": [
     {
-     "start": 12.46,
-     "end": 13.727,
+     "start": 10.16,
+     "end": 10.78,
      "query": "",
      "url": "https://www.tiktok.com/@futb0lwrld/video/7358092901957553440 28.4+0.95",
      "source_start": 0.0,
@@ -155,8 +183,8 @@
      "blur": []
     },
     {
-     "start": 13.727,
-     "end": 14.994,
+     "start": 10.78,
+     "end": 11.4,
      "query": "",
      "url": "https://www.tiktok.com/@futb0lwrld/video/7358092901957553440 33.65+0.7",
      "source_start": 0.0,
@@ -165,10 +193,24 @@
      "origin": "https://www.tiktok.com/@futb0lwrld/video/7358092901957553440 33.65+0.7",
      "candidates": [],
      "blur": []
-    },
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "text": "Они же пересеклись в «Арсенале».",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 11.4,
+   "end": 13.06,
+   "shots": [
     {
-     "start": 14.994,
-     "end": 16.26,
+     "start": 11.4,
+     "end": 13.06,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -181,7 +223,7 @@
    ]
   },
   {
-   "index": 4,
+   "index": 7,
    "text": "Нет! Это Стивен Джеррард.",
    "query": "",
    "sources": [],
@@ -189,12 +231,12 @@
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 16.26,
-   "end": 18.66,
+   "start": 13.06,
+   "end": 15.5,
    "shots": [
     {
-     "start": 16.26,
-     "end": 18.66,
+     "start": 13.06,
+     "end": 15.5,
      "query": "",
      "url": "https://www.tiktok.com/@retrosoccer.ru/video/7723554388530302226 14.65+2.3",
      "source_start": 0.0,
@@ -207,7 +249,7 @@
    ]
   },
   {
-   "index": 5,
+   "index": 8,
    "text": "И самое интересное: он играл за соперника.",
    "query": "",
    "sources": [],
@@ -215,12 +257,12 @@
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 18.66,
-   "end": 22.08,
+   "start": 15.5,
+   "end": 18.48,
    "shots": [
     {
-     "start": 18.66,
-     "end": 22.08,
+     "start": 15.5,
+     "end": 18.48,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -233,7 +275,7 @@
    ]
   },
   {
-   "index": 6,
+   "index": 9,
    "text": "2006 год. «Арсенал» - «Ливерпуль», счёт 1:1.",
    "query": "",
    "sources": [],
@@ -241,12 +283,12 @@
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 22.08,
-   "end": 25.63,
+   "start": 18.48,
+   "end": 22.7,
    "shots": [
     {
-     "start": 22.08,
-     "end": 23.855,
+     "start": 18.48,
+     "end": 20.59,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 1.75+2.0",
      "source_start": 0.0,
@@ -257,8 +299,8 @@
      "blur": []
     },
     {
-     "start": 23.855,
-     "end": 25.63,
+     "start": 20.59,
+     "end": 22.7,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 4.1+3.4",
      "source_start": 0.0,
@@ -271,20 +313,20 @@
    ]
   },
   {
-   "index": 7,
-   "text": "Джеррард отдаёт назад, своему вратарю, и не видит Анри.",
+   "index": 10,
+   "text": "Джеррард отдаёт назад, своему вратарю,",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 25.63,
-   "end": 29.87,
+   "start": 22.7,
+   "end": 24.86,
    "shots": [
     {
-     "start": 25.63,
-     "end": 27.75,
+     "start": 22.7,
+     "end": 24.86,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 18.4+2.1",
      "source_start": 0.0,
@@ -293,10 +335,24 @@
      "origin": "https://x.com/PlayersSayings/status/1922671189396185100 18.4+2.1",
      "candidates": [],
      "blur": []
-    },
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "text": "и не видит Анри.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 24.86,
+   "end": 26.06,
+   "shots": [
     {
-     "start": 27.75,
-     "end": 29.87,
+     "start": 24.86,
+     "end": 26.06,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 8.3+2.9",
      "source_start": 0.0,
@@ -309,20 +365,20 @@
    ]
   },
   {
-   "index": 8,
-   "text": "Анри забирает мяч, обходит вратаря и забивает. 2:1!",
+   "index": 12,
+   "text": "Анри забирает мяч, обходит вратаря и забивает.",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 29.87,
-   "end": 33.86,
+   "start": 26.06,
+   "end": 29.04,
    "shots": [
     {
-     "start": 29.87,
-     "end": 31.2,
+     "start": 26.06,
+     "end": 27.55,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 20.6+1.3",
      "source_start": 0.0,
@@ -333,8 +389,8 @@
      "blur": []
     },
     {
-     "start": 31.2,
-     "end": 32.53,
+     "start": 27.55,
+     "end": 29.04,
      "query": "",
      "url": "https://x.com/PlayersSayings/status/1922671189396185100 21.9+2.0",
      "source_start": 0.0,
@@ -343,10 +399,24 @@
      "origin": "https://x.com/PlayersSayings/status/1922671189396185100 21.9+2.0",
      "candidates": [],
      "blur": []
-    },
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "text": "2:1!",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 29.04,
+   "end": 30.24,
+   "shots": [
     {
-     "start": 32.53,
-     "end": 33.86,
+     "start": 29.04,
+     "end": 30.24,
      "query": "",
      "url": "https://www.tiktok.com/@retrosoccer.ru/video/7723554388530302226 17.7+1.6",
      "source_start": 0.0,
@@ -359,20 +429,46 @@
    ]
   },
   {
-   "index": 9,
-   "text": "А ведь на Евро-2004 Джеррард уже дарил ему такой же пас.",
+   "index": 14,
+   "text": "А ведь на Евро-2004",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 33.86,
-   "end": 38.16,
+   "start": 30.24,
+   "end": 31.9,
    "shots": [
     {
-     "start": 33.86,
-     "end": 38.16,
+     "start": 30.24,
+     "end": 31.9,
+     "query": "",
+     "url": "https://www.tiktok.com/@r1kftbl/video/7566594258443095318 4.8+1.6",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/anri/raw/h15.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.tiktok.com/@r1kftbl/video/7566594258443095318 4.8+1.6",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "text": "Джеррард уже дарил ему такой же пас.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 31.9,
+   "end": 34.5,
+   "shots": [
+    {
+     "start": 31.9,
+     "end": 34.5,
      "query": "",
      "url": "https://www.tiktok.com/@gerrard.edits/video/7388661151644601632 2.0+4.6",
      "source_start": 0.0,
@@ -385,7 +481,7 @@
    ]
   },
   {
-   "index": 10,
+   "index": 16,
    "text": "А чей пас лучший в истории для вас?",
    "query": "",
    "sources": [],
@@ -393,12 +489,12 @@
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 38.16,
-   "end": 41.15,
+   "start": 34.5,
+   "end": 36.68,
    "shots": [
     {
-     "start": 38.16,
-     "end": 41.15,
+     "start": 34.5,
+     "end": 36.68,
      "query": "",
      "url": "",
      "source_start": 0.0,
@@ -411,20 +507,20 @@
    ]
   },
   {
-   "index": 11,
-   "text": "Напишите одно имя.",
+   "index": 17,
+   "text": "Пишите в комментариях.",
    "query": "",
    "sources": [],
    "url": "",
    "source_start": null,
    "fixed_duration": null,
    "voice": "",
-   "start": 41.15,
-   "end": 45.15,
+   "start": 36.68,
+   "end": 39.68,
    "shots": [
     {
-     "start": 41.15,
-     "end": 45.15,
+     "start": 36.68,
+     "end": 39.68,
      "query": "",
      "url": "https://www.tiktok.com/@r1kftbl/video/7566594258443095318 34.3+1.5",
      "source_start": 0.0,
@@ -437,7 +533,7 @@
    ]
   }
  ],
- "voice_file": "",
+ "voice_file": "/home/user/videoagent/work/kz/vo/anri_ru.mp3",
  "words": [],
- "total": 45.15
+ "total": 39.68
 }

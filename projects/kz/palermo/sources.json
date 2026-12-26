@@ -17,103 +17,117 @@
   "clip": "raw/car2.mp4",
   "from": 0.0,
   "to": 2.93,
-  "at": 3,
+  "at": 2,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 4.8+2.9"
  },
  {
-  "photo": "pics/pal_shout.jpg",
+  "clip": "raw/cry.mp4",
+  "from": 0.0,
+  "to": 1.6,
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 21.7",
+  "at": 3
+ },
+ {
+  "clip": "raw/hug0.mp4",
+  "from": 0.0,
+  "to": 2.6,
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 13.8",
   "at": 4
+ },
+ {
+  "photo": "pics/pal_shout.jpg",
+  "at": 5
  },
  {
   "clip": "raw/hug2.mp4",
   "from": 0.0,
   "to": 3.03,
-  "at": 4,
+  "at": 5,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 23.9+3.0"
  },
  {
   "clip": "raw/wait.mp4",
   "from": 0.0,
   "to": 3.87,
-  "at": 5,
+  "at": 6,
   "src": "https://d38tduvovkr85r.cloudfront.net/wp-content/uploads/2026/12/Milei-detuvo-comitiva-para-saludar-a-Martin-Palermo.mp4 9.4+3.2"
  },
  {
   "clip": "raw/door.mp4",
   "from": 0.0,
   "to": 1.93,
-  "at": 6,
+  "at": 7,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 8.5+1.9"
  },
  {
   "clip": "raw/hug1.mp4",
   "from": 0.0,
   "to": 3.2,
-  "at": 6,
+  "at": 7,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 10.6+3.2"
  },
  {
   "clip": "raw/jump1.mp4",
   "from": 0.0,
   "to": 3.43,
-  "at": 7,
+  "at": 8,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 43.5+3.4"
  },
  {
   "clip": "raw/jump2.mp4",
   "from": 0.0,
   "to": 4.53,
-  "at": 7,
+  "at": 8,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 49.7+4.5"
  },
  {
   "clip": "raw/sing.mp4",
   "from": 0.0,
   "to": 5.53,
-  "at": 8,
+  "at": 9,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 67.4+5.5"
  },
  {
   "photo": "pics/pal_run.jpg",
-  "at": 9
+  "at": 10
  },
  {
   "clip": "raw/cape.mp4",
   "from": 0.0,
-  "to": 2.17,
-  "at": 10,
+  "to": 2.13,
+  "at": 11,
   "src": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 30.55+0.95"
  },
  {
   "photo": "pics/pal_arms.jpg",
-  "at": 11
+  "at": 12
  },
  {
   "clip": "raw/ptear0.mp4",
   "from": 0.0,
   "to": 2.1,
-  "at": 12,
+  "at": 13,
   "src": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 0.9+1.4"
  },
  {
   "clip": "raw/p9.mp4",
   "from": 0.0,
   "to": 5.17,
-  "at": 13,
+  "at": 14,
   "src": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 26.0+4.3"
  },
  {
   "clip": "raw/ptear.mp4",
   "from": 0.0,
   "to": 2.63,
-  "at": 14,
+  "at": 15,
   "src": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 3.3+1.1"
  },
  {
   "clip": "raw/ask.mp4",
   "from": 0.0,
   "to": 2.6,
-  "at": 15,
+  "at": 16,
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 36.8+2.6"
  },
  {

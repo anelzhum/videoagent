@@ -39,10 +39,17 @@ if VOICE:
     VOICE = str(Path(VOICE).resolve())
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
     pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
-    segs, _ = WhisperModel(CFG.get('whisper_model', 'medium'), compute_type='int8').transcribe(
-        pcm, language=LANG, word_timestamps=True, initial_prompt=' '.join(phrases).replace('*', '').replace(' / ', ' ')[:800])
-    heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
     norm = lambda x: re.sub(r'[^0-9a-zа-яёәғқңөұүһі]', '', x.lower())
+    _wm = WhisperModel(CFG.get('whisper_model', 'medium'), compute_type='int8')
+    _plain = ' '.join(phrases).replace('*', '').replace(' / ', ' ')
+    # с подсказкой whisper иногда теряет начало записи: при слабом совпадении слушаем ещё раз без неё и берём лучшее
+    heard, best = [], -1.0
+    for prompt in (_plain[:800], None):
+        segs, _ = _wm.transcribe(pcm, language=LANG, word_timestamps=True, initial_prompt=prompt, condition_on_previous_text=False)
+        h = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words]
+        r = difflib.SequenceMatcher(a=norm(_plain), b=''.join(norm(w[0]) for w in h), autojunk=False).ratio()
+        if r > best: heard, best = h, r
+        if best >= 0.85: break
     # выравнивание по буквам: каждому слову сценария — время слова в речи
     hc, hidx = '', []
     for k, (w, a_, b_) in enumerate(heard):

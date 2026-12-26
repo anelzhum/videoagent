@@ -13,4 +13,6 @@ palermo/raw/wait|n_crhoy|9.4|3.2|setpts=1.2*PTS,crop=956:1700:0:200
 palermo/raw/p9|pal_ole|26.0|4.3|setpts=1.2*PTS,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
 palermo/raw/ptear0|pal_ole|0.9|1.4|setpts=1.5*PTS,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
 palermo/raw/ptear|pal_ole|3.3|1.1|setpts=2.4*PTS,minterpolate=fps=30,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
-palermo/raw/cape|pal_ole|30.55|0.95|setpts=2.2*PTS,minterpolate=fps=30,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
+palermo/raw/cape|pal_ole|30.8|0.72|setpts=2.9*PTS,minterpolate=fps=30,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
+palermo/raw/cry|n_y2|21.7|1.6|null
+palermo/raw/hug0|n_y2|13.8|2.6|null
