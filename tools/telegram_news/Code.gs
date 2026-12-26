@@ -207,7 +207,8 @@ function stems_(title) {
 
 function same_(a, b) { // одна новость с разных сайтов
   const common = a.filter(w => b.indexOf(w) >= 0).length;
-  return common >= 3 && common / Math.min(a.length, b.length) >= 0.6;
+  const share = common / Math.min(a.length, b.length);
+  return (common >= 3 && share >= 0.6) || (common >= 4 && share >= 0.5);
 }
 
 function hash_(s) {
