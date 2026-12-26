@@ -1,0 +1,17 @@
+hm1 https://www.inkl.com/news/lionel-messi-explains-why-he-wouldn-t-look-arsenal-legend-thierry-henry-in-the-face
+hm2 https://www.fourfourtwo.com/features/how-washed-thierry-henry-achieved-his-brilliant-barca-revival
+hm3 https://www.planetfootball.com/nostalgia/outscoring-messi-winning-it-all-a-tribute-to-thierry-henry-at-barcelona
+hm4 https://www.sportbible.com/football/football-news-goals-reactions-amazing-lionel-messi-goal-that-blew-thierry-henrys-mind-at-barcelona-20210328
+hm5 https://www.thedailystar.net/sports/football/news/i-didnt-dare-look-his-face-messi-1891453
+hm6 https://www.goal.com/de/meldungen/henry-messi-nicht-bester-mitspieler-bergkamp-barca-arsenal/1wufvncmpcknw1apwlay7acoui
+as1 https://www.irishexaminer.com/sport/soccer/arid-30539566.html
+as2 https://dailycannon.com/2017/02/otd-thierry-henry-scores-final-ever-arsenal-goal/
+as3 https://www.arsenal.com/news/228-recalling-thierry-henrys-final-arsenal-goal
+hg1 https://dailycannon.com/2017/03/henry-explains-famous-liverpool-celebration/
+hg2 https://www.goal.com/tr/haber/arsenal-efsanesi-thierry-henry-liverpool-tarihinin-bir/blt178a0213c9fcd405
+pa1 https://elgrafico.com.ar/articulo/memoria-emotiva/76016/a-15-anios-del-dia-que-martin-palermo-se-convirtio-en-el-maximo-goleador-de-boca
+pa2 https://espndeportes.espn.com/futbol/argentina/nota/_/id/11001190/martin-palermo-boca-juniors-historia-club-goleador-maximo-titan-idolo
+pa3 https://espndeportes.espn.com/futbol/argentina/nota/_/id/8768219/martin-palermo-despedida-boca-juniors-10-anos-efemeride
+pa4 https://www.mediotiempo.com/futbol/martin-palermo-10-anos-convertirse-maximo-goleador-boca
+pa5 https://www.ambito.com/deportes/el-inicio-una-relacion-historica-el-futbol-argentino-28-anos-del-debut-martin-palermo-boca-n6185884
+pa6 https://www.90min.com/es/posts/los-10-maximos-goleadores-de-la-historia-de-boca-juniors

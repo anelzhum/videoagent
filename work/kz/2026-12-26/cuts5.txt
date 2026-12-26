@@ -1,0 +1,3 @@
+palermo/raw/ask|mil_pt|29.9|2.6|crop=810:1440:180:0
+palermo/raw/cape|pal_ole|30.55|0.95|setpts=2.2*PTS,minterpolate=fps=30,crop=540:960:40:170
+palermo/raw/ptear|pal_ole|3.3|1.1|setpts=2.4*PTS,minterpolate=fps=30,crop=626:1113:94:167

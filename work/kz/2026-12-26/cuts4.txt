@@ -1,0 +1,5 @@
+anri/raw/ger_int|ger_1|2.0|4.6|crop=490:871:320:566
+anri/raw/ars1|ars_2|28.4|0.95|setpts=1.8*PTS,crop=580:1031:180:0
+palermo/raw/car1|mil_singer|2.9|1.5|setpts=1.6*PTS
+palermo/raw/wait|mil_la12|0.3|3.2|setpts=1.45*PTS
+palermo/raw/ptear0|pal_ole|0.9|1.4|setpts=1.5*PTS,crop=626:1113:60:167
