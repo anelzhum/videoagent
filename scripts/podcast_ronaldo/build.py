@@ -40,5 +40,6 @@ for (a,b,src,txt) in C['P']:
 out=dict(video='dl/src.mp4',shots=C['SH'],logo='a/logo.png',emoji=f"a/big_{C['E']}.png",title=C['TT'],parts=[[a,b] for a,b,_,_ in C['P']],cam=C.get('CAM',[]),words=words,overlays=C['OV'])
 if 'PT' in C: out['plate_top']=C['PT']
 if 'PY' in C: out['plate_y']=C['PY']
+if 'SPLIT' in C: out['split']=C['SPLIT']
 json.dump(out,open(sys.argv[1].replace('.py','.json'),'w'),ensure_ascii=False,indent=0)
 print(sys.argv[1],'%.1f s'%sum(b-a for a,b,_,_ in C['P']),' '.join(f'{w[0]:.1f}{w[2]}' for w in words))

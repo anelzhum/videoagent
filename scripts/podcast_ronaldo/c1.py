@@ -12,3 +12,5 @@ dict(at=[242.3,243.9],src='img/aero/rtishere_21.jpg',fx=.54,mode='fit',k=1.6),
 dict(at=[243.9,245.45],src='img/kid2/elatedad_06.jpg',fx=.5),
 dict(at=[327.9,330.0],src='img/kid2/odphotos_06.jpg',fx=.48,fy=.4),
 dict(at=[345.9,347.42],src='vid/7643148428062559510.mp4',ss=51.5)]
+
+SPLIT=[[330.0,334.0,'L','C'],[343.2,345.9,'L','C']]

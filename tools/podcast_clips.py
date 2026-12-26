@@ -3,12 +3,14 @@
 
 python3 tools/podcast_clips.py analyze <video> <a> <b> <out.json>   - склейки, лица (YuNet), белые плашки
 python3 tools/podcast_clips.py render <clip.json> <out.mp4>
+python3 tools/podcast_clips.py music <in.mp4> <трек> <out.mp4> [дБ к голосу, -15] [с какой секунды трека]
 
 clip.json:
   video, shots (файл analyze), logo (PNG 9:16 с прозрачностью), emoji (PNG), yunet не нужен
   title: ["БЕЛАЯ СТРОКА", "ЖЁЛТАЯ СТРОКА"]
   parts: [[a, b], ...]          куски исходника, склеиваются подряд (вырезает паузы)
   cam:   [[a, b, "L|C|R"], ...] кто говорит (для общего плана; на крупных планах берётся лицо в кадре)
+  split: [[a, b, "C", "R"], ...] деление экрана (только общий план): кто сверху, кто снизу
   words: [[a, b, "слово"], ...] субтитры, время исходника
   overlays: [{"at": [a, b], "src": "x.jpg|x.mp4", "fx": .5, "fy": .4, "ss": 0, "mode": "fill|fit"}]
 """
@@ -84,9 +86,21 @@ class Layer:
         x0, y0, x1, y1 = im.getbbox(); a = np.asarray(im)[y0:y1, x0:x1].astype(np.float32)
         self.box = (x0, y0, x1, y1); self.al = a[..., 3:] / 255; self.c = a[..., 2::-1] * self.al
 
-    def put(self, f):
-        x0, y0, x1, y1 = self.box; r = f[y0:y1, x0:x1]
+    def put(self, f, dy=0):
+        x0, y0, x1, y1 = self.box; y0 += dy; y1 += dy; r = f[y0:y1, x0:x1]
         f[y0:y1, x0:x1] = (r * (1 - self.al) + self.c).astype(np.uint8)
+
+
+SPLIT_H, SPLIT_FACE = 640, .58  # высота окна одного спикера в исходнике; где в половине экрана центр лица
+
+
+def split_boxes(shot, pair):
+    """окна (x, y, w, h) в исходнике для верхней и нижней половины"""
+    w, B = SPLIT_H * 9 // 8, []
+    for who in pair:
+        p = window(shot, who); cx, cy = np.median([q[1] for q in p]), np.median([q[2] for q in p])
+        B.append((int(min(max(cx - w / 2, 0), SW - w)) // 2 * 2, int(max(cy - SPLIT_H * SPLIT_FACE, 0)) // 2 * 2, w, SPLIT_H))
+    return B
 
 
 def warp(img, cx, cy, h):
@@ -107,6 +121,8 @@ def build_segments(spec, shots):
                 s = next((s for s in shots if s['t0'] <= v < s['t1']), None)
                 if s and s['wide']:
                     cuts.add(v)
+        for c in spec.get('split', []):
+            cuts |= set(c[:2])
         cuts = sorted(round(c * FPS) / FPS for c in cuts if a <= c <= b)
         cuts = sorted(set(cuts))
         for x, y in zip(cuts, cuts[1:]):
@@ -114,8 +130,11 @@ def build_segments(spec, shots):
             s = next(s for s in shots if s['t0'] <= m < s['t1'])
             who = next((c[2] for c in spec.get('cam', []) if c[0] <= m < c[1]), None)
             if s['wide'] and who is None:
-                who = segs[-1][3] if segs and segs[-1][3] else 'C'
-            segs.append([x, y, s, who if s['wide'] else None])
+                who = segs[-1][3][0] if segs and segs[-1][3] else 'C'
+            sp = next((c[2] + c[3] for c in spec.get('split', []) if c[0] <= m < c[1]), None)
+            if sp and not s['wide']:
+                sys.exit(f'split {x}-{y}: крупный план, второго спикера в кадре нет')
+            segs.append([x, y, s, sp or (who if s['wide'] else None)])
     out = []
     for s in segs:  # не дробить один и тот же план и убрать огрызки
         if out and out[-1][2] is s[2] and out[-1][3] == s[3] and abs(out[-1][1] - s[0]) < .001:
@@ -204,6 +223,8 @@ def render(specf, out):
     # лёгкое затемнение под заголовком, субтитрами и логотипом - чтобы белый текст читался на светлых вставках
     yy = np.arange(H, dtype=np.float32); shade = 1 - .42 * np.exp(-((yy - 235) / 130) ** 2) - .45 * np.exp(-((yy - 1370) / 120) ** 2); shade = shade[:, None, None].astype(np.float32)
 
+    shade2 = 1 - .42 * np.exp(-((yy - 235) / 130) ** 2) - .5 * np.exp(-((yy - 960) / 110) ** 2); shade2 = shade2[:, None, None].astype(np.float32)
+
     def ovframe(d, n):
         L = max(1, d['b'] - d['a']); u = (n - d['a']) / L
         if 'frames' in d:
@@ -234,7 +255,13 @@ def render(specf, out):
         N = round((y - x) * FPS); info.append([round(n / FPS, 2), who or 'close', round(x, 2), s['plate']])
         allov = all(any(d['a'] <= k < d['b'] for d in ov) for k in range(n, n + N))
         pr = None
-        if not allov:
+        two = who and len(who) == 2
+        if two and not allov:
+            t0f = 0; bx = split_boxes(s, who); rw, rh = bx[0][2], SPLIT_H * 2
+            pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{x - .001:.3f}', '-i', video, '-frames:v', str(N), '-an', '-filter_complex',
+                                   '[0:v]split[p][q];' + ''.join(f'[{i}]crop={b[2]}:{b[3]}:{b[0]}:{b[1]}[{i}1];' for i, b in zip('pq', bx)) + '[p1][q1]vstack,format=bgr24',
+                                   '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+        elif not allov:
             pts = window(s, who); t0f = s['f0'] + (x - s['t0']) * FPS
             loc = [p for p in pts if t0f - 10 <= p[0] <= t0f + N + 10] or pts
             cxm, cym = np.median([p[1] for p in loc]), np.median([p[2] for p in loc])
@@ -256,27 +283,51 @@ def render(specf, out):
             if pr:
                 r = pr.stdout.read(rw * rh * 3)
                 if len(r) == rw * rh * 3: f = np.frombuffer(r, np.uint8).reshape(rh, rw, 3)
-                if s['plate'] and spec.get('plate_y') and not wd and k >= 0:
+                if not two and s['plate'] and spec.get('plate_y') and not wd and k >= 0:
                     p0, p1 = spec['plate_y'][0] - ry0, spec['plate_y'][1] - ry0; f = f.copy()
                     u = np.linspace(0, 1, p1 - p0)[:, None, None]; A = cv2.GaussianBlur(f[p0 - 40:p0], (0, 0), 18)[-1].astype(np.float32); B = cv2.GaussianBlur(f[p1:p1 + 40], (0, 0), 18)[0].astype(np.float32)
                     f[p0:p1] = (A[None] * (1 - u) + B[None] * u).astype(np.uint8)
             d = next((d for d in ov if d['a'] <= n < d['b']), None)
             if d: fr = (ovframe(d, n) * shade).astype(np.uint8)
+            elif two:
+                fr = (cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC) * shade2).astype(np.uint8); fr[H // 2 - 3:H // 2 + 3] = 255
             else:
                 cx = np.interp(t0f + k, ks, xs) if track else cxm
                 cx = min(max(cx, hw), SW - hw); fr = warp(f, cx - rx0, cy - ry0, h)
-            title.put(fr); logo.put(fr)
+            sdy = 0 if d or not two else -1
+            title.put(fr); logo.put(fr, sdy and 985 - logo.box[1])
             g_ = next((g for g in grp if g[0] <= n / FPS < g[1]), None)
             if g_:
                 w = g_[2].upper()
                 if w not in sublayers: sublayers[w] = Layer(text_layer([(w, fit(w, 'Montserrat-Black.ttf', 880, 58), 'white', 0)], 1348))
-                sublayers[w].put(fr)
+                sublayers[w].put(fr, sdy and 928 - 1348)
             enc.stdin.write(fr.tobytes()); n += 1
         if pr: pr.stdout.close(); pr.wait()
     enc.stdin.close(); enc.wait(); os.remove(wav)
     json.dump(info, open(out + '.segs.json', 'w')); print(out, f'{n / FPS:.1f} s, gain {g:.1f} dB')
 
 
+def lufs(f, *pre):
+    m = subprocess.run(['ffmpeg', '-nostats', *pre, '-i', f, '-vn', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(m[m.rindex('I:') + 2:].split()[0])
+
+
+def add_music(src, track, out, db=-15., ss=0.):
+    """музыка под голос: на db LU тише голоса, приглушается под речью; картинка не пережимается, итог -14 LUFS"""
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
+    g = -14 + db - lufs(track, '-ss', str(ss), '-t', str(dur))
+    mix = (f'[1:a]aresample=48000,volume={g:.2f}dB,afade=t=in:d=0.4,afade=t=out:st={dur - 1.2:.2f}:d=1.2[m];[0:a]aresample=48000,asplit[v][k];'
+           '[m][k]sidechaincompress=threshold=0.05:ratio=2:attack=30:release=350[d];[v][d]amix=inputs=2:duration=first:normalize=0')
+    inp = ['ffmpeg', '-v', 'error', '-y', '-i', src, '-ss', str(ss), '-t', str(dur), '-i', track]
+    tmp = out + '.wav'
+    subprocess.run(inp + ['-filter_complex', mix + '[x]', '-map', '[x]', tmp], check=True)
+    fix = -14 - lufs(tmp)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', tmp, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={fix:.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
+    os.remove(tmp); print(out, f'музыка {g:+.1f} dB, итог {lufs(out):.1f} LUFS')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'analyze': analyze(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5])
+    elif sys.argv[1] == 'music': add_music(*sys.argv[2:5], *map(float, sys.argv[5:7]))
     else: render(sys.argv[2], sys.argv[3])

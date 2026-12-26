@@ -17,3 +17,5 @@ dict(at=[3155.0,3156.4],src='vid/5X74S9SeUu4.mp4',ss=40.6,fx=.57,k=.86,fy=.43),
 dict(at=[3165.6,3168.4],src='vid/UViSzX9SAkE.mp4',ss=47,fx=.6),
 dict(at=[3169.8,3171.6],src='vid/UViSzX9SAkE.mp4',ss=67,fx=.62),
 dict(at=[3171.6,3173.1],src='vid/Xqm3NeBEcGE.mp4',ss=7.9,fx=.68)]
+
+SPLIT=[[3125.92,3128.8,'C','L'],[3160.7,3162.0,'C','R'],[3168.4,3169.8,'C','R']]

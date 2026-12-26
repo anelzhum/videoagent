@@ -16,3 +16,5 @@ dict(at=[2307.2,2309.0],src='img/mu/enunited_00.jpg',fx=.45,mode='fit',k=1.8),
 dict(at=[2356.3,2358.16],src='vid/ur7PaaUrPJA.mp4',ss=.7,fx=.5,vf='crop=iw*.695:ih*.83:iw*.152:0'),
 dict(at=[2369.4,2371.44],src='vid/ur7PaaUrPJA.mp4',ss=5.1,fx=.55,vf='crop=iw*.695:ih*.88:iw*.152:0'),
 dict(at=[2371.44,2374.0],src='vid/ur7PaaUrPJA.mp4',ss=8.0,fx=.36,vf='crop=iw*.695:ih*.88:iw*.152:0')]
+
+SPLIT=[[2349.72,2351.16,'C','R'],[2355.12,2356.3,'R','C'],[2365.2,2366.76,'C','L']]

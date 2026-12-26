@@ -10,3 +10,5 @@ dict(at=[3280.0,3283.1],src='vid/x5nXTvfwUZg.webm',ss=19.6,fx=.42),
 dict(at=[3286.3,3289.0],src='vid/x5nXTvfwUZg.webm',ss=6.0,fx=.45),
 dict(at=[3290.7,3293.0],src='vid/7643148428062559510.mp4',ss=12.6),
 dict(at=[3301.8,3304.3],src='vid/6mglkHnJvXM.mp4',ss=12.0,fx=.55)]
+
+SPLIT=[[3276.52,3280.0,'R','C'],[3293.24,3294.88,'R','C']]
