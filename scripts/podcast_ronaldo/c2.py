@@ -6,15 +6,16 @@ P=[(2271.45,2281.95,'bit_2262_kk',"Екі мың үште Манчестер Ю�
 (2353.88,2358.16,'seven.B',"Ол кезде бір видеоролик_бар, білесіңдер ме, қасында Рио Фердинанд сияқтылар тұрады"),
 (2362.5,2377.5,'seven.B',"Сенің үшін ең мықты ойыншы кім десе, мен деп жауап берген_еді. А ол... иә, Фердинанд тұрды, Андерсон тұрды, иә, Андерсон, иә, иә. Марадона... Мен Марадона. Иә, мен деді ғой, бәрі андай. Жоқ, иә, кішкене Роналду ол сондай адам")]
 CAM=[[2271,2309,'C'],[2349,2352.4,'C'],[2352.4,2365.2,'R'],[2365.2,2373,'C']]
-OV=[dict(at=[2271.45,2275.2],src='vid/V28XrS_fEH4.mp4',ss=93.3,fx=.5),
-dict(at=[2278.9,2281.95],src='vid/V28XrS_fEH4.mp4',ss=68,fx=.5),
-dict(at=[2297.3,2300.1],src='img/kz/galdebut_07.jpg',fx=.54,mode='fit',k=1.45),
+OV=[dict(at=[2271.45,2272.64],src='vid/V28XrS_fEH4.mp4',ss=93.3,fx=.5),
+dict(at=[2278.9,2281.1],src='vid/V28XrS_fEH4.mp4',ss=68,fx=.5),
+dict(at=[2297.3,2299.6],src='img/kz/galdebut_07.jpg',fx=.484),
 dict(at=[2302.3,2303.34],src='img/leg/obeckham_05.jpg',fx=.5),
 dict(at=[2303.34,2304.5],src='img/leg/obeckham_03.jpg',fx=.42),
-dict(at=[2304.5,2306.35],src='img/leg/obeckham_02.jpg',fx=.48,mode='fit',k=1.7),
-dict(at=[2307.2,2309.0],src='img/mu/enunited_00.jpg',fx=.45,mode='fit',k=1.8),
-dict(at=[2356.3,2358.16],src='vid/ur7PaaUrPJA.mp4',ss=.7,fx=.5,vf='crop=iw*.695:ih*.83:iw*.152:0'),
-dict(at=[2369.4,2371.44],src='vid/ur7PaaUrPJA.mp4',ss=5.1,fx=.55,vf='crop=iw*.695:ih*.88:iw*.152:0'),
-dict(at=[2371.44,2374.0],src='vid/ur7PaaUrPJA.mp4',ss=8.0,fx=.36,vf='crop=iw*.695:ih*.88:iw*.152:0')]
+dict(at=[2304.5,2306.35],src='img/leg/obeckham_02.jpg',fx=.49,pad=[.23,.2]),
+dict(at=[2307.2,2309.0],src='img/mu/enunited_00.jpg',fx=.43,pad=[.13,.17]),
+dict(at=[2356.3,2358.16],src='img/rio/1.png',fx=.5),
+dict(at=[2369.4,2371.72],src='img/rio/2.png',fx=.5),
+dict(at=[2371.72,2373.16],src='img/rio/3.png',fx=.5),
+dict(at=[2373.16,2373.96],src='img/rio/4.png',fx=.5)]
 
 SPLIT=[[2349.72,2351.16,'C','R'],[2355.12,2356.3,'R','C'],[2365.2,2366.76,'C','L']]

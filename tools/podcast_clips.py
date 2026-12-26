@@ -217,8 +217,25 @@ def render(specf, out):
             im = Image.open(v['src']).convert('RGB')
             if im.height < 1920 * 1.3:
                 k = 1920 * 1.3 / im.height; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+            if v.get('pad'):  # голова у верхнего края: нарастить верх фоном этого же фото (доля высоты, x чистого фона)
+                a_ = np.asarray(im).astype(np.float32); ph = int(im.height * v['pad'][0]); fe = int(im.height * .03); cw = im.height * 9 // 16
+                x0 = int(min(max(im.width * v['pad'][1] - cw / 2, 0), im.width - cw)); X0 = int(min(max(im.width * v.get('fx', .5) - cw / 2, 0), im.width - cw))
+                a_ = a_[:, X0:X0 + cw]; bg = np.asarray(im).astype(np.float32)[:ph + fe, x0:x0 + cw][::-1]
+                m_ = np.linspace(0, 1, fe)[:, None, None]; bg[-fe:] = bg[-fe:] * (1 - m_) + a_[:fe] * m_
+                im = Image.fromarray(np.vstack([bg, a_[fe:]]).astype(np.uint8)); d['fx'] = .5
             d['img'] = np.asarray(im)[:, :, ::-1].copy()
         ov.append(d)
+
+    # края вставок - ровно на склейки: иначе между ними мелькает обрывок плана в несколько кадров
+    n, edges = 0, [0]
+    for x, y, *_ in segs:
+        n += round((y - x) * FPS); edges.append(n)
+    for q in ov:
+        for key in ('a', 'b'):
+            e = min(edges, key=lambda e: abs(e - q[key]))
+            if abs(e - q[key]) <= 8: q[key] = e
+    for q, w_ in zip(ov, ov[1:]):
+        if abs(w_['a'] - q['b']) <= 8: q['b'] = w_['a']
 
     # лёгкое затемнение под заголовком, субтитрами и логотипом - чтобы белый текст читался на светлых вставках
     yy = np.arange(H, dtype=np.float32); shade = 1 - .42 * np.exp(-((yy - 235) / 130) ** 2) - .45 * np.exp(-((yy - 1370) / 120) ** 2); shade = shade[:, None, None].astype(np.float32)
@@ -250,8 +267,11 @@ def render(specf, out):
                             '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
     n = 0; info = []
     for x, y, s, who in segs:
-        N = round((y - x) * FPS); info.append([round(n / FPS, 2), who or 'close', round(x, 2), s['plate']])
-        allov = all(any(d['a'] <= k < d['b'] for d in ov) for k in range(n, n + N))
+        N = round((y - x) * FPS); i_ = len(info); hold = 0
+        if N < 10 and i_ + 1 < len(segs) and abs(segs[i_ + 1][0] - y) < .001:  # огрызок плана: держим первый кадр следующего
+            hold, x, s, who = N, *(segs[i_ + 1][k] for k in (0, 2, 3)); N = 1
+        info.append([round(n / FPS, 2), who or 'close', round(x, 2), s['plate']])
+        allov = all(any(d['a'] <= k < d['b'] for d in ov) for k in range(n, n + max(N, hold)))
         pr = None
         two = who and len(who) == 2
         if two and not allov:
@@ -277,8 +297,8 @@ def render(specf, out):
             rw, rh = rx1 - rx0, ry1 - ry0
             pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{x - .001 if x > .01 else 0:.3f}', '-i', video, '-frames:v', str(N), '-an', '-vf', f'crop={rw}:{rh}:{rx0}:{ry0},format=bgr24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
         f = None
-        for k in range(N):
-            if pr:
+        for k in range(hold or N):
+            if pr and k < N:
                 r = pr.stdout.read(rw * rh * 3)
                 if len(r) == rw * rh * 3: f = np.frombuffer(r, np.uint8).reshape(rh, rw, 3)
                 if not two and s['plate'] and spec.get('plate_y') and not wd and k >= 0:
