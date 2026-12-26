@@ -3,5 +3,6 @@
  "sub_anim": false,
  "hook_count": 1,
  "tail": 1.6,
- "tail_last": true
+ "tail_last": true,
+ "hook_y": 0.4
 }

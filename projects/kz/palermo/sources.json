@@ -1,10 +1,10 @@
 [
  {
-  "clip": "raw/face.mp4",
+  "clip": "raw/open.mp4",
   "from": 0.0,
-  "to": 3.93,
-  "at": 1,
-  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 32.9+3.9"
+  "to": 1.6,
+  "src": "фото от владельца (TikTok @alzaim_015), похоже на обработку ИИ",
+  "at": 1
  },
  {
   "clip": "raw/car1.mp4",
@@ -21,11 +21,11 @@
   "src": "https://www.youtube.com/shorts/KhW-OIjYlug 4.8+2.9"
  },
  {
-  "clip": "raw/cry.mp4",
+  "clip": "raw/face.mp4",
   "from": 0.0,
-  "to": 1.6,
-  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 21.7",
-  "at": 3
+  "to": 3.93,
+  "at": 3,
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 32.9+3.9"
  },
  {
   "clip": "raw/hug0.mp4",
