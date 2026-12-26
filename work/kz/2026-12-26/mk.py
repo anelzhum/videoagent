@@ -28,7 +28,7 @@ H=''
 def D(n): return round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',P+H+f'/raw/{n}.mp4'])),2)
 urls=dict(l.split() for l in open(O+'../urls.txt')); urls['own']='https://www.tiktok.com/@retrosoccer.ru/video/7723554388530302226'
 SRC={}
-for f in ('cuts.txt','cuts2.txt','cuts3.txt','cuts4.txt','cuts5.txt'):
+for f in ('cuts.txt','cuts2.txt','cuts3.txt','cuts4.txt','cuts5.txt','cuts6.txt'):
     for l in open(O+'../raw/'+f):
         a,b,s,t,_=l.split('|'); SRC[a.split('/')[-1]]=urls.get(b,b)+f' {s}+{t}'
 H='anri'

@@ -1,0 +1,16 @@
+palermo/raw/car1|n_y2|2.9|1.5|setpts=1.6*PTS
+palermo/raw/car2|n_y2|4.8|2.9|null
+palermo/raw/door|n_y2|8.5|1.9|null
+palermo/raw/hug1|n_y2|10.6|3.2|null
+palermo/raw/hug2|n_y2|23.9|3.0|null
+palermo/raw/face|n_y2|32.9|3.9|null
+palermo/raw/ask|n_y2|36.8|2.6|null
+palermo/raw/jump1|n_y2|43.5|3.4|null
+palermo/raw/jump2|n_y2|49.7|4.5|null
+palermo/raw/sing|n_y2|67.4|5.5|null
+palermo/raw/final|n_y2|82.4|2.55|setpts=1.7*PTS
+palermo/raw/wait|n_crhoy|9.4|3.2|setpts=1.2*PTS,crop=956:1700:0:200
+palermo/raw/p9|pal_ole|26.0|4.3|setpts=1.2*PTS,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
+palermo/raw/ptear0|pal_ole|0.9|1.4|setpts=1.5*PTS,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
+palermo/raw/ptear|pal_ole|3.3|1.1|setpts=2.4*PTS,minterpolate=fps=30,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5
+palermo/raw/cape|pal_ole|30.55|0.95|setpts=2.2*PTS,minterpolate=fps=30,delogo=x=545:y=48:w=165:h=130,unsharp=5:5:0.5

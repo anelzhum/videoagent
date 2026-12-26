@@ -2,23 +2,23 @@
  {
   "clip": "raw/face.mp4",
   "from": 0.0,
-  "to": 3.9,
+  "to": 3.93,
   "at": 1,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 26.0+3.9"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 32.9+3.9"
  },
  {
   "clip": "raw/car1.mp4",
   "from": 0.0,
   "to": 2.47,
   "at": 2,
-  "src": "https://x.com/NicolasSinger/status/2135496016895877215 2.9+1.5"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 2.9+1.5"
  },
  {
   "clip": "raw/car2.mp4",
   "from": 0.0,
   "to": 2.93,
   "at": 3,
-  "src": "https://x.com/NicolasSinger/status/2135496016895877215 4.8+2.9"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 4.8+2.9"
  },
  {
   "photo": "pics/pal_shout.jpg",
@@ -27,51 +27,51 @@
  {
   "clip": "raw/hug2.mp4",
   "from": 0.0,
-  "to": 3.0,
+  "to": 3.03,
   "at": 4,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 17.0+3.0"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 23.9+3.0"
  },
  {
   "clip": "raw/wait.mp4",
   "from": 0.0,
-  "to": 4.63,
+  "to": 3.87,
   "at": 5,
-  "src": "https://x.com/la12tuittera/status/2135499991733186997 0.3+3.2"
+  "src": "https://d38tduvovkr85r.cloudfront.net/wp-content/uploads/2026/12/Milei-detuvo-comitiva-para-saludar-a-Martin-Palermo.mp4 9.4+3.2"
  },
  {
   "clip": "raw/door.mp4",
   "from": 0.0,
   "to": 1.93,
   "at": 6,
-  "src": "https://x.com/NicolasSinger/status/2135496016895877215 8.5+1.9"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 8.5+1.9"
  },
  {
   "clip": "raw/hug1.mp4",
   "from": 0.0,
-  "to": 3.23,
+  "to": 3.2,
   "at": 6,
-  "src": "https://x.com/NicolasSinger/status/2135496016895877215 10.6+3.2"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 10.6+3.2"
  },
  {
   "clip": "raw/jump1.mp4",
   "from": 0.0,
-  "to": 4.4,
+  "to": 3.43,
   "at": 7,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 34.8+4.4"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 43.5+3.4"
  },
  {
   "clip": "raw/jump2.mp4",
   "from": 0.0,
-  "to": 4.5,
+  "to": 4.53,
   "at": 7,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 42.8+4.5"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 49.7+4.5"
  },
  {
   "clip": "raw/sing.mp4",
   "from": 0.0,
-  "to": 5.5,
+  "to": 5.53,
   "at": 8,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 60.5+5.5"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 67.4+5.5"
  },
  {
   "photo": "pics/pal_run.jpg",
@@ -114,7 +114,7 @@
   "from": 0.0,
   "to": 2.6,
   "at": 15,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 29.9+2.6"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 36.8+2.6"
  },
  {
   "clip": "raw/crowd.mp4",
@@ -126,6 +126,6 @@
   "clip": "raw/final.mp4",
   "from": 0.0,
   "to": 4.37,
-  "src": "https://x.com/porquetendencia/status/2135496882273071396 75.6+2.55"
+  "src": "https://www.youtube.com/shorts/KhW-OIjYlug 82.4+2.55"
  }
 ]

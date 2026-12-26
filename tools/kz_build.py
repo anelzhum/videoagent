@@ -95,7 +95,7 @@ if slow > 1.0:  # замедляем клипы (как в эдитах), а н�
         f = cache / f"{Path(x['clip']).stem}_{x['from']:.2f}_{slow:.2f}.mp4"
         if not f.exists():
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{x['from']:.3f}", '-to', f"{x['to']:.3f}", '-i', str(hdir / x['clip']),
-                            '-vf', f'setpts={slow:.3f}*PTS,fps=30', '-an', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', str(f)], check=True)
+                            '-vf', f'setpts={slow:.3f}*PTS,fps=30', '-an', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', str(f)], check=True)
         x['clip'] = str(f.relative_to(hdir)); x['to'] = (x['to'] - x['from']) * slow; x['from'] = 0.0
     print('замедление клипов x', round(slow, 2))
 pool = [x for x in sources if x in clips or x in photos]
@@ -239,7 +239,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 subprocess.run(['videoagent', 'render', str(hdir), '--music', music, '--no-subs'], check=True, cwd=ROOT, capture_output=True)
 out = hdir / (f"{hero}_{LANG}_voice.mp4" if VOICE else f'{hero}_{LANG}.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(hdir / 'final.mp4'), '-vf', f"subtitles=titles.ass:fontsdir={ROOT / 'fonts'}",
-                '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '4500k', '-bufsize', '9000k', '-pix_fmt', 'yuv420p',
+                '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '12000k', '-bufsize', '24000k', '-pix_fmt', 'yuv420p',
                 '-af', 'loudnorm=I=-14:TP=-1.5', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', str(out)], check=True, cwd=hdir)
 if CFG.get('sub_anim', True):
   anim = hdir / f'sub_{LANG}.mov'

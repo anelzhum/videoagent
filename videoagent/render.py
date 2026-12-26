@@ -49,7 +49,7 @@ def _blur_boxes(vf: str, boxes: list[list[float]], W: int, H: int) -> str:
 def render_shot(p: Project, sh: Shot, text: str, out: Path) -> None:
     W, H, fps = p.settings.width, p.settings.height, p.settings.fps
     n = max(1, _frames(sh.end, fps) - _frames(sh.start, fps))
-    enc = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
+    enc = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-pix_fmt", "yuv420p"]
     src = Path(sh.file) if sh.file else None
     if src and src.exists() and src.suffix.lower() in IMAGE_EXT:
         # фото на весь экран: лёгкое приближение (12%) и плавное движение справа налево
@@ -215,8 +215,8 @@ def render_project(p: Project, pdir: Path, music: str = "", subtitles: bool | No
     graph = ";".join(x for x in (vchain, achain) if x)
     final = pdir / "final.mp4"
     run([*inputs, "-filter_complex", graph, "-map", "[v]", *amap,
-         "-c:v", "libx264", "-profile:v", "main", "-level", "4.0", "-preset", "medium", "-crf", "23",
-         "-maxrate", "3000k", "-bufsize", "6000k", "-pix_fmt", "yuv420p",
+         "-c:v", "libx264", "-profile:v", "main", "-level", "4.0", "-preset", "medium", "-crf", "16",
+         "-maxrate", "14000k", "-bufsize", "20000k", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "44100", "-t", f"{total:.3f}", "-movflags", "+faststart",
          str(final.resolve())], cwd=work)
     write_credits(p, pdir / "sources.txt")

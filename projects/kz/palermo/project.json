@@ -1,0 +1,487 @@
+{
+ "title": "Палермо",
+ "settings": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "ru-RU-DmitryNeural",
+  "rate": "+0%",
+  "tts": "edge",
+  "eleven_voice": "",
+  "eleven_model": "eleven_v3",
+  "audio": "",
+  "music": "",
+  "music_volume": 0.12,
+  "music_db": -17.0,
+  "tail": 1.5,
+  "max_shot": 4.0,
+  "sources": [
+   "pexels",
+   "youtube"
+  ],
+  "subtitles": false,
+  "fit": "crop",
+  "font": "auto",
+  "font_size": 0,
+  "subs_hide": [],
+  "words_per_second": 2.6,
+  "max_source_minutes": 30.0
+ },
+ "scenes": [
+  {
+   "index": 0,
+   "text": "Президент Аргентины остановил весь кортеж,",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 0.0,
+   "end": 2.94,
+   "shots": [
+    {
+     "start": 0.0,
+     "end": 2.94,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 32.9+3.9",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/face.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 32.9+3.9",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "text": "потому что увидел",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 2.94,
+   "end": 3.72,
+   "shots": [
+    {
+     "start": 2.94,
+     "end": 3.72,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 2.9+1.5",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/car1.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 2.9+1.5",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "text": "любимого футболиста.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 3.72,
+   "end": 5.64,
+   "shots": [
+    {
+     "start": 3.72,
+     "end": 5.64,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 4.8+2.9",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/car2.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 4.8+2.9",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "text": "Это Мартин Палермо, легенда «Боки Хуниорс».",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 5.64,
+   "end": 8.4,
+   "shots": [
+    {
+     "start": 5.64,
+     "end": 7.02,
+     "query": "",
+     "url": "",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/pics/pal_shout.jpg",
+     "file_start": 0.0,
+     "origin": "/home/user/videoagent/projects/kz/palermo/pics/pal_shout.jpg",
+     "candidates": [],
+     "blur": []
+    },
+    {
+     "start": 7.02,
+     "end": 8.4,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 23.9+3.0",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/hug2.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 23.9+3.0",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "text": "Он вышел из ресторана посмотреть, как едет кортеж.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 8.4,
+   "end": 11.34,
+   "shots": [
+    {
+     "start": 8.4,
+     "end": 11.34,
+     "query": "",
+     "url": "https://d38tduvovkr85r.cloudfront.net/wp-content/uploads/2026/12/Milei-detuvo-comitiva-para-saludar-a-Martin-Palermo.mp4 9.4+3.2",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/wait.mp4",
+     "file_start": 0.0,
+     "origin": "https://d38tduvovkr85r.cloudfront.net/wp-content/uploads/2026/12/Milei-detuvo-comitiva-para-saludar-a-Martin-Palermo.mp4 9.4+3.2",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "text": "Президент узнал его, выскочил из машины и бросился обнимать.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 11.34,
+   "end": 15.0,
+   "shots": [
+    {
+     "start": 11.34,
+     "end": 13.17,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 8.5+1.9",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/door.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 8.5+1.9",
+     "candidates": [],
+     "blur": []
+    },
+    {
+     "start": 13.17,
+     "end": 15.0,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 10.6+3.2",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/hug1.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 10.6+3.2",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "text": "А потом начал прыгать и петь фанатскую песню про него.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 15.0,
+   "end": 18.14,
+   "shots": [
+    {
+     "start": 15.0,
+     "end": 16.57,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 43.5+3.4",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/jump1.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 43.5+3.4",
+     "candidates": [],
+     "blur": []
+    },
+    {
+     "start": 16.57,
+     "end": 18.14,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 49.7+4.5",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/jump2.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 49.7+4.5",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "text": "«Спасибо, Палермо! Ты дарил нам голы, ты дарил нам радость».",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 18.14,
+   "end": 22.1,
+   "shots": [
+    {
+     "start": 18.14,
+     "end": 22.1,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 67.4+5.5",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/sing.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 67.4+5.5",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "text": "Палермо забил за «Боку»",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 22.1,
+   "end": 23.5,
+   "shots": [
+    {
+     "start": 22.1,
+     "end": 23.5,
+     "query": "",
+     "url": "",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/pics/pal_run.jpg",
+     "file_start": 0.0,
+     "origin": "/home/user/videoagent/projects/kz/palermo/pics/pal_run.jpg",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "text": "236 голов.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 23.5,
+   "end": 25.08,
+   "shots": [
+    {
+     "start": 23.5,
+     "end": 25.08,
+     "query": "",
+     "url": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 30.55+0.95",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/cape.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 30.55+0.95",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "text": "Больше всех в истории клуба.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 25.08,
+   "end": 26.84,
+   "shots": [
+    {
+     "start": 25.08,
+     "end": 26.84,
+     "query": "",
+     "url": "",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/pics/pal_arms.jpg",
+     "file_start": 0.0,
+     "origin": "/home/user/videoagent/projects/kz/palermo/pics/pal_arms.jpg",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "text": "А когда он ушёл из футбола,",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 26.84,
+   "end": 28.66,
+   "shots": [
+    {
+     "start": 26.84,
+     "end": 28.66,
+     "query": "",
+     "url": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 0.9+1.4",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/ptear0.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 0.9+1.4",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "text": "президент перестал ходить на стадион.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 28.66,
+   "end": 30.58,
+   "shots": [
+    {
+     "start": 28.66,
+     "end": 30.58,
+     "query": "",
+     "url": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 26.0+4.3",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/p9.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 26.0+4.3",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "text": "Говорит, не смог вынести эту грусть.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 30.58,
+   "end": 32.9,
+   "shots": [
+    {
+     "start": 30.58,
+     "end": 32.9,
+     "query": "",
+     "url": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 3.3+1.1",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/ptear.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.tiktok.com/@diario.ole/video/7379736554035531014 3.3+1.1",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "text": "А ради кого вы бы поступили так же?",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 32.9,
+   "end": 34.9,
+   "shots": [
+    {
+     "start": 32.9,
+     "end": 34.9,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 36.8+2.6",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/ask.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 36.8+2.6",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "text": "Пишите в комментариях.",
+   "query": "",
+   "sources": [],
+   "url": "",
+   "source_start": null,
+   "fixed_duration": null,
+   "voice": "",
+   "start": 34.9,
+   "end": 37.94,
+   "shots": [
+    {
+     "start": 34.9,
+     "end": 37.94,
+     "query": "",
+     "url": "https://www.youtube.com/shorts/KhW-OIjYlug 82.4+2.55",
+     "source_start": 0.0,
+     "file": "/home/user/videoagent/projects/kz/palermo/raw/final.mp4",
+     "file_start": 0.0,
+     "origin": "https://www.youtube.com/shorts/KhW-OIjYlug 82.4+2.55",
+     "candidates": [],
+     "blur": []
+    }
+   ]
+  }
+ ],
+ "voice_file": "/home/user/videoagent/work/kz/vo/palermo_ru.mp3",
+ "words": [],
+ "total": 37.94
+}
