@@ -1,0 +1,41 @@
+// Проверка Code.gs без Google и Telegram: node tools/telegram_news/test.js
+// (ленты настоящие, отправка подменена)
+const fs = require('fs'), vm = require('vm'), {execFileSync} = require('child_process'), assert = require('assert');
+const store = {}, sent = [];
+let triggers = 0, tgOk = true, breakFeed = false;
+const cache = {};
+const get = u => cache[u] ??= execFileSync('curl', ['-sSL', '-m', '25', '-A', 'Mozilla/5.0', u], {maxBuffer: 1e8}).toString();
+const resp = (c, t) => ({getResponseCode: () => c, getContentText: () => t});
+const ctx = {console: {log() {}}, UrlFetchApp: {
+  fetch(u, o) {
+    if (u.includes('getMe')) return resp(200, '{"ok":true}');
+    if (u.includes('sendMessage')) { if (!tgOk) return resp(429, '{}'); sent.push(JSON.parse(o.payload).text); return resp(200, '{}'); }
+    if (breakFeed && u.includes('bbci')) throw Error('dns');
+    return resp(200, get(u));
+  },
+  fetchAll(r) { return r.map(x => this.fetch(x.url, x)); }},
+  LanguageApp: {translate: s => s}, LockService: {getScriptLock: () => ({tryLock: () => true, releaseLock() {}})},
+  PropertiesService: {getScriptProperties: () => ({getProperty: k => store[k] ?? null,
+    setProperty(k, v) { assert(Buffer.byteLength(v) < 9000, k + ' больше 9 КБ'); store[k] = v; }})},
+  ScriptApp: {getProjectTriggers: () => [], deleteTrigger() {}, newTrigger: () => ({timeBased: () => ({everyMinutes: () => ({create() { triggers++; }})})})}};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(__dirname + '/Code.gs', 'utf8'), ctx);
+
+const all = ctx.load_(), day = all.filter(i => Date.now() - i.time < 864e5);
+const good = day.filter(i => ctx.score_(i) >= 3).sort((a, b) => b.time - a.time);
+console.log(`За сутки ${day.length}, прошли отбор ${good.length}:`);
+const show = process.argv.includes('-v');
+good.forEach(i => console.log(ctx.score_(i), i.source, '|', i.title));
+
+if (show) day.filter(i => !good.includes(i)).forEach(i => console.log('-', i.source, '|', i.title));
+ctx.start(); assert(triggers === 1 && sent.length === 1);
+ctx.check(); assert(sent.length === 1, 'старое не присылаем');
+store.seen = '[]'; tgOk = false; ctx.check(); assert(store.seen === '[]', 'при сбое не помечаем');
+tgOk = true; ctx.check(); const n = sent.length; assert(n > 1 && n <= 4);
+for (let k = 0; k < 30; k++) ctx.check();
+assert(new Set(sent).size === sent.length, 'без повторов');
+breakFeed = true; assert(ctx.load_().length > 50, 'одна упавшая лента не мешает');
+const same = (a, b) => ctx.same_(ctx.stems_(a), ctx.stems_(b));
+assert(same('«Барселона» опередила «Реал» в борьбе за Холанда', '«Барселона» опередила мадридский «Реал» в борьбе за подписание Холанда'));
+assert(!same('Моуринью готов отпустить игроков «Реала»', 'Винисиус может покинуть «Реал» зимой'));
+console.log('\nПример:\n' + sent[1] + '\n\nВсе проверки пройдены');

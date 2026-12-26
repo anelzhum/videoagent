@@ -1,0 +1,234 @@
+// Футбольные новости в Telegram: проверка сайтов каждые 5 минут (Google Apps Script).
+// 1) впишите токен бота между кавычками, 2) сохраните, 3) запустите функцию start.
+// Остановить бота: запустите функцию stop. С вписанным токеном код никому не показывайте.
+
+const TOKEN = 'ВСТАВЬТЕ_ТОКЕН_СЮДА';
+const CHAT_ID = '-1002002576337';
+
+const MAX_PER_CHECK = 3;   // не больше стольких новостей за одну проверку
+const MAX_AGE_HOURS = 3;   // более старые новости не отправлять
+
+const FEEDS = [
+  ['BBC', 'https://feeds.bbci.co.uk/sport/football/rss.xml'],
+  ['Guardian', 'https://www.theguardian.com/football/rss'],
+  ['Sky Sports', 'https://www.skysports.com/rss/12040'],
+  ['ESPN', 'https://www.espn.com/espn/rss/soccer/news'],
+  ['Marca', 'https://e00-marca.uecdn.es/rss/futbol/primera-division.xml'],
+  ['AS', 'https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/'],
+  ['Football Italia', 'https://football-italia.net/feed/'],
+  ['Чемпионат', 'https://www.championat.com/rss/news/football/'],
+];
+
+// Слова ищутся по началу слова. Знак _ в конце - слово целиком.
+// Громкие имена: 2 балла
+const STARS = `messi месси ronaldo роналду mbappe мбаппе haaland холанд yamal ямал vinicius винисиус
+bellingham беллингем salah_ салах neymar неймар kane_ кейн_ кейна_ кейну_ кейном_ lewandowski левандовск modric модрич
+de+bruyne де+брюйне pedri_ педри musiala мусиал wirtz вирц saka_ сака_ rodri_ родри_ griezmann гризманн
+dybala дибал courtois куртуа endrick эндрик foden фоден alexander+arnold александер+арнольд guardiola гвардиол
+mourinho моуринью ancelotti анчелотти klopp клопп pochettino почеттино zidane зидан xabi+alonso хаби+алонсо
+dembele дембеле raphinha рафинь rashford рэшфорд рашфорд benzema бензем beckham бекхэм ibrahimovic ибрагимович
+donnarumma доннарумм kvaratskhelia кварацхели shomurodov шомуродов khusanov хусанов nurgali нургали
+satpaev сатпаев kairat кайрат kazakh казахстан`;
+// Большие клубы: 1 балл
+const CLUBS = `real+madrid реал_ реала_ реалу_ реалом_ реале_ barcelona барселон barca барса manchester манчестер man+utd man+united man+city
+мю_ liverpool ливерпул chelsea челси arsenal арсенал bayern бавари psg_ псж_ juventus ювентус milan_ милан
+inter_ интер_ интера_ napoli наполи atletico атлетико tottenham тоттенхэм spurs_ dortmund боруссия`;
+// Громкие события: 2 балла
+const BIG = `sacked sacks fired_ dismiss увол отставк destitu cesado here+we+go record_ records_ рекорд
+injury injured травм lesion red+card удален expuls retire завершил+карьер завершит+карьер scandal скандал
+conflict конфликт dies_ died_ dead_ death умер_ умерл скончал fallece muere banned_ дисквалиф hat+trick хет+трик
+own+goal автогол propia+puerta gol+en+propia ballon+d+or золотой+мяч balon+de+oro signs_ signed_ подписал
+перешел_ официально oficial_ completes thrash разгром first+time впервые rock+bottom bottom+placed colista crisis кризис последнем+месте por+primera+vez stripped`;
+// Обычные события: 1 балл
+const NEWS = `transfer трансфер fichaj ficha_ move_ join переход перейти перейд target интерес interest contract
+контракт contrato deal_ bid_ leave leaving уйти покин salida debut дебют return верн vuelve win_ wins_
+beat_ beats_ побед обыгр gana_ goal_ goals_ гол_ голов_ goles gol_ высказал ответил прокомментир заявил says_ warns blasts
+подписан заменить цел`;
+// Такие заголовки не отправляем
+const SKIP = `live_ en+directo в+прямом+эфире трансляц how+to+follow how+to+watch where+to+watch quiz who+am+i
+gossip papers_ transfer+rumors transfer+rumours mercado+de+fichajes podcast ranking ranked rating+ favorite favourite+
+fotorrelato photos in+pictures predict прогноз sweater scorecard символическ итоги+года fantasy funniest wildest best+of six+of five+ boxing_ бокс_ out+of+contract who+could
+женск women femenin wsl_ uswnt nwsl`;
+// Эти темы не отправляем, даже если слово только в описании
+const BAN = `bet_ bets_ betting gambl bookmak букмекер ставки_ ставку_ apuesta casino казино alcohol алкогол beer_ пиво
+trump трамп putin путин war_ войн санкци sanctions election выборы рфс_ уефа+росси
+cricket nba_ nfl_ boxeo boxed_ darts tennis теннис хокке`;
+
+function start() {
+  const me = JSON.parse(UrlFetchApp.fetch(api_('getMe'), {muteHttpExceptions: true}).getContentText());
+  if (!me.ok) throw new Error('Telegram не принял токен. Проверьте, что он вставлен целиком, между кавычками.');
+  removeTriggers_();
+  const items = load_();
+  if (!items.length) throw new Error('Ни одна лента не открылась. Попробуйте запустить ещё раз через пару минут.');
+  // всё, что уже вышло, считаем виденным, чтобы не прислать старое
+  const state = {seen: items.filter(i => score_(i) >= 3).map(i => i.id), recent: []};
+  save_(state);
+  if (!send_('⚽ Бот включён. Буду присылать громкие футбольные новости сразу, как они выйдут.')) {
+    throw new Error('Токен верный, но сообщение в чат не ушло. Проверьте, что бот добавлен в чат.');
+  }
+  ScriptApp.newTrigger('check').timeBased().everyMinutes(5).create();
+  console.log('Готово: бот проверяет новости каждые 5 минут.');
+}
+
+function stop() {
+  removeTriggers_();
+  console.log('Бот остановлен.');
+}
+
+function check() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return; // прошлая проверка ещё идёт
+  try {
+    const state = read_(), now = Date.now();
+    const fresh = load_()
+      .filter(i => i.time <= now + 6e5 && now - i.time < MAX_AGE_HOURS * 36e5)
+      .filter(i => state.seen.indexOf(i.id) < 0)
+      .map(i => Object.assign(i, {score: score_(i)}))
+      .filter(i => i.score >= 3)
+      .sort((a, b) => b.score - a.score || b.time - a.time);
+    let sent = 0;
+    for (const i of fresh) {
+      if (sent >= MAX_PER_CHECK) break; // остальное уйдёт в следующую проверку
+      const title = ru_(i.title), key = stems_(title);
+      if (!state.recent.some(r => same_(r, key))) {
+        const text = '⚡ ' + title + (i.text ? '\n\n' + ru_(i.text) : '') + '\n\n' + i.source + ': ' + i.link;
+        if (!send_(text)) break; // не помечаем: попробуем через 5 минут
+        sent++;
+      }
+      state.recent.push(key);
+      state.seen.push(i.id);
+      save_(state);
+    }
+    console.log('Подходящих новостей: ' + fresh.length + ', отправлено: ' + sent);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------- внутренние функции ----------
+
+function api_(method) { return 'https://api.telegram.org/bot' + TOKEN.trim() + '/' + method; }
+
+function send_(text) {
+  try {
+    const r = UrlFetchApp.fetch(api_('sendMessage'), {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({chat_id: CHAT_ID, text: text.slice(0, 4000)}),
+    });
+    if (r.getResponseCode() === 200) return true;
+    console.log('Telegram отказал: ' + r.getContentText());
+  } catch (e) {
+    console.log('Нет связи с Telegram'); // текст ошибки не пишем: в нём может быть токен
+  }
+  return false;
+}
+
+function load_() {
+  const out = [], links = {};
+  const req = FEEDS.map(f => ({url: f[1], muteHttpExceptions: true, headers: {'User-Agent': 'Mozilla/5.0'}}));
+  let res;
+  try {
+    res = UrlFetchApp.fetchAll(req);
+  } catch (e) { // если упала одна, читаем по одной
+    res = req.map(r => { try { return UrlFetchApp.fetch(r.url, r); } catch (e2) { return null; } });
+  }
+  res.forEach((r, n) => {
+    const name = FEEDS[n][0];
+    if (!r || r.getResponseCode() !== 200) { console.log('Лента не открылась: ' + name); return; }
+    parse_(name, r.getContentText()).forEach(i => {
+      if (!links[i.link]) { links[i.link] = 1; out.push(i); }
+    });
+  });
+  return out;
+}
+
+function parse_(source, xml) {
+  return (xml.match(/<item[\s>][\s\S]*?<\/item>/g) || []).map(x => {
+    const get = t => {
+      const m = x.match(new RegExp('<' + t + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + t + '>'));
+      return m ? clean_(m[1]) : '';
+    };
+    const link = get('link').split('?')[0];
+    return {source: source, title: get('title'), text: short_(get('description')), link: link,
+      id: hash_(link), time: Date.parse(get('pubDate'))};
+  }).filter(i => i.title && i.link && i.time);
+}
+
+function clean_(s) {
+  s = s.replace(/<!\[CDATA\[|\]\]>/g, '');
+  const ent = {lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', mdash: '-', ndash: '-',
+    rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', hellip: '...', amp: '&'};
+  for (let n = 0; n < 2; n++) {
+    s = s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+      .replace(/&([a-z]+);/gi, (m, e) => ent[e] || m);
+  }
+  return s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function short_(s) {
+  if (s.length <= 300) return s;
+  const cut = s.slice(0, 300), dot = cut.lastIndexOf('. ');
+  return dot > 100 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '...';
+}
+
+function norm_(s) {
+  return ' ' + s.toLowerCase().replace(/ё/g, 'е').replace(/й/g, '\u0001').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'й').replace(/[^a-zа-я0-9]+/g, ' ').trim() + ' ';
+}
+
+function has_(text, words) {
+  return words.trim().split(/\s+/).some(w => text.indexOf(' ' + w.replace(/[+_]/g, ' ')) >= 0);
+}
+
+function score_(i) {
+  const title = norm_(i.title), all = title + norm_(i.text);
+  if (has_(title.replace(' boxing day ', ' '), SKIP) || has_(all, BAN)) return 0;
+  if (/\/(live|watch|fotorrelato|tikitakas)\//.test(i.link)) return 0;
+  if (/skysports|championat/.test(i.link) && !/\/football\//.test(i.link)) return 0;
+  // в заголовке должно быть громкое имя или большой клуб, остальное может быть в описании
+  const club = has_(title, CLUBS) ? 1 : 0;
+  const who = club + (has_(title, STARS) ? 2 : club && has_(all, STARS) ? 1 : 0);
+  if (/ (own goal|автогол|gol en propia) /.test(title)) return 3; // курьёзы берём с любыми командами
+  if (!who) return has_(title, BIG) && has_(all, STARS) ? 3 : 0;
+  const what = has_(title, BIG) ? 2 : has_(all, BIG + ' ' + NEWS) ? 1 : 0;
+  return what ? who + what : 0;
+}
+
+function ru_(s) {
+  if (!s || /[а-я]/i.test(s)) return s;
+  try { return LanguageApp.translate(s, '', 'ru'); } catch (e) { return s; }
+}
+
+function stems_(title) {
+  return norm_(title).trim().split(' ').filter(w => w.length > 3).map(w => w.slice(0, 5));
+}
+
+function same_(a, b) { // одна новость с разных сайтов
+  const common = a.filter(w => b.indexOf(w) >= 0).length;
+  return common >= 3 && common / Math.min(a.length, b.length) >= 0.6;
+}
+
+function hash_(s) {
+  let h = 5381, g = 52711;
+  for (let n = 0; n < s.length; n++) {
+    h = (h * 33 ^ s.charCodeAt(n)) >>> 0;
+    g = (g * 31 + s.charCodeAt(n)) >>> 0;
+  }
+  return h.toString(36) + g.toString(36).slice(0, 3);
+}
+
+function read_() {
+  const p = PropertiesService.getScriptProperties();
+  return {seen: JSON.parse(p.getProperty('seen') || '[]'), recent: JSON.parse(p.getProperty('recent') || '[]')};
+}
+
+function save_(s) { // предел Google - 9 КБ на запись
+  const p = PropertiesService.getScriptProperties();
+  p.setProperty('seen', JSON.stringify(s.seen.slice(-600)));
+  p.setProperty('recent', JSON.stringify(s.recent.slice(-40)));
+}
+
+function removeTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+}
