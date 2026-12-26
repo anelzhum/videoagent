@@ -58,7 +58,7 @@ assert(!kz('Рыбакина приняла решение после пораж
 const n1 = {source: 'Тест', id: 'b', title: 'Винисиус может перейти в «Арсенал»', text: '', link: 'https://t.me/x/1'};
 const n2 = {source: 'Тест', id: 'b', title: 'Месси на тренировке', text: '', link: 'https://t.me/x/2'};
 let qid = 0;
-const press = (id, user, v) => ({id: 'q' + ++qid, from: {id: user}, data: String(v), message: {message_id: id, chat: {id: -1002002576337}}});
+const press = (id, user, v) => ({id: 'q' + ++qid, from: {id: user}, data: String(v), message: {message_id: id, chat: {id: -1005833885081}}});
 const post = (q, k = ctx.key_()) => ctx.doPost({parameter: {k}, postData: {contents: JSON.stringify({update_id: 1, callback_query: q})}});
 const w = () => ctx.weights_();
 delete store.weights;
