@@ -22,7 +22,7 @@ JOBS = Path(env("JOBS_DIR", str(ROOT / "projects/kz")))       # папки ро�
 AGENT_USER = env("AGENT_USER", "")                             # на сервере Claude работает под отдельным пользователем
 
 DAILY_LIMIT = int(env("DAILY_LIMIT", "6"))                     # роликов за 24 часа на всех
-MAX_CHARS = int(env("MAX_CHARS", "900"))                       # символов озвучки на ролик
+MAX_CHARS = int(env("MAX_CHARS", "600"))                       # символов озвучки на ролик
 SCRIPT_USD = env("SCRIPT_BUDGET_USD", "3")                     # потолок трат Claude на сценарий
 BUILD_USD = env("BUILD_BUDGET_USD", "10")                      # ... и на кадры с монтажом
 MODEL = env("CLAUDE_MODEL", "")
