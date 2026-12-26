@@ -1,0 +1,7 @@
+.git
+**/.env
+secrets
+work
+projects
+**/__pycache__
+style/*/videos/*/media

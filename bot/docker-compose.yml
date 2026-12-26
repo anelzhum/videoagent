@@ -1,0 +1,16 @@
+services:
+  bot:
+    build:
+      context: ..
+      dockerfile: bot/Dockerfile
+    env_file: .env
+    restart: unless-stopped
+    init: true
+    volumes:
+      - data:/data
+      - jobs:/app/projects/kz
+      - home:/home/agent      # модель распознавания речи, чтобы не качать заново
+volumes:
+  data:
+  jobs:
+  home:
