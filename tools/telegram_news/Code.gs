@@ -13,11 +13,20 @@ const FEEDS = [
   ['Guardian', 'https://www.theguardian.com/football/rss'],
   ['Sky Sports', 'https://www.skysports.com/rss/12040'],
   ['ESPN', 'https://www.espn.com/espn/rss/soccer/news'],
-  ['Mundo Deportivo', 'https://www.mundodeportivo.com/rss/futbol.xml'],
   ['Спорт-Экспресс', 'https://www.sport-express.ru/services/materials/news/football/se/'],
   ['AS', 'https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/'],
   ['Football Italia', 'https://football-italia.net/feed/'],
   ['Чемпионат', 'https://www.championat.com/rss/news/football/'],
+  // Казахстан
+  ['Sports.kz', 'https://www.sports.kz/rss'],
+  ['NUR.KZ Спорт', 'https://t.me/s/sportnurkz'],
+  ['QAZSPORT', 'https://t.me/s/qazsporttv'],
+  ['KFF Team', 'https://t.me/s/kff_team'],
+  // открытые Telegram-каналы: https://t.me/s/ИМЯ_КАНАЛА
+  ['Фабрицио Романо', 'https://t.me/s/fabrizioromanotg'],
+  ['Спортс', 'https://t.me/s/sportsru'],
+  ['МЯЧ Production', 'https://t.me/s/myachPRO'],
+  ['Реал Мадрид (канал)', 'https://t.me/s/realmadridcdf'],
 ];
 
 // Слова ищутся по началу слова. Знак _ в конце - слово целиком.
@@ -28,8 +37,7 @@ de+bruyne де+брюйне pedri_ педри musiala мусиал wirtz вир�
 dybala дибал courtois куртуа endrick эндрик foden фоден alexander+arnold александер+арнольд guardiola гвардиол
 mourinho моуринью ancelotti анчелотти klopp клопп pochettino почеттино zidane зидан xabi+alonso хаби+алонсо
 dembele дембеле raphinha рафинь rashford рэшфорд рашфорд benzema бензем beckham бекхэм ibrahimovic ибрагимович
-donnarumma доннарумм kvaratskhelia кварацхели shomurodov шомуродов khusanov хусанов nurgali нургали
-satpaev сатпаев kairat кайрат kazakh казахстан`;
+donnarumma доннарумм kvaratskhelia кварацхели shomurodov шомуродов khusanov хусанов lukaku лукаку olise_ олисе nico+paz нико+пас bruno+fernandes бруну+фернандеш lautaro лаутаро вини_ криштиану cristiano`;
 // Большие клубы: 1 балл
 const CLUBS = `real+madrid реал_ реала_ реалу_ реалом_ реале_ barcelona барселон barca барса manchester манчестер man+utd man+united man+city
 мю_ liverpool ливерпул chelsea челси arsenal арсенал bayern бавари psg_ псж_ juventus ювентус milan_ милан
@@ -40,20 +48,29 @@ injury injured травм lesion red+card удален expuls retire завер�
 conflict конфликт dies_ died_ dead_ death умер_ умерл скончал fallece muere banned_ дисквалиф hat+trick хет+трик
 own+goal автогол propia+puerta gol+en+propia ballon+d+or золотой+мяч balon+de+oro signs_ signed_ подписал
 перешел_ официально oficial_ completes thrash разгром first+time впервые rock+bottom bottom+placed colista crisis кризис последнем+месте por+primera+vez stripped`;
+// Казахстанский футбол: берём всё, где эти слова в заголовке
+const KZ = `satpaev сатпаев сәтбаев nurgali нургали нұрғали kairat кайрат_ кайрата_ кайрату_ кайратом_ кайрате_ қайрат кпл_ қпл_
+актобе ақтөбе ордабасы тобол_ тобола_ тобыл_ елимай елімай кызылжар қызылжар женис_ жеңіс_ жетысу жетісу улытау ұлытау
+окжетпес оқжетпес премьер+лига+казахстан премьер+лиги+казахстан казахстанский+футболист казахстанского+футболист`;
+// А эти - только если рядом есть слово про футбол
+const KZ_WIDE = `казахстан қазақстан kazakhstan астана_ астаны_ астане_ каспий атырау иртыш`;
+const FOOTBALL = `футбол football кпл_ апл_ рпл_ чемпионшип лиги+чемпионов лига+чемпионов лиги+конференций лиги+европы еуро+2028 евро+2028
+лига+наций лиги+наций fc_`;
 // Обычные события: 1 балл
 const NEWS = `transfer трансфер fichaj ficha_ move_ join переход перейти перейд target интерес interest contract
 контракт contrato deal_ bid_ leave leaving уйти покин salida debut дебют return верн vuelve win_ wins_
 beat_ beats_ побед обыгр gana_ goal_ goals_ гол_ голов_ goles gol_ высказал ответил прокомментир заявил says_ warns blasts
-подписан заменить цел`;
+подписан заменить цел уход слух аренд забил leaves выбыл предлож переговор talks new+deal`;
 // Такие заголовки не отправляем
 const SKIP = `live_ en+directo в+прямом+эфире трансляц how+to+follow how+to+watch where+to+watch quiz who+am+i
 gossip papers_ transfer+rumors transfer+rumours mercado+de+fichajes podcast ranking ranked rating+ favorite favourite+
-fotorrelato photos in+pictures predict прогноз sweater scorecard символическ итоги+года fantasy funniest wildest best+of six+of five+ boxing_ бокс_ out+of+contract who+could
+fotorrelato photos in+pictures predict прогноз sweater scorecard символическ итоги+года fantasy youtube розыгрыш конкурс приз провал топ+10 расписание funniest wildest best+of six+of five+ boxing_ бокс_ out+of+contract who+could
 женск women femenin wsl_ uswnt nwsl`;
 // Эти темы не отправляем, даже если слово только в описании
-const BAN = `bet_ bets_ betting gambl bookmak букмекер ставки_ ставку_ apuesta casino казино alcohol алкогол beer_ пиво
+const BAN = `bet_ bets_ betting roobet fonbet фонбет winline винлайн betboom бетбум 1xbet melbet мелбет фрибет freebet договорн gambl bookmak букмекер ставки_ ставку_ apuesta casino казино alcohol алкогол beer_ пиво
 trump трамп putin путин war_ войн санкци sanctions election выборы рфс_ уефа+росси
-cricket nba_ nfl_ boxeo boxed_ darts tennis теннис хокке`;
+шахмат чм+2026_ ufc_ mma_ бокс боев_ дзюдо баскетбол волейбол футзал гандбол биатлон киберспорт cs2_ molodoy рыбакин соболенко
+чемпионате+казахстана cricket nba_ nfl_ boxeo boxed_ darts tennis теннис хокке`;
 
 function start() {
   const me = JSON.parse(UrlFetchApp.fetch(api_('getMe'), {muteHttpExceptions: true}).getContentText());
@@ -92,7 +109,7 @@ function check() {
       if (sent >= MAX_PER_CHECK) break; // остальное уйдёт в следующую проверку
       const title = ru_(i.title), key = stems_(title);
       if (!state.recent.some(r => same_(r, key))) {
-        const text = '⚡ ' + title + (i.text ? '\n\n' + ru_(i.text) : '') + '\n\n' + i.source + ': ' + i.link;
+        const text = (isKz_(i) ? '🇰🇿 ' : '⚡ ') + title + (i.text ? '\n\n' + ru_(i.text) : '') + '\n\n' + i.source + ': ' + i.link;
         if (!send_(text)) break; // не помечаем: попробуем через 5 минут
         sent++;
       }
@@ -114,7 +131,8 @@ function send_(text) {
   try {
     const r = UrlFetchApp.fetch(api_('sendMessage'), {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      payload: JSON.stringify({chat_id: CHAT_ID, text: text.slice(0, 4000)}),
+      payload: JSON.stringify({chat_id: CHAT_ID, text: text.slice(0, 4000),
+        link_preview_options: {is_disabled: /t\.me\//.test(text)}}),
     });
     if (r.getResponseCode() === 200) return true;
     console.log('Telegram отказал: ' + r.getContentText());
@@ -136,7 +154,7 @@ function load_() {
   res.forEach((r, n) => {
     const name = FEEDS[n][0];
     if (!r || r.getResponseCode() !== 200) { console.log('Лента не открылась: ' + name); return; }
-    parse_(name, r.getContentText()).forEach(i => {
+    (/t\.me/.test(FEEDS[n][1]) ? parseChannel_ : parse_)(name, r.getContentText()).forEach(i => {
       if (!links[i.link]) { links[i.link] = 1; out.push(i); }
     });
   });
@@ -153,6 +171,32 @@ function parse_(source, xml) {
     return {source: source, title: get('title'), text: short_(get('description')), link: link,
       id: hash_(link), time: Date.parse(get('pubDate'))};
   }).filter(i => i.title && i.link && i.time);
+}
+
+// Посты открытого Telegram-канала
+function parseChannel_(source, page) {
+  return page.split('tgme_widget_message_wrap').slice(1).map(x => {
+    const post = x.match(/data-post="([^"]+)"/), when = x.match(/<time datetime="([^"]+)"/);
+    const body = x.match(/<div class="tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/);
+    if (!post || !when || !body) return null;
+    const lines = body[1].replace(/<br\s*\/?>|<\/?blockquote[^>]*>/g, '\n').split('\n').map(tidy_).filter(l => l);
+    if (!lines.length) return null;
+    const link = 'https://t.me/' + post[1];
+    let title = lines[0], rest = lines.slice(1);
+    if (/:$/.test(title) && rest.length) title += ' ' + rest.shift(); // «Азар о Роналду:» + цитата
+    return {source: source, title: title.length > 350 ? short_(title) : title, text: short_(rest.join('\n')),
+      link: link, id: hash_(link), time: Date.parse(when[1])};
+  }).filter(i => i);
+}
+
+// Убирает из строки поста рекламу, подписи и смайлики
+function tidy_(line) {
+  line = clean_(line);
+  if (/roobet|fonbet|фонбет|winline|винлайн|бетбум|betboom|1xbet|мелбет|melbet|лига ставок|фрибет|новым клиентам|реклама|erid/i.test(line)) return '';
+  return line.replace(/https?:\/\/\S+/g, '').replace(/—? *Fabrizio Romano \( ?@.*$/, '').replace(/[A-Z][a-z]{2} \d+, 20\d\d$/, '')
+    .replace(/(Больше новостей|Все рекорды|Все статистика|Вся статистика|Смотрите прямые|Попробуйте новое|Подписывайтесь).*$/, '')
+    .replace(/@\w+(\s*\|.*)?$/, '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{E0020}-\u{E007F}\uFE0F\u200D\u20E3]/gu, ' ')
+    .replace(/\s+/g, ' ').trim();
 }
 
 function clean_(s) {
@@ -175,7 +219,7 @@ function short_(s) {
 
 function norm_(s) {
   return ' ' + s.toLowerCase().replace(/ё/g, 'е').replace(/й/g, '\u0001').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'й').replace(/[^a-zа-я0-9]+/g, ' ').trim() + ' ';
+    .replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'й').replace(/[^a-zа-яәғқңөұүһі0-9]+/g, ' ').trim() + ' ';
 }
 
 function has_(text, words) {
@@ -190,10 +234,16 @@ function score_(i) {
   // в заголовке должно быть громкое имя или большой клуб, остальное может быть в описании
   const club = has_(title, CLUBS) ? 1 : 0;
   const who = club + (has_(title, STARS) ? 2 : club && has_(all, STARS) ? 1 : 0);
+  if (isKz_(i)) return 4;
   if (/ (own goal|автогол|gol en propia) /.test(title)) return 3; // курьёзы берём с любыми командами
   if (!who) return has_(title, BIG) && has_(all, STARS) ? 3 : 0;
   const what = has_(title, BIG) ? 2 : has_(all, BIG + ' ' + NEWS) ? 1 : 0;
   return what ? who + what : 0;
+}
+
+function isKz_(i) {
+  const title = norm_(i.title);
+  return has_(title, KZ) || (has_(title, KZ_WIDE) && has_(title + norm_(i.text), FOOTBALL));
 }
 
 function ru_(s) {
