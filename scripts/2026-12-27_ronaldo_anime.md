@@ -165,3 +165,7 @@ MUSIC: original anime score. 0-2s dark drone; 2-5s near silence, one piano note;
 SOUND: rain, heartbeat, moth wings, waves, deep kick boom, net, crowd roar.
 AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, cute cartoon look, flat even light, bright green grass, 3D, photorealism, static frames.
 ```
+
+СТОП, v3 пока не запускать: владелица заметила, что кадры похожи на GTA, а не на аниме (толстый контур, штриховка,
+градиенты на коже, пропорции и морщины с фото). Нужен новый дизайн лиц: тонкая линия, 2 плоских тона, нос одной линией,
+волосы прядями. Делать «лист персонажа» (settei) со скриншотом Reel как образцом рисовки, потом обновить картинки для v3.
