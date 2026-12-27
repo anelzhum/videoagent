@@ -1,16 +1,26 @@
-Create one 20-second vertical 9:16 video: theatrical Japanese 2D anime film, fluid hand-drawn sakuga animation, painterly backgrounds.
-@Image1 = SON, 41, footballer. @Image2 = FATHER, about fifty, grey beard. Use images only for character design and drawing style: same faces, hair, clothes, logos, thin brown line art, flat two-tone cel shading in every shot. Ignore their plain backgrounds, even light and frontal pose.
-LIGHT: night scenes are almost black, deep navy-teal, heavy visible rain. Faces are lit from one side only, the other half falls into deep shadow, thin GOLD rim light on SON, no wide glow halo. SHADOW is a giant of flowing black ink with VIOLET burning edges and two white eyes. FATHER brings warm low sunset light. No other bright colors.
-CAMERA: always moving, dynamic angles, foreground depth. Never a flat centered passport-photo framing. Hair, clothes and rain always move.
-Exactly 7 shots, hard cuts:
-1) 0-2.5s. Extreme wide shot from low behind SON: he is tiny on one knee in a colossal dark stadium, heavy rain, wet reflections. SHADOW rises over the stands and leans down to him, ink dripping, camera cranes up. SHADOW, mocking: 「終わりだ」
-2) 2.5-7s. One continuous move. Macro of SON's face in three-quarter view, half in shadow: raindrops freeze in mid-air, a glowing white moth lands on his nose, he slowly opens his eyes. FATHER's voice, softly: 「クリス」. Camera flies into his brown eye and through the iris into a golden sunset over the ocean, where FATHER stands in silhouette, turns, smiles and reaches out his hand.
-3) 7-10s. Close-up of SON in three-quarter profile, low angle, slow push-in, wind in his wet hair, golden light on one cheek, eyes shining, lips trembling, he holds back the tears, only one single tear falls at the end. Restrained, not crying. SON, voice breaking: 「父さん…何も、見せられなかった」
-4) 10-12.5s. FATHER's hand lands on SON's shoulder, a soft golden ring of light spreads from the touch. Over SON's shoulder, camera glides to FATHER's face, sun behind him, kind wrinkled eyes, wind in his hair, quiet smile. FATHER: 「全部、見てたよ」
-5) 12.5-16s. Dark stadium, ground-level wide lens close to the wet grass, ball huge in the foreground. SON runs in and swings his leg in slow motion, water exploding from the grass, black boots with gold sparks, boot hits the ball, total silence. Then impact flashes, a few frames each: gold line drawing on black; black ink drawing on white; full white.
-6) 16-17.5s. Extreme wide: a white line of light cuts SHADOW in two, it bursts into black ink, the ball rips into the net in the foreground, golden light floods the stands, screen shake, crowd roars.
-7) 17.5-20s. Quiet. The rain stops. Low angle from behind SON's shoulder: he points to the sky, golden light falls through the clouds, the white moth rises from his finger, camera rises with it. SON whispers: 「見てたか、父さん」 Fade to white.
-VOICES: native Japanese anime actors, emotional, lip sync, each line once, exactly as written. SON: mature male. FATHER: deep, gentle. SHADOW: low, distorted.
-MUSIC: original score. 0-2.5s dark drone; 2.5-12.5s tender piano, then strings; 12.5-15s taiko drums rising; silence on the ball touch; 16-17.5s loudest: orchestra and choir; 17.5-20s solo piano. Voices above music.
-SOUND: rain, heartbeat, moth wings, waves, deep kick boom, crowd.
-AVOID: subtitles, text, numbers, watermarks, tournament logos, streams of tears, static frames, changing faces, extra limbs, two balls, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.
+Create one 26-second vertical 9:16 video: hand-drawn Japanese 2D sports anime film, theatrical quality, dynamic sakuga action.
+
+CHARACTERS. @Image1 = SON, 41, star footballer in yellow and blue kit. @Image2 = FATHER, about fifty, grey beard, plaid shirt. Use images only for character design and drawing style: same faces, hair, clothes, logos, thin brown line art, flat two-tone cel shading in every shot. Ignore their plain backgrounds, even light and frontal pose. OPPONENTS = anonymous players in plain dark red kit without logos.
+
+ANIMATION STYLE. Everything is drawn by hand, frame by frame, animated on twos and threes: strong key poses, held drawings, snappy movement, smear frames, fluttering hair and cloth. Characters never slide, float or rotate smoothly like a 3D model or a filmed actor. Backgrounds are painted with visible brush strokes.
+
+TWO WORLDS. MATCH = night stadium, heavy rain, deep navy-teal, floodlights behind, faces lit from one side, other half in deep shadow, thin gold rim light on SON. MEMORY = painted golden sunset above the ocean, long shadows, grass and shirt moving in the wind, floating embers.
+
+STORY. In the last minute of a match the tired SON falls and cannot get up. His late father appears in his memory and tells him to run. SON stands up and scores.
+
+Exactly 10 shots, hard cuts:
+1) 0-3s MATCH. Starts at once on SON's voice. Low three-quarter close-up: SON on his hands and knees in the wet grass, rain dripping from his hair, breathing hard, he lifts his tired eyes and speaks. SON: 「あと少しで、千ゴールなのに…」
+2) 3-5.5s MATCH. Ground-level wide shot: two OPPONENTS sprint past him, boots splash water into the camera. SON tries to stand, his leg shakes and gives way, his fist slams into the grass. SON, through his teeth: 「もう…脚が動かない」
+3) 5.5-8s MATCH. Sudden silence. Everything freezes: raindrops and running players hang in mid-air. Only a glowing white moth moves, it flies between the drops and lands on SON's nose. Macro, his eyes open wide. FATHER's voice, calm: 「止まるのか、クリス」
+4) 8-10.5s. White flash, hard cut to MEMORY. Low angle, locked camera: FATHER stands on a green hill above the ocean, back to us, shirt flapping in the wind. In three crisp key poses he looks over his shoulder, turns, smiles. SON off-screen, stunned: 「父さん…？」
+5) 10.5-13.5s MEMORY. Close-up of SON in three-quarter profile, wind in his wet hair, golden light on one cheek. He lowers his eyes, lips tremble, one single tear falls. SON, voice breaking: 「何も、見せられなかった」
+6) 13.5-17s MEMORY. FATHER steps in and firmly grabs SON's shoulder, SON looks up. Close-up of FATHER, sun behind him, wrinkles around warm eyes, proud grin, then he pushes SON forward. FATHER: 「全部、見てたよ。さあ、走れ！」
+7) 17-20s MATCH. Smash cut, time explodes back. SON launches from the ground, gold trail behind him. Fast tracking shot: he sprints through the rain, steals the ball, cuts left past one OPPONENT, right past another who slides and misses. Speed lines, water flying.
+8) 20-22s MATCH. SON leaps high, back to the goal, bicycle kick in slow motion, upside down against the floodlights, raindrops around him, total silence. Boot hits the ball: impact flashes, a few frames each: gold line drawing on black; black ink drawing on white; full white.
+9) 22-23.5s MATCH. From behind the net: the ball flies past the diving goalkeeper and rips into the net towards the camera, drops explode, the stands light up gold, crowd roars, screen shake.
+10) 23.5-26s MATCH. Quiet, rain stops. Low angle, medium shot: SON stands, chest heaving, smiles with wet eyes and points to the sky, golden light on his face, the white moth rises from his finger into the light. SON, softly: 「見てたか、父さん」 Fade to white.
+
+VOICES: native Japanese anime actors, emotional, lip sync, each line said once, exactly as written, nobody else speaks. SON: mature male, slightly hoarse. FATHER: deep, warm.
+MUSIC: original anime score. 0-5.5s low tense strings; 5.5-8s silence, one piano note; 8-17s tender piano and strings growing; 17-20s fast taiko drums, electric guitar and brass; 20-22s silence; 22-23.5s loudest, full orchestra and choir; 23.5-26s solo piano. Voices always louder than music.
+SOUND: rain, breathing, boots in water, moth wings, wind and waves, deep kick boom, net, crowd roar.
+AVOID: subtitles, text, numbers on screen, watermarks, tournament logos, dark monsters, streams of tears, static frontal portraits, slow drifting zooms, cross-dissolves, live-action or rotoscoped motion, changing faces, extra limbs, two balls, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.

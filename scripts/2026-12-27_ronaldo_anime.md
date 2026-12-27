@@ -291,3 +291,15 @@ MUSIC: original score. 0-2.5s dark drone; 2.5-12.5s tender piano, then strings; 
 SOUND: rain, heartbeat, moth wings, waves, deep kick boom, crowd.
 AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, two balls, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.
 ```
+
+## Версия 2 после черновика 1 (правки владелицы)
+Тень убрана (непонятна), папа не «плывёт», больше действия, Роналду говорит с первой секунды про 1000-й гол. 26 с, 10 планов.
+Промпт: `scripts/anime_ronaldo/prompt_video.txt`. Факт: на 23.12.2026 у Роналду 992 гола, поэтому «совсем чуть-чуть до тысячи».
+Счётчик 999 -> 1000 не ставить. Субтитры:
+1. あと少しで、千ゴールなのに… - До тысячи голов совсем чуть-чуть...
+2. もう…脚が動かない - Всё... ноги не идут
+3. 止まるのか、クリス - Останавливаешься, Криш?
+4. 父さん…？ - Папа?..
+5. 何も、見せられなかった - Я ничего не успел тебе показать
+6. 全部、見てたよ。さあ、走れ！ - Я всё видел. А теперь беги!
+7. 見てたか、父さん - Ты видел, пап?
