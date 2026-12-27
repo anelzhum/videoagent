@@ -108,3 +108,32 @@ VOICES: native Japanese anime voice acting, natural and emotional. SON: mature m
 MUSIC: original emotional anime soundtrack. 0-8s soft sparse piano; 8-15s piano with gentle strings; 15.5-18.5s epic orchestra and drums, peak on the kick; 18.5-20s quiet piano. Music stays under the voices. Sound effects: rain, breathing, heartbeat, kick impact, crowd.
 AVOID: subtitles, on-screen text, numbers, watermarks, tournament logos, extra main characters, distorted faces or hands, 3D, photorealism.
 ```
+
+## ИТОГОВЫЙ промпт (9 планов, 20 с) - использовать этот, прошлые устарели
+Приёмы взяты из Reel DhQQfzbO6W0 (разбор через vidIQ: 49 планов за 53 с, средний план ~1,1 с): соперник давит в первом
+кадре, фразы по 2-5 слов, ч/б манга-кадр на ударе, герой отвечает спокойно, тишина перед пиком, предмет-символ в финале
+(там ключи, у нас мотылёк), уход в белое. Религиозный сюжет не берём, только приёмы.
+Фразы: Тень «Всё кончено» - папа «Криш» - «Папа?..» - «Я ничего не успел тебе показать» - «Я всё видел. Давай» -
+«Ещё нет» - «Ты видел, пап?»
+
+```
+Create one 20-second vertical 9:16 video: high-budget 2D sports anime, fluid sakuga animation. Image 1 = SON. Image 2 = FATHER. Keep their faces, hair, clothes, logos and line art identical in every shot. SHADOW = a huge silhouette made of black ink and rain, no face, only two white eyes.
+THREE ART STYLES, switch exactly where stated:
+A = modern 2D anime, cold blue rainy night stadium, hard shadows, rim light, volumetric floodlights.
+B = warm hand-painted watercolor anime, golden sunset over the Madeira ocean, floating light particles.
+C = black-and-white manga ink frame, rough hatching, radial speed lines, one gold accent.
+Exactly 9 shots, hard cuts:
+1) 0-2s, style A. Extreme low angle, wide lens, slow push-in. SON on one knee in the rain, exhausted. SHADOW towers behind him. SHADOW, slow and mocking: 「もう終わりだ」
+2) 2-5s, style A. Macro. Raindrops freeze in mid-air, a glowing white moth lands on his nose, push into his brown eye, a golden sunset opens inside the iris. FATHER off-screen, softly: 「クリス」
+3) 5-7.5s, style B. Wide shot. The stadium melts into watercolor sunset. FATHER stands backlit by the ocean, turns and smiles. SON: 「父さん…？」
+4) 7.5-10.5s, style B. Close-up, very slow push-in. SON's lips tremble, one tear falls. SON, voice breaking: 「何ひとつ、見せられなかった」
+5) 10.5-13s, style B. Two-shot, FATHER's hand on SON's shoulder, then his eyes with tiny golden cups and goals reflected. FATHER, warm: 「全部、見てたよ。行け」
+6) 13-14.5s, style A. Smash cut, tilted low angle, fast orbit. SON stands up, eyes ignite blue, gold aura erupts, SHADOW recoils. SON, calm: 「まだだ」
+7) 14.5-16.5s, style A into C. Ground-level side view, slow-motion swing of the leg, half a second of total silence, then the boot hits the ball: manga impact frame, SHADOW shatters into ink.
+8) 16.5-18s, style A. Camera flies behind the ball with a golden trail, it tears into the net, crowd explodes, screen shake.
+9) 18-20s, style A turning golden. High top-down crane up. Rain stops, light breaks through the clouds. SON points to the sky, the moth flies up from his finger. SON whispers: 「見てたか、父さん」 Fade to white.
+VOICES: native Japanese anime actors, lip sync, each line said once, exactly as written. SON: mature male. FATHER: deep, gentle. SHADOW: low, distorted.
+MUSIC: original anime score. 0-2s dark low drone; 2-5s near silence, one piano note; 5-13s tender piano and strings; 13-16s taiko drums and brass rising; silence just before the kick; 16-18s full orchestra and choir; 18-20s solo piano. Voices always louder than music.
+SOUND: rain, heartbeat, moth wings, waves, deep kick boom, net, crowd roar.
+AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, 3D look, photorealism, static frames.
+```
