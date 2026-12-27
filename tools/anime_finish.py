@@ -31,18 +31,27 @@ def sub_png(jp, tr, path):
     img.save(path)
 
 
-def end_png(big, small, path):
-    img = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(img); ink = (22, 34, 66, 255)
-    for text, size, y in ((big, 190, 640), (small, 58, 880)):
-        font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", size)
-        w = d.textlength(text, font=font)
-        if w > MAXW:
-            raise SystemExit(f"не влезает ({w:.0f} px): {text}")
-        d.text(((W - w) / 2, y), text, font=font, fill=ink)
-    img.save(path)
+def end_pngs(path, td):
+    """Абзацы финального экрана: блок целиком по центру, каждый абзац - отдельная картинка."""
+    rows = [r.split("|") for r in open(path, encoding="utf-8").read().splitlines() if r.strip() and not r.startswith("#")]
+    paras = [(float(t), [x.strip() for x in txt.split(" / ")]) for t, txt in rows]
+    font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 56)
+    lh, gap = 74, 90
+    y = 860 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
+    out = []
+    for i, (t, lines) in enumerate(paras):
+        img = Image.new("RGBA", (W, H), (20, 20, 20, 0)); d = ImageDraw.Draw(img)
+        for text in lines:
+            w = d.textlength(text, font=font)
+            if w > MAXW:
+                raise SystemExit(f"не влезает ({w:.0f} px): {text}")
+            d.text(((W - w) / 2, y), text, font=font, fill=(20, 20, 20, 255)); y += lh
+        y += gap
+        img.save(f"{td}/end{i}.png"); out.append((t, f"{td}/end{i}.png"))
+    return out
 
 
-def tail(src, dst, voice_end, hold=0):
+def tail(src, dst, voice_end, hold=0, music=None):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout) + hold
@@ -60,6 +69,14 @@ def tail(src, dst, voice_end, hold=0):
             ramp = np.clip((np.arange(e - s) / SR - 2.5) / .8, 0, 1)
             a[s:e, c] += (wet * ramp * .5).astype(np.float32)
         a[-int(.8 * SR):] *= np.linspace(1, 0, int(.8 * SR))[:, None]
+    if music:  # файл, откуда, с какой секунды ролика, громкость в дБ
+        path, ss, at, db = music[0], float(music[1]), float(music[2]), float(music[3])
+        i = int(at * SR)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str((n - i) / SR), "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        m = np.frombuffer(raw, np.float32).reshape(-1, 2)[:n - i].copy()
+        t = np.arange(len(m)) / SR
+        m *= (np.clip(t / 2.5, 0, 1) * np.clip((len(m) / SR - t) / 3, 0, 1) * 10 ** (db / 20))[:, None].astype(np.float32)
+        a[i:i + len(m)] += m
     with wave.open(dst, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -70,12 +87,12 @@ def main():
     for x in ("video", "audio", "subs", "out"):
         p.add_argument(x)
     p.add_argument("--voice-end", type=float, default=0)
-    p.add_argument("--end-text", nargs=2, metavar=("КРУПНО", "МЕЛКО"), help="надпись на белом экране в конце")
-    p.add_argument("--end-at", type=float, default=34.3)
+    p.add_argument("--end", help="файл с абзацами для белого экрана в конце")
+    p.add_argument("--music", nargs=4, metavar=("ФАЙЛ", "ОТКУДА", "КОГДА", "ДБ"), help="музыка под финальный экран")
     p.add_argument("--hold", type=float, default=0, help="продлить последний кадр, с")
     a = p.parse_args()
     with tempfile.TemporaryDirectory() as td:
-        tail(a.audio, f"{td}/a.wav", a.voice_end, a.hold)
+        tail(a.audio, f"{td}/a.wav", a.voice_end, a.hold, a.music)
         m = subprocess.run(["ffmpeg", "-i", f"{td}/a.wav", "-af", "loudnorm=I=-14:TP=-1.2:LRA=20:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
         j = json.loads(m[m.rindex("{"):])
         ln = "loudnorm=I=-14:TP=-1.2:LRA=20:" + ":".join(f"measured_{k}={j['input_' + v]}" for k, v in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh"))) + f":offset={j['target_offset']}"
@@ -85,15 +102,14 @@ def main():
             t, jp, tr = (x.strip() for x in r.split("|"))
             s, e = map(float, t.split())
             sub_png(jp, tr, f"{td}/{i}.png")
-            inp += ["-loop", "1", "-framerate", "24", "-t", str(e), "-i", f"{td}/{i}.png"]
-            f.append(f"[{i}:v]format=rgba,fade=t=in:st={s}:d=0.12:alpha=1,fade=t=out:st={e - .15:.2f}:d=0.15:alpha=1[s{i}];[{last}][s{i}]overlay=0:0:enable='between(t,{s},{e})':eof_action=pass[v{i}]")
+            inp += ["-loop", "1", "-framerate", "24", "-t", f"{e - s:.3f}", "-i", f"{td}/{i}.png"]
+            f.append(f"[{i}:v]format=rgba,fade=t=in:st=0:d=0.12:alpha=1,fade=t=out:st={e - s - .15:.2f}:d=0.15:alpha=1,setpts=PTS+{s}/TB[s{i}];[{last}][s{i}]overlay=0:0:enable='between(t,{s},{e})':eof_action=pass[v{i}]")
             last = f"v{i}"
         n = len(rows) + 1
-        if a.end_text:
-            end_png(*a.end_text, f"{td}/end.png")
-            inp += ["-loop", "1", "-framerate", "24", "-t", "60", "-i", f"{td}/end.png"]
-            f.append(f"[{n}:v]format=rgba,fade=t=in:st={a.end_at}:d=0.5:alpha=1[e];[{last}][e]overlay=0:0:enable='gte(t,{a.end_at})':shortest=1[ve]")
-            last = "ve"; n += 1
+        for k, (t, png) in enumerate(end_pngs(a.end, td) if a.end else []):
+            inp += ["-loop", "1", "-framerate", "24", "-t", "1.5", "-i", png]
+            f.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1,setpts=PTS+{t}/TB[e{k}];[{last}][e{k}]overlay=0:0:enable='gte(t,{t})':eof_action=repeat[ve{k}]")
+            last = f"ve{k}"; n += 1
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, *inp, "-i", f"{td}/a.wav", "-filter_complex", ";".join(f), "-map", f"[{last}]", "-map", f"{n}:a",
                         "-af", ln, "-ar", "48000", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", a.out], check=True)
 
