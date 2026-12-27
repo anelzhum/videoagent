@@ -61,6 +61,8 @@ def end_video(path, bg, start, dur, out):
         elif not r.strip():
             cur.append([[]])
         else:
+            if "|" in r:  # абзац целиком в одну секунду
+                t, r = r.split("|"); r = " / ".join(" ".join(f"{x}@{t.strip()}" for x in l.split()) for l in r.split(" / "))
             cur[-1] = [[(x.rsplit("@", 1)[0], float(x.rsplit("@", 1)[1])) for x in l.split()] for l in r.split(" / ")]
     base = np.asarray(Image.open(bg).convert("RGB"), np.float32)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-",
@@ -69,7 +71,7 @@ def end_video(path, bg, start, dur, out):
     ease = lambda v: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, v)))
     for i in range(round((dur - start) * 24)):
         t = start + i / 24
-        al = [round(ease((t - w[0] + .1) / .55) * (1 - ease((t - w[1]) / 1.5)), 3) for w in words]
+        al = [round(ease((t - w[0]) / .9) * (1 - ease((t - w[1]) / 1.5)), 3) for w in words]
         if al != prev:
             f = base.copy()
             for (_, _, x, y, m), k in zip(words, al):
