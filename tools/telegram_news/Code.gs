@@ -20,6 +20,8 @@ const FEEDS = [
   // Казахстан
   ['Sports.kz', 'https://www.sports.kz/rss'],
   ['NUR.KZ Спорт', 'https://t.me/s/sportnurkz'],
+  ['NUR.KZ', 'https://www.nur.kz/rss/sport.rss'],
+  ['NUR.KZ Звёзды', 'https://www.nur.kz/rss/showbiz.rss'],
   ['QAZSPORT', 'https://t.me/s/qazsporttv'],
   ['KFF Team', 'https://t.me/s/kff_team'],
   // открытые Telegram-каналы: https://t.me/s/ИМЯ_КАНАЛА
@@ -51,11 +53,17 @@ own+goal автогол propia+puerta gol+en+propia ballon+d+or золотой+�
 // Казахстанский футбол: берём всё, где эти слова в заголовке
 const KZ = `satpaev сатпаев сәтбаев nurgali нургали нұрғали kairat кайрат_ кайрата_ кайрату_ кайратом_ кайрате_ қайрат кпл_ қпл_
 актобе ақтөбе ордабасы тобол_ тобола_ тобыл_ елимай елімай кызылжар қызылжар женис_ жеңіс_ жетысу жетісу улытау ұлытау
-окжетпес оқжетпес премьер+лига+казахстан премьер+лиги+казахстан казахстанский+футболист казахстанского+футболист`;
+окжетпес оқжетпес премьер+лига+казахстан премьер+лиги+казахстан казахстанский+футболист казахстанского+футболист
+калмурз калмырз қалмырз смаков_ смакова_ смаковой_ смакову_ смаковым_ смақов зайнутдинов самородов`;
 // А эти - только если рядом есть слово про футбол
 const KZ_WIDE = `казахстан қазақстан kazakhstan астана_ астаны_ астане_ каспий атырау иртыш`;
 const FOOTBALL = `футбол football кпл_ апл_ рпл_ чемпионшип лиги+чемпионов лига+чемпионов лиги+конференций лиги+европы еуро+2028 евро+2028
 лига+наций лиги+наций fc_`;
+// Личная жизнь футболистов: свадьбы, помолвки, дети. Берём, если в заголовке есть звезда
+const LIFE = `помолв обручил свадьб женился_ женится_ женитьб замуж невест предложение+руки предложение+девушке предложение+возлюбленн
+развелся_ разводится_ развод_ разводе_ стал+отцом станет+отцом стал+папой станет+папой родился+сын родилась+дочь родила_ беремен
+возлюбленн девушка_ девушке_ девушку_ девушкой_ девушки_ жена_ жены_ жене_ жену_ женой_ қыз+айттыр үйленді
+engaged_ engagement fiance wedding marries_ married_ wife_ girlfriend pregnant newborn divorce boda_ novia_ esposa_ embarazada`;
 // Обычные события: 1 балл
 const NEWS = `transfer трансфер fichaj ficha_ move_ join переход перейти перейд target интерес interest contract
 контракт contrato deal_ bid_ leave leaving уйти покин salida debut дебют return верн vuelve win_ wins_
@@ -65,7 +73,8 @@ beat_ beats_ побед обыгр gana_ goal_ goals_ гол_ голов_ goles 
 const SKIP = `live_ en+directo в+прямом+эфире трансляц how+to+follow how+to+watch where+to+watch quiz who+am+i
 gossip papers_ transfer+rumors transfer+rumours mercado+de+fichajes podcast ranking ranked rating+ favorite favourite+
 fotorrelato photos in+pictures predict прогноз sweater scorecard символическ итоги+года fantasy youtube розыгрыш конкурс приз провал топ+10 расписание funniest wildest best+of six+of five+ boxing_ бокс_ out+of+contract who+could
-женск women femenin wsl_ uswnt nwsl`;
+женск women femenin wsl_ uswnt nwsl
+декольте голой_ обнажен бикини купальник белья_ секс эротич измена_ изменял_ naked bikini sexy lingerie`;
 // Эти темы не отправляем, даже если слово только в описании
 const BAN = `bet_ bets_ betting roobet fonbet фонбет winline винлайн betboom бетбум 1xbet melbet мелбет фрибет freebet договорн gambl bookmak букмекер ставки_ ставку_ apuesta casino казино alcohol алкогол beer_ пиво
 trump трамп putin путин war_ войн санкци sanctions election выборы рфс_ уефа+росси
@@ -87,6 +96,7 @@ const LEARN = `Месси messi месси | Роналду ronaldo роналд
 | тема_увольнения sacked sacks увол отставк destitu cesado | тема_травмы injur травм lesion выбыл
 | тема_рекорды record_ records_ рекорд впервые first+time | тема_скандалы scandal скандал conflict конфликт
 | тема_курьёзы own+goal автогол gol+en+propia курьез | тема_голы забил goals_ goles голов_ hat+trick хет+трик ассист
+| тема_личная_жизнь помолв обручил свадьб женился_ женится_ замуж невест предложение+руки стал+отцом родился+сын родилась+дочь родила_ беремен возлюбленн девушка_ девушке_ девушку_ девушкой_ жена_ жены_ жене_ жену_ женой_ engaged_ fiance wedding wife_ girlfriend novia_ esposa_
 | тема_контракты contract контракт contrato new+deal | тема_цитаты высказал ответил прокомментир заявил says_ told_ рассказал_`;
 
 function start() {
@@ -295,7 +305,9 @@ function score_(i) {
   // в заголовке должно быть громкое имя или большой клуб, остальное может быть в описании
   const club = has_(title, CLUBS) ? 1 : 0;
   const who = club + (has_(title, STARS) ? 2 : club && has_(all, STARS) ? 1 : 0);
+  if (/nur\.kz\/sport\//.test(i.link) && !/\/sport\/(football|about-sports)\//.test(i.link)) return 0;
   if (isKz_(i)) return 4;
+  if (has_(title, LIFE) && has_(title, STARS)) return 3;
   if (/ (own goal|автогол|gol en propia) /.test(title)) return 3; // курьёзы берём с любыми командами
   if (!who) return has_(title, BIG) && has_(all, STARS) ? 3 : 0;
   const what = has_(title, BIG) ? 2 : has_(all, BIG + ' ' + NEWS) ? 1 : 0;
