@@ -21,7 +21,7 @@
 1. Образец `stil` (рыжий, IMG_9843 владелицы, не в git) + 2. фото человека; Самире 3. готовый Шерхан -> `image_sherkhan.txt`, `image_samira.txt`.
    Фото: Шерхан - qazinform.com, статья 01.10.2025; Самира - newtimes.kz, статья 210861. Подготовленные лежат в `work/dnevnik/` (не в git).
 
-Готовы оба портрета: `samira_anime.jpg`, `sherkhan_anime.jpg` (финальные, доведены вручную: глаза, ресницы, длина лица).
+Готов: `sherkhan_anime.jpg` (финальный). Самира: коса с белой лентой утверждена, лицо ещё дорабатывается - `image_samira_lico.txt` (`samira_anime.jpg` - старая версия с хвостом).
 
 ## Видео (MuAPI 480p)
 Картинки 1 Самира, 2 Шерхан, 3 `assets/style_scene.jpg` (сцены A и C) или `assets/style_night.jpg` (B). Голоса для B и C вырезать из A.
