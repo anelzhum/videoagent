@@ -104,7 +104,9 @@ def tail(src, dst, voice_end, hold=0, music=None, narr=None, spaces=()):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str((n - i) / SR), "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         m = np.frombuffer(raw, np.float32).reshape(-1, 2)[:n - i].copy()
         t = np.arange(len(m)) / SR
-        m *= (np.clip(t / 2.5, 0, 1) * np.clip((len(m) / SR - t) / 3, 0, 1) * 10 ** (db / 20))[:, None].astype(np.float32)
+        m *= (np.clip(t / 2.5, 0, 1) * np.clip((len(m) / SR - t) / 1.2, 0, 1) * 10 ** (db / 20))[:, None].astype(np.float32)
+        if len(music) > 5:  # с этой секунды ролика музыка плавно громче на столько дБ (голос закончился)
+            m *= (10 ** (np.clip((t + at - float(music[4])) / 1.5, 0, 1) * float(music[5]) / 20))[:, None].astype(np.float32)
         a[i:i + len(m)] += m
     with wave.open(dst, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
