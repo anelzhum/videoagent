@@ -71,6 +71,7 @@ def main():
     p.add_argument("cmd", choices=["balance", "price", "run", "get"])
     p.add_argument("target", nargs="?", help="файл промпта или request_id")
     p.add_argument("--image", action="append", default=[])
+    p.add_argument("--audio", action="append", default=[], help="образец голоса, в промпте @Audio1")
     p.add_argument("--model", default="seedance-2.6-flash-reference-to-video")
     p.add_argument("--resolution", default="720p")
     p.add_argument("--seconds", type=int, default=20)
@@ -89,7 +90,7 @@ def main():
         return
 
     body = {"prompt": open(a.target, encoding="utf-8").read().strip(), "duration": a.seconds,
-            "resolution": a.resolution, "aspect_ratio": "9:16", "images_list": a.image}
+            "resolution": a.resolution, "aspect_ratio": "9:16", "images_list": a.image, "audios_list": a.audio}
     cost = post(f"models/{a.model}/estimate-cost", body)["cost"]
     print(f"{a.model} {a.resolution} {a.seconds} с: ${cost}")
     if a.cmd == "price":
@@ -97,6 +98,7 @@ def main():
     if a.max_usd is None or cost > a.max_usd:
         sys.exit(f"не запускаю: цена ${cost}, разрешено --max-usd {a.max_usd}")
     body["images_list"] = [upload(i) for i in a.image]
+    body["audios_list"] = [upload(i) for i in a.audio]
     res = post(a.model, body)
     rid = res.get("request_id") or res.get("id")
     if not rid:

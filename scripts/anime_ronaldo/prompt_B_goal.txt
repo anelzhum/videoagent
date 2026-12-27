@@ -1,0 +1,24 @@
+Create an 11-second vertical 9:16 climax scene of a hand-drawn Japanese 2D sports anime film.
+@Image1 = SON, 41, star footballer. Use it only for character design: same face, hair, yellow and blue kit, logos, black boots. @Image2 = drawing style and mood of the same film: match its line art, flat two-tone cel shading and painted background. Do not copy its pose or sunset.
+
+ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8 drawings per second, animated on threes. A clear drawn pose is held still, then snaps to the next drawing. While he talks only the mouth, eyelids, hair tips and rain move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
+
+LOOK. Night stadium, rain, almost black deep navy-teal, strong floodlight from behind, half of the face in deep flat shadow, thin clean light line on the edge of the figure. No glowing halo around the body, no light ribbons, no sparkles, no lens flares.
+
+ACTION RULE. No long running shots. The action is a fast montage of powerful drawn key poses, inserts and impact frames, like the best shonen anime: extreme angles, strong perspective, background replaced by black and white speed lines at the peak.
+
+STORY. The free kick. SON has heard his father. He is calm now. He scores and thanks him.
+
+Exactly 7 shots, hard cuts:
+1) 0-1.5s. Extreme close-up of his eyes looking down, rain running over the lids. The eyes snap up to us, sharp and fearless, one gold glint in the iris. Held drawing.
+2) 1.5-3.5s. Iconic pose, extreme low angle from behind the ball: the ball huge in the foreground, SON stands behind it with legs wide apart, arms at his sides, chest out, floodlight behind him, only wind in hair and shirt. He slowly breathes out steam. Slow push-in. Silence and heartbeat.
+3) 3.5-4.3s. Insert, ground level: his boot stamps into wet grass, a crown of drawn water splashes up.
+4) 4.3-5.5s. Side view with exaggerated perspective: his body arched like a bow, kicking leg far back, held for a moment, then the leg whips through as one single smear drawing. Background is only white speed lines on black.
+5) 5.5-6.3s. Boot meets ball, the ball bends. Impact frames, each only a few frames: white line drawing on black; rough black ink drawing on white; gold and black radial burst; full white.
+6) 6.3-8s. The ball flies away from us, spinning, tearing a tunnel through the rain, over the wall of dark silhouettes, then from the side the net bulges violently, drops burst from it, warm gold light floods the painted stands.
+7) 8-11s. Quiet. Low angle medium close-up: rain has stopped, SON stands with wet eyes and a small restrained smile, lifts his face, points one finger to the sky, the white moth flies up from his finger into the light. SON, softly: 「見てたか、父さん」 Slow fade to white.
+
+VOICE: native Japanese anime actor, the line once, exactly as written. SON has exactly the voice of @Audio1.
+MUSIC: 0-3.5s silence with heartbeat and one deep taiko hit; 3.5-5.5s taiko and strings rise fast; total silence when the boot touches the ball; 6.3-8s full orchestra and choir; 8-11s tender solo piano.
+SOUND: rain, breath, boot in water, deep kick boom, net, crowd roar.
+AVOID: subtitles, text, watermarks, tournament logos, other people in close view, lying or crawling on the grass, glitter, floating sparkles, energy aura, smooth live-action motion, rotoscope, motion blur, 3D, photorealism, changing face, extra limbs, two balls, thick outlines, hatching on skin, skin gradients, comic or video game look.
