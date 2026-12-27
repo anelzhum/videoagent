@@ -1,21 +1,20 @@
-Create a 15-second vertical 9:16 final scene of a hand-drawn Japanese 2D romantic anime film.
-@Image1 = HEROINE, 21, gymnast. @Image2 = KEEPER, 19, football goalkeeper. Use them only for character design: same faces, hair, clothes. In this scene HEROINE wears a black blazer over a white top, her hair loose in the wind without a ribbon, KEEPER wears a cream linen shirt. @Image3 = drawing style and mood of the same film: match its line art, flat two-tone cel shading and painted background. Do not copy its person, pose or composition.
+Create a 12-second vertical 9:16 final scene of a hand-drawn Japanese 2D romantic anime film.
+@Image1 = HEROINE, 21, gymnast. @Image2 = KEEPER, 19, football goalkeeper. Use them only for character design: same faces, hair, clothes. In GENOA HEROINE wears a black blazer over a white top, her long hair in a ponytail tied with the white ribbon, KEEPER wears a cream linen shirt. On the NIGHT STADIUM KEEPER wears the plain red jersey from @Image2 with long red sleeves, red shorts and socks, white and light blue gloves. @Image3 = drawing style and mood of the same film: match its line art, flat two-tone cel shading and painted background. Do not copy its person, pose or composition.
 
 ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8 drawings per second, animated on threes. A clear drawn pose is held still, then snaps to the next drawing. While a character talks only the mouth, eyelids, hair tips and wind move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
 
-LOOK. Golden sunset over the sea in Genoa, Italy: painted pastel houses on a steep hill, an old stone terrace, a calm sea with one strip of light. Warm amber and rose colors, faces half in soft flat shadow, thin clean golden line on the edge of the figures. No glowing halo around the bodies, no lens flares.
+LOOK. NIGHT STADIUM = almost black deep navy, white floodlight from behind, dark blurred stands. GENOA = golden sunset over the sea in Italy: painted pastel houses on a steep hill, an old stone terrace, a calm sea with one strip of light. Warm amber and rose colors. Faces half in soft flat shadow, thin clean golden line on the edge of the figures. No glowing halo around the bodies, no lens flares.
 
-STORY. She once wrote her dream about him in her diary. Now he has secretly put his own dream into the same diary: he asks her to marry him.
+STORY. After the match he falls on one knee because he is tired. A year later he is on one knee again, in exactly the same pose, and asks her to marry him.
 
-Exactly 6 shots, hard cuts, calm rhythm:
-1) 0-1.8s. KEEPER's open bare hand fills the frame, palm toward the camera, golden sky behind it. The hand of HEROINE gently lies down into his palm.
-2) 1.8-4s. Wide shot: the two of them alone on the stone terrace high above the sea. KEEPER gives her the old diary with both hands, a little shy. KEEPER, softly: 「続き、読んで」
-3) 4-5.6s. Seen from above, held drawing: the diary opens in her hands, one empty clean page, the white ribbon lies across it as a bookmark, a thin simple gold ring is tied to the end of the ribbon and shines. Only the ribbon moves in the wind. Silence, one wave.
-4) 5.6-9.2s. Side view: KEEPER is down on one knee before her, the low sun exactly between them, he looks up at her, honest and nervous. KEEPER: 「次は、俺の夢を叶えて。結婚しよう」
-5) 9.2-11.2s. Close-up of HEROINE: her eyes open wide, tears come, she laughs and nods. HEROINE, breaking into a smile: 「はい」
-6) 11.2-15s. From behind, wide: they stand side by side holding hands above the sea, the ring shines on her finger, the diary lies open on the stone wall. The wind lifts the white ribbon from the page, the camera follows it up into the golden sky, the light grows until the whole frame is pure white. Her inner voice, happy and quiet: 「親愛なる日記へ。夢が、叶いました」
+Exactly 5 shots, hard cuts, calm rhythm:
+1) 0-2.6s. NIGHT STADIUM. Side view, low camera, full figure in profile. KEEPER, alone on the grass after the match, exhausted, in the red goalkeeper kit and gloves, sinks down on one knee on the left side of the frame, facing right, head bowed, breathing hard. He stays in this pose, held drawing.
+2) 2.6-4.4s. GENOA. Match cut: exactly the same side view, the same pose on one knee, the same size and the same place in the frame, facing right, but now it is a golden sunset on the stone terrace above the sea and he wears the cream linen shirt. HEROINE stands before him on the right side of the frame. He slowly lifts his head and holds up a small open box with a thin simple gold ring.
+3) 4.4-8s. GENOA. Closer, still from the side: KEEPER on one knee looks up at her, honest and nervous, the low sun behind them. KEEPER: 「次は、俺の夢を叶えて。結婚しよう」
+4) 8-10s. GENOA. Close-up of HEROINE: she hugs the old diary to her chest, exactly as in the stands, her eyes open wide, tears come, she laughs and nods. HEROINE: 「はい」
+5) 10-12s. GENOA. The first side view again: he is still on one knee, she has put her hand into his. Only her hair and the white ribbon move in the wind. The sunlight between them grows until the whole frame is pure white.
 
 VOICES: native Japanese anime actors, each line once, exactly as written. HEROINE has exactly the voice of @Audio1. KEEPER has exactly the voice of @Audio2.
-MUSIC: 0-4s the piano melody from the beginning; 4-5.6s silence; 5.6-9.2s single piano notes; 9.2-15s warm strings and piano, the melody is complete, ends softly on a long note.
-SOUND: sea waves, paper pages, light wind.
+MUSIC: 0-2.6s the crowd fades away, near silence; 2.6s one clear piano note on the cut; 4.4-8s soft piano melody; 8-12s warm strings and piano, the melody is complete, ends softly on a long note.
+SOUND: heavy breathing on the pitch, then sea waves and light wind.
 AVOID: subtitles, readable text, sponsor lettering, watermarks, tournament logos, kissing, other people, letters on the page, glitter, floating sparkles, energy aura, smooth live-action motion, rotoscope, motion blur, 3D, photorealism, changing face, extra limbs, extra fingers, big round eyes, thick outlines, hatching on skin, skin gradients, comic or video game look.
