@@ -21,6 +21,8 @@
 1. Образец `stil` (рыжий, IMG_9843 владелицы, не в git) + 2. фото человека; Самире 3. готовый Шерхан -> `image_sherkhan.txt`, `image_samira.txt`.
    Фото: Шерхан - qazinform.com, статья 01.10.2025; Самира - newtimes.kz, статья 210861. Подготовленные лежат в `work/dnevnik/` (не в git).
 
+Готов: `sherkhan_anime.jpg` (финальный). Промпт для Самиры - `image_samira.txt`.
+
 ## Видео (MuAPI 480p)
 Картинки 1 Самира, 2 Шерхан, 3 `assets/style_scene.jpg` (сцены A и C) или `assets/style_night.jpg` (B). Голоса для B и C вырезать из A.
 39 с x $0,072 = $2,81. Порядок: A -> показать -> B -> показать -> C.

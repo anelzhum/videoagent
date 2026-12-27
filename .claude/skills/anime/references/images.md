@@ -37,7 +37,8 @@ No thick black outlines, no hatching, no skin gradients, no sweat, no comic or v
 Общие слова («almond eyes, full lips») дают среднее лицо. Второй заход: 1) готовая аниме-картинка (стиль, поза, одежда - оставить),
 2) крупное фото лица, и по пунктам FACE / EYES / EYEBROWS / NOSE / LIPS / HAIR / DETAILS: что именно у ЭТОГО человека и чего быть не должно
 («no long sharp European nose»). Назвать самую узнаваемую черту (`his most important feature`), добавить родинки, форму ушей, укладку.
-Пример - `scripts/anime_dnevnik/image_sherkhan.txt` (результат ещё не проверен).
+Пример - `scripts/anime_dnevnik/image_sherkhan.txt` (сработало с первого раза: Шерхан стал
+узнаваем). Если после этого осталась мелочь (длина лица, высота бровей) - поправить бесплатно плавным сдвигом пикселей, не генерируя снова.
 
 ## Слова, которые портят стиль
 | не писать | что выходит | писать вместо |
