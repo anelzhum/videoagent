@@ -51,7 +51,7 @@ def end_pngs(path, td):
     return out
 
 
-def tail(src, dst, voice_end, hold=0, music=None):
+def tail(src, dst, voice_end, hold=0, music=None, narr=None):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout) + hold
@@ -69,6 +69,11 @@ def tail(src, dst, voice_end, hold=0, music=None):
             ramp = np.clip((np.arange(e - s) / SR - 2.5) / .8, 0, 1)
             a[s:e, c] += (wet * ramp * .5).astype(np.float32)
         a[-int(.8 * SR):] *= np.linspace(1, 0, int(.8 * SR))[:, None]
+    if narr:  # закадровый голос: файл, с какой секунды, громкость в дБ
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", narr[0], "-af", "aecho=0.9:0.6:45|90:0.12|0.07", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        i = int(float(narr[1]) * SR)
+        m = np.frombuffer(raw, np.float32).reshape(-1, 2)[:n - i]
+        a[i:i + len(m)] += m * 10 ** (float(narr[2]) / 20)
     if music:  # файл, откуда, с какой секунды ролика, громкость в дБ
         path, ss, at, db = music[0], float(music[1]), float(music[2]), float(music[3])
         i = int(at * SR)
@@ -89,10 +94,11 @@ def main():
     p.add_argument("--voice-end", type=float, default=0)
     p.add_argument("--end", help="файл с абзацами для белого экрана в конце")
     p.add_argument("--music", nargs=4, metavar=("ФАЙЛ", "ОТКУДА", "КОГДА", "ДБ"), help="музыка под финальный экран")
+    p.add_argument("--narr", nargs=3, metavar=("ФАЙЛ", "КОГДА", "ДБ"), help="закадровый голос (tools/anime_voice.py)")
     p.add_argument("--hold", type=float, default=0, help="продлить последний кадр, с")
     a = p.parse_args()
     with tempfile.TemporaryDirectory() as td:
-        tail(a.audio, f"{td}/a.wav", a.voice_end, a.hold, a.music)
+        tail(a.audio, f"{td}/a.wav", a.voice_end, a.hold, a.music, a.narr)
         m = subprocess.run(["ffmpeg", "-i", f"{td}/a.wav", "-af", "loudnorm=I=-14:TP=-1.2:LRA=20:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
         j = json.loads(m[m.rindex("{"):])
         ln = "loudnorm=I=-14:TP=-1.2:LRA=20:" + ":".join(f"measured_{k}={j['input_' + v]}" for k, v in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh"))) + f":offset={j['target_offset']}"
