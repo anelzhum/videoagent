@@ -75,7 +75,7 @@ def tail(src, dst, voice_end, hold=0, music=None, narr=None):
             a[s:e, c] += (wet * ramp * .5).astype(np.float32)
         a[-int(.8 * SR):] *= np.linspace(1, 0, int(.8 * SR))[:, None]
     if narr:  # закадровый голос: файл, с какой секунды, громкость в дБ
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", narr[0], "-af", "aecho=0.9:0.6:45|90:0.12|0.07", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", narr[0], "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         i = int(float(narr[1]) * SR)
         m = np.frombuffer(raw, np.float32).reshape(-1, 2)[:n - i]
         a[i:i + len(m)] += m * 10 ** (float(narr[2]) / 20)

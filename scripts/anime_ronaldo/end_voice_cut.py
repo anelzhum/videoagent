@@ -10,11 +10,12 @@ for i,(a,b,g) in enumerate(P):
     if i==6: k=int(t*SR)
     c=np.concatenate([c,np.zeros(int(g*SR),np.float32)]); out.append(c); t+=len(c)/SR
 y=np.concatenate(out)
-# лёгкое эхо только на посвящении: повторы тише и глуше
-e=y[k:].copy(); w=np.zeros_like(e); src=e
-f=np.fft.rfftfreq(len(e),1/SR)
-for j,(d,v) in enumerate([(.28,.30),(.56,.17),(.84,.09),(1.12,.045)]):
-    s=np.fft.irfft(np.fft.rfft(e)/(1+(f/(3200/(1+.4*j)))**2),len(e)); m=int(d*SR); w[m:]+=(v*s[:-m]).astype(np.float32)
-y[k:]=e+w
+# ощущение пространства (реверберация зала, без повторов голоса) - только на последней фразе, чуть-чуть
+k=int((48.24-34.7)*SR); e=y[k:].copy(); f=lambda n:np.fft.rfftfreq(n,1/SR)
+tt=np.arange(int(2.2*SR))/SR; ir=np.random.default_rng(3).normal(size=len(tt))*np.exp(-tt*6.9/1.8)*np.clip(tt/.03,0,1); ir/=np.sqrt((ir**2).sum())
+n=1<<int(np.ceil(np.log2(len(e)+len(ir)))); q=f(n); H=1/(1+(q/3000)**2)*(q/250)**2/(1+(q/250)**2)
+w=np.fft.irfft(np.fft.rfft(e,n)*np.fft.rfft(ir,n)*H,n)[:len(e)]
+r=lambda x:np.sqrt((x[:int(2*SR)]**2).mean())
+y[k:]=e+(w*r(e)/r(w)*10**(-13/20)).astype(np.float32)
 y*=.8/np.abs(y).max()
 o=wave.open('work/narr_cut.wav','wb');o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes((y*32767).astype(np.int16).tobytes())
