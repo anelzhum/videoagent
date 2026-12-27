@@ -33,7 +33,7 @@ def sub_png(jp, tr, path):
 
 def end_png(big, small, path):
     img = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(img); ink = (22, 34, 66, 255)
-    for text, size, y in ((big, 190, 640), (small, 62, 880)):
+    for text, size, y in ((big, 190, 640), (small, 58, 880)):
         font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", size)
         w = d.textlength(text, font=font)
         if w > MAXW:
