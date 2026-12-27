@@ -1,0 +1,11 @@
+Redraw the man from image 1 as the hero of a Korean romance webtoon. Image 1 = photo of the real man, it is the base: keep his exact face proportions, head turn, direction of the look, distance between the eyes, shape of the nose, lips, cheeks and jaw. He must be recognizable at first glance. Do not take his clothes or the hand on his shoulder. Image 2 = drawing style sample of a Korean romance webtoon. Match its drawing style: clean smooth dark brown outlines of even width, long flowing single hair strands drawn as lines, fine separate eyelash strokes, soft airbrushed shading, soft pink blush, simple short nose lines, glossy lips with a soft edge. Do not copy its person: no blond hair, no feminine features, no makeup, no long lashes, no hoop earrings, no necklace, no face shape, no eye size, no pink background, no hearts. Draw one single picture.
+FACE: young Kazakh man, 19, short and wide, broad high cheekbones, full smooth cheeks, strong wide rounded jaw, clean-shaven, thick strong neck.
+EYES: small, narrow monolid eyes, no double eyelid crease, the smooth upper lid hangs low, very dark brown iris with one small highlight, set wide apart, serious look slightly from under the brows. Do not enlarge the eyes.
+EYEBROWS: thick, straight, low and close to the eyes, slightly drawn together.
+NOSE: short, low soft bridge, wide rounded tip and wide nostrils, a few short lines and a soft small shadow. No long nose.
+LIPS: very full, both lips thick, deep notch in the middle of the upper lip, corners slightly down, muted rose-brown, no gloss, mouth closed.
+HAIR: dark brown, thick, volume on top, swept across the forehead to one side in one soft diagonal wave, a few loose tips on the crown, short sides, forehead partly open.
+DETAILS: ears slightly standing out, one small mole on the chin under the lip and one on the cheek.
+CLOTHES: plain red long-sleeved goalkeeper jersey with a round red collar, no sponsor, no letters, no numbers, no logos.
+BACKGROUND: soft dark blue evening glow with a few blurred warm lights, no objects.
+Portrait from the chest up, the whole head inside the frame. No realistic skin texture, no 3D, no text. Vertical 9:16.
