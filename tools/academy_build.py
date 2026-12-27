@@ -14,6 +14,7 @@ mode: flash  - вспышка из 3-4 картинок по 2-3 кадра (pho
       wipe   - карточка едет слева и накрывает текст прошлой сцены
       load   - полоса загрузки: сквозь неё видно следующий кадр ("photo2"), "count": [от, до]
       white  - белый экран, чёрный текст, фото въезжает справа
+"say": полный текст голоса в сцене, "text" тогда - только опорные слова на экране (можно без "text").
 С "voice" слова встают на слова голоса (scenes идут подряд по тексту), без голоса - на доли музыки.
 """
 import argparse, json, re, subprocess, sys
@@ -261,7 +262,21 @@ def voice_words(voice, words, lang):
     ks = sorted(T); print(f'совпадение текста с голосом: {len(ks) / max(len(words), 1):.0%}')
     if len(ks) < 0.6 * len(words): sys.exit('текст не совпал с голосом')
     return np.maximum.accumulate(np.interp(range(len(words)), ks, [T[k] for k in ks])), heard[-1][2]
-def spoken(sc): return ((sc['label']['text'] + ' ') if sc.get('label') else '') + sc.get('text', '').replace('/', ' ')
+def shown(sc): return ((sc['label']['text'] + ' ') if sc.get('label') else '') + sc.get('text', '').replace('/', ' ')
+def spoken(sc): return sc.get('say') or shown(sc)
+def key_times(sc, T):
+    """Опорные слова экрана встают на те же слова голоса; цифры и другие несовпавшие - рядом с соседними."""
+    show = shown(sc).split()
+    if not sc.get('say') or not show: return [T[min(i, len(T) - 1)] for i in range(len(show))] if T else []
+    say = [norm(w) for w in sc['say'].split()]; out = [None] * len(show); j = len(say)
+    for i in range(len(show) - 1, -1, -1):          # с конца: короткое слово цепляется за ближайшее к своей фразе
+        k = next((k for k in range(j - 1, -1, -1) if norm(show[i]) and say[k] == norm(show[i])), None)
+        if k is not None: out[i] = T[k]; j = k
+    ks = [i for i, x in enumerate(out) if x is not None]
+    if not ks: print(f'  ⚠ слов экрана нет в голосе: «{shown(sc)}»'); return [T[0] + .12 * i for i in range(len(show))]
+    first = ks[0]; out = [out[i] if out[i] is not None else (max(T[0], out[first] - .25 * (first - i)) if i < first else None) for i in range(len(out))]
+    ks = [i for i, x in enumerate(out) if x is not None]
+    return [out[i] if out[i] is not None else float(np.interp(i, ks + [ks[-1] + 9], [out[q] for q in ks] + [out[ks[-1]] + 1.8])) for i in range(len(out))]
 def schedule(plan, base, music):
     S = plan['scenes']; beat, off = beat_grid(music, plan.get('music_from', 0)); plan['music_from'] = plan.get('music_from', 0) + off
     print(f'темп {60 / beat:.1f} BPM')
@@ -277,11 +292,12 @@ def schedule(plan, base, music):
                 if q['_t']: break
                 gap += q.get('beats', 2) * beat
             t = s['t0'] + s.get('beats', 2) * beat if not s['_t'] else max(nx - gap - 0.04, s['_t'][-1] + .25)
-            s['t1'] = t; s['wt'] = [max(x - s['t0'], 0) for x in s['_t']]
+            s['t1'] = t; s['wt'] = [max(x - s['t0'], 0) for x in key_times(s, s['_t'])]
     else:
         n = 0.0
         for s in S:
-            s['t0'] = n * beat; n += s.get('beats', 4); s['t1'] = n * beat; D = s['t1'] - s['t0']; ws = spoken(s).split(); N = len(ws)
+            s['t0'] = n * beat; n += s.get('beats', max(2, round(len(s['say'].split()) / 2.6 / beat)) if s.get('say') else 4)
+            s['t1'] = n * beat; D = s['t1'] - s['t0']; ws = shown(s).split(); N = len(ws)
             if s['mode'] == 'big':                # каждая группа - на свою долю
                 s['wt'] = [i * beat * s.get('step', 1) for i, g in enumerate(s['text'].split('/')) for _ in g.split()]
             elif s['mode'] == 'punch': s['wt'] = [0.10] * N
