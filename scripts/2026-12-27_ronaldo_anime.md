@@ -40,3 +40,15 @@
 Портрет Роналду готов (2026-12-27): `scripts/anime_ronaldo/ronaldo.jpg`. Делала владелица сама по фото в форме
 Аль-Насра (герб и логотипы оставить - её решение, вместо «no logos» выше); герб и нашивка перенесены из фото.
 Стиль портрета - образец для отца и кадров. Дальше: портрет отца.
+Портрет отца готов: `scripts/anime_ronaldo/father.jpg`. Оба вместе (для кадров 3 и 5): `pair.jpg`.
+
+## Промпты кадров (грузить портрет или pair.jpg)
+1 (ronaldo): Same anime style and character. Low angle from the grass: his legs stop, raindrops frozen in the air, tired face above, heavy breathing. Keep jersey and logos unchanged. Night stadium. Vertical 9:16.
+2 (ronaldo): Same anime style and character. Extreme close-up of his face, a small white moth landing on his nose, golden sunset reflected in his brown eye, rain stopped. Vertical 9:16.
+3 (pair): Same anime style, same two characters. The man in yellow jersey in the foreground raises his eyes in surprise; the stadium dissolves into a golden Madeira sunset; the bearded man in plaid shirt stands behind, smiling gently. One single scene. Vertical 9:16.
+4 (ronaldo): Same anime style and character. Close-up: trembling lips, one tear on his cheek, wet eyes, warm golden light. Vertical 9:16.
+5 (pair): Same anime style, same two characters. The bearded man in plaid shirt puts his hand on the shoulder of the man in yellow jersey; close-up, small golden cups and footballs reflected in the bearded man's eyes. One single scene, golden sunset. Vertical 9:16.
+6 (ronaldo): Same anime style and character. Dynamic shot from the side: powerful kick of a football, blue and gold energy aura, speed lines, night stadium, rain exploding. Keep jersey and logos unchanged. No text. Vertical 9:16.
+7 (ronaldo): Same anime style and character. View from above: he stands on the grass, index finger pointing to the sky, looking up, a small white moth flying away upward. Rain stopping. Vertical 9:16.
+
+Счётчик 999 -> 1000 добавить при сборке, не в картинке.
