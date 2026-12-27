@@ -1,5 +1,5 @@
 Create an 11-second vertical 9:16 opening scene of a hand-drawn Japanese 2D sports anime film.
-@Image1 = SON, 41, star footballer. Use it only for character design: same face, hair, yellow and blue kit, logos, black boots. @Image2 = drawing style and mood of the same film: match its line art, flat two-tone cel shading and painted background. Do not copy its pose or sunset.
+@Image1 = SON, 41, star footballer. Use it only for character design: same face, hair, yellow and blue kit, logos, black boots. @Image2 = drawing style and mood of the same film: match its line art, flat two-tone cel shading and painted background. Do not copy its pose or sunset. @Image3 = the same night stadium, light and colors as in this scene. Do not copy its composition.
 
 ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8 drawings per second, animated on threes. A clear drawn pose is held still, then snaps to the next drawing. While he talks only the mouth, eyelids, hair tips and rain move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
 
@@ -11,7 +11,7 @@ Exactly 4 shots, hard cuts, calm rhythm:
 1) 0-4.5s. Medium shot from low angle, he walks slowly towards us through the rain, upright, shoulders heavy, chest heaving, steam of breath from his mouth, wet hair over his eyes. He speaks at once, tired and bitter. SON: 「あと少しで、千ゴールなのに…脚が動かない」
 2) 4.5-6.5s. Wide shot from behind him: he stops in front of the ball on the wet grass, hands on his knees, a tiny figure under the huge dark stadium and floodlights. Far away, high in the dark sky above the stands, one small white moth appears and slowly flies down towards him in a long curved path.
 3) 6.5-8.5s. Side close-up of his tired face, looking down. The moth is still far in the background, it comes closer, fluttering in and out of the rain, enters the light, circles once around his head; his eyes notice it and follow it.
-4) 8.5-11s. Front three-quarter close-up: the moth gently lands on his nose and folds its wings, soft white light on his cheeks. The rain becomes silent. He holds his breath, his eyes slowly widen. FATHER's voice off-screen, calm and loving: 「もう諦めるのか、クリスティアーノ」
+4) 8.5-11s. Front three-quarter close-up: the moth gently lands on his nose and folds its wings, soft white light on his cheeks. The rain becomes silent. He holds his breath, his eyes slowly widen, dry eyes, no tears. FATHER's voice off-screen, calm and loving: 「もう諦めるのか、クリスティアーノ」 In the last moment the white light of the moth fills the whole frame.
 
 VOICES: native Japanese anime actors, each line once, exactly as written. SON has exactly the voice of @Audio1. FATHER has exactly the voice of @Audio2, he is never visible.
 MUSIC: only a very quiet low string drone until 6.5s, then silence and one soft piano note.
