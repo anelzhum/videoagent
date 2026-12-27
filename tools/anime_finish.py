@@ -56,11 +56,30 @@ def end_pngs(path, td):
     return out
 
 
-def tail(src, dst, voice_end, hold=0, music=None, narr=None):
+def space(a, s, e, db=-12, rt=2.0):
+    """Мягкое пространство (зал, без повторов голоса) на куске s-e секунд; хвост тает сам уже после фразы."""
+    n0, n1 = int(s * SR), int(e * SR)
+    t = np.arange(int(rt * 1.2 * SR)) / SR
+    rng, L = np.random.default_rng(3), n1 - n0 + len(t)
+    size = 1 << int(np.ceil(np.log2(L)))
+    q = np.fft.rfftfreq(size, 1 / SR)
+    tone = 1 / (1 + (q / 3000) ** 2) * (q / 250) ** 2 / (1 + (q / 250) ** 2)
+    env = np.minimum(1, np.minimum(np.arange(n1 - n0), np.arange(n1 - n0)[::-1]) / (.05 * SR))
+    for c in range(2):
+        ir = rng.normal(size=len(t)) * np.exp(-t * 6.9 / rt) * np.clip(t / .03, 0, 1)
+        dry = a[n0:n1, c] * env
+        wet = np.fft.irfft(np.fft.rfft(dry, size) * np.fft.rfft(ir, size) * tone, size)[:L]
+        k = np.sqrt((dry ** 2).mean()) / np.sqrt((wet[:n1 - n0] ** 2).mean()) * 10 ** (db / 20)
+        m = min(L, len(a) - n0); a[n0:n0 + m, c] += (wet[:m] * k).astype(np.float32)
+
+
+def tail(src, dst, voice_end, hold=0, music=None, narr=None, spaces=()):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout) + hold
     n = int(dur * SR); a = np.pad(a, ((0, max(0, n - len(a))), (0, 0)))[:n]
+    for sp in spaces:
+        space(a, *sp)
     if voice_end:
         s, e = int((voice_end - 3) * SR), n
         t = np.arange(int(3.5 * SR)) / SR
