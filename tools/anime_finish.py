@@ -31,29 +31,53 @@ def sub_png(jp, tr, path):
     img.save(path)
 
 
-def end_pngs(path, td):
-    """Финальные экраны: блок по центру, каждый абзац - отдельная картинка. Возвращает (появление, начало затухания, png)."""
-    screens, cur = [], []
-    for r in open(path, encoding="utf-8").read().splitlines():
-        if r.startswith("---"):
-            screens.append((cur, float(r[3:]))); cur = []
-        elif r.strip() and not r.startswith("#"):
-            t, txt = r.split("|"); cur.append((float(t), [x.strip() for x in txt.split(" / ")]))
-    screens.append((cur, None))
-    font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 48)
-    lh, gap, out = 68, 76, []
-    for paras, off in screens:
-        y = 830 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
-        for t, lines in paras:
-            img = Image.new("RGBA", (W, H), (20, 20, 20, 0)); d = ImageDraw.Draw(img)
-            for text in lines:
-                w = d.textlength(text, font=font)
+def end_video(path, bg, start, dur, out):
+    """Финальные экраны по словам (формат - в scripts/anime_ronaldo/end_kk.txt) поверх кадра bg, с start до dur секунд."""
+    words, cur, size = [], [[[]]], 48  # экран -> абзацы -> строки -> (слово, время)
+
+    def flush(off):
+        font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", size)
+        lh, gap, sp = round(size * 1.42), round(size * 1.6), font.getlength(" ")
+        paras = [q for q in cur if q != [[]]]
+        y = 830 - (sum(len(q) for q in paras) * lh + gap * (len(paras) - 1)) / 2
+        for q in paras:
+            for line in q:
+                w = font.getlength(" ".join(x for x, _ in line)); x0 = (W - w) / 2
                 if w > MAXW + 40:
-                    raise SystemExit(f"не влезает ({w:.0f} px): {text}")
-                d.text(((W - w) / 2, y), text, font=font, fill=(20, 20, 20, 255)); y += lh
+                    raise SystemExit(f"не влезает ({w:.0f} px): {line}")
+                for x, t in line:
+                    m = Image.new("L", (int(font.getlength(x)) + 24, lh + 30)); ImageDraw.Draw(m).text((12, 4), x, font=font, fill=255)
+                    words.append((t, off, round(x0) - 12, round(y) - 4, np.asarray(m, np.float32) / 255)); x0 += font.getlength(x) + sp
+                y += lh
             y += gap
-            png = f"{td}/end{len(out)}.png"; img.save(png); out.append((t, off, png))
-    return out
+
+    for r in open(path, encoding="utf-8").read().splitlines():
+        if r.startswith("#"):
+            continue
+        if r.startswith("---"):
+            flush(float(r[3:])); cur = [[[]]]
+        elif r.startswith("["):
+            size = int(r.strip("[] "))
+        elif not r.strip():
+            cur.append([[]])
+        else:
+            cur[-1] = [[(x.rsplit("@", 1)[0], float(x.rsplit("@", 1)[1])) for x in l.split()] for l in r.split(" / ")]
+    base = np.asarray(Image.open(bg).convert("RGB"), np.float32)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-",
+                          "-c:v", "libx264", "-qp", "6", "-preset", "ultrafast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    prev = data = None
+    ease = lambda v: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, v)))
+    for i in range(round((dur - start) * 24)):
+        t = start + i / 24
+        al = [round(ease((t - w[0] + .1) / .55) * (1 - ease((t - w[1]) / 1.5)), 3) for w in words]
+        if al != prev:
+            f = base.copy()
+            for (_, _, x, y, m), k in zip(words, al):
+                if k:
+                    z = f[y:y + m.shape[0], x:x + m.shape[1]]; z += (20 - z) * (m * k)[..., None]
+            data, prev = f.round().astype(np.uint8).tobytes(), al
+        p.stdin.write(data)
+    p.stdin.close(); p.wait()
 
 
 def space(a, s, e, db=-12, rt=2.0):
@@ -119,6 +143,7 @@ def main():
         p.add_argument(x)
     p.add_argument("--voice-end", type=float, default=0)
     p.add_argument("--end", help="файл с абзацами для белого экрана в конце")
+    p.add_argument("--end-from", type=float, default=34.5, help="с какой секунды идёт финальный экран (фон уже белый)")
     p.add_argument("--music", nargs=4, metavar=("ФАЙЛ", "ОТКУДА", "КОГДА", "ДБ"), help="музыка под финальный экран")
     p.add_argument("--narr", nargs=3, metavar=("ФАЙЛ", "КОГДА", "ДБ"), help="закадровый голос (tools/anime_voice.py)")
     p.add_argument("--hold", type=float, default=0, help="продлить последний кадр, с")
@@ -138,11 +163,13 @@ def main():
             f.append(f"[{i}:v]format=rgba,fade=t=in:st=0:d=0.12:alpha=1,fade=t=out:st={e - s - .15:.2f}:d=0.15:alpha=1,setpts=PTS+{s}/TB[s{i}];[{last}][s{i}]overlay=0:0:enable='between(t,{s},{e})':eof_action=pass[v{i}]")
             last = f"v{i}"
         n = len(rows) + 1
-        for k, (t, off, png) in enumerate(end_pngs(a.end, td) if a.end else []):
-            inp += ["-loop", "1", "-framerate", "24", "-t", f"{off + 1.6 - t if off else 1.5:.3f}", "-i", png]
-            fo = f",fade=t=out:st={off - t:.3f}:d=1.5:alpha=1" if off else ""
-            f.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1{fo},setpts=PTS+{t}/TB[e{k}];[{last}][e{k}]overlay=0:0:enable='gte(t,{t})':eof_action={'pass' if off else 'repeat'}[ve{k}]")
-            last = f"ve{k}"; n += 1
+        if a.end:
+            src = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", a.video], capture_output=True, text=True).stdout)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.3", "-i", a.video, "-update", "1", "-vf", f"scale={W}:{H}", f"{td}/bg.png"], check=True)
+            end_video(a.end, f"{td}/bg.png", a.end_from, src + a.hold, f"{td}/end.mp4")
+            inp += ["-i", f"{td}/end.mp4"]
+            f.append(f"[{last}]trim=0:{a.end_from},setpts=PTS-STARTPTS,format=yuv420p[m];[{n}:v]setsar=1,format=yuv420p[e];[m][e]concat=n=2:v=1[ve]")
+            last = "ve"; n += 1
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, *inp, "-i", f"{td}/a.wav", "-filter_complex", ";".join(f), "-map", f"[{last}]", "-map", f"{n}:a",
                         "-af", ln, "-ar", "48000", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", a.out], check=True)
 
