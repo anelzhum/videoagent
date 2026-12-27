@@ -68,3 +68,24 @@
 0-3s: FATHER puts his hand on SON's shoulder; in FATHER's eyes small golden cups and goals reflect. FATHER: 「全部見ていたよ。行け！」
 3-6s: back to the rainy stadium, camera orbits SON, blue and gold aura, powerful kick, the ball hits the net, crowd roars.
 6-8s: view from above, SON points to the sky, the white moth flies away. SON whispers: 「父さんに」
+
+## Полный промпт на 20 с (по референсу: там Seedance 2.5, короткие планы, макро глаз, аура, молнии)
+
+```
+Premium cinematic sports anime, theatrical film quality, 20 seconds, vertical 9:16 full frame. Image 1 = SON, image 2 = FATHER. Keep their faces, hair, clothes and line art identical in every shot.
+STYLE: sharp detailed line art, rich cel shading with hard shadows, dramatic rim light, glowing eyes, speed lines, impact frames, deep depth of field, dynamic camera, fluid animation, slow motion on key moments, fast clean cuts.
+SHOTS:
+0-1.5s: high wide shot, rainy night stadium, floodlights flaring, SON alone, bent over, hands on knees.
+1.5-3s: ground-level macro, his trembling legs stop, splash in slow motion. SON (inner voice): 「もう…脚が動かない」
+3-4.5s: macro, a glowing white moth lands on his nose, raindrops freeze in mid-air, total silence.
+4.5-6s: extreme close-up of his brown eye, a golden sunset spreads inside the iris. FATHER (off-screen): 「止まるのか、クリス」
+6-8s: the stadium shatters into particles of light, Madeira cliffs and golden ocean, camera pushes toward FATHER, backlit, turning and smiling.
+8-9s: SON's eyes widen, wind moves his hair. 「父さん…？」
+9-13s: slow push-in, lips trembling, one tear falls. 「父さんは見られなかった…僕が成し遂げたことを、何ひとつ」
+13-15s: FATHER grips SON's shoulder; macro of FATHER's eye reflecting golden cups and goals. 「全部見ていたよ」
+15-16s: FATHER close-up, fierce warm smile: 「行け！」 Hard cut back to rain, SON's eyes ignite with blue light.
+16-17s: 360 orbit around SON, blue and gold aura erupting.
+17-18.5s: low-angle macro kick, lightning around boot and ball, impact frame, the ball tears into the net, crowd explodes.
+18.5-20s: top-down shot rising, SON points to the sky, the moth flies up into golden light. SON (whisper): 「父さんに」
+AVOID: subtitles, text, numbers, watermarks, tournament logos, extra main characters, distorted faces or hands, 3D look, photorealism, flat cheap animation. No music, only voices and sound effects.
+```
