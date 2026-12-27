@@ -33,6 +33,12 @@ No thick black outlines, no hatching, no skin gradients, no sweat, no comic or v
 - Тёмные глаза: `dark brown eyes, lighter brown lower half of the iris and one small highlight`, чтобы взгляд был живой.
 - Примеры: `scripts/anime_dnevnik/image_sherkhan.txt`, `image_samira.txt`; Роналду и отец - по той же формуле.
 
+## Если рисовка хорошая, а человек не похож
+Общие слова («almond eyes, full lips») дают среднее лицо. Второй заход: 1) готовая аниме-картинка (стиль, поза, одежда - оставить),
+2) крупное фото лица, и по пунктам FACE / EYES / EYEBROWS / NOSE / LIPS / HAIR / DETAILS: что именно у ЭТОГО человека и чего быть не должно
+(«no long sharp European nose»). Назвать самую узнаваемую черту (`his most important feature`), добавить родинки, форму ушей, укладку.
+Пример - `scripts/anime_dnevnik/image_sherkhan.txt` (результат ещё не проверен).
+
 ## Слова, которые портят стиль
 | не писать | что выходит | писать вместо |
 |---|---|---|

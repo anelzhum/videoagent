@@ -1,6 +1,11 @@
-Image 1 = drawing style reference only: three small samples of the same anime. Take from it only the thin brown line art, flat two-tone skin and the construction of eyes, nose and shadows. Do not copy its person, red hair, beard, age or face shape. Image 2 = the person to draw. Do not trace the photo, redraw him from scratch by the drawing rules of image 1. Draw one single picture, no panels.
-2D TV anime portrait from the chest up, three-quarter view, calm determined look, mouth closed.
-Him: young Kazakh man, 19, clean-shaven, long oval face, high cheekbones, straight black eyebrows as flat shapes, narrow almond dark brown eyes with heavy upper lid line, lighter brown lower half of the iris and one small highlight, straight nose with a slightly wide tip made of one thin line and one hard side shadow, full lips as one simple line and a small shadow below. Short straight black hair with an uneven short fringe over the forehead as a few big sharp clumps with light streaks, short sides. Plain bright red goalkeeper jersey, tight red high collar of an undershirt, small black and gold diamond club crest and a small light blue flag of Kazakhstan on the chest, drawn with few folds.
-Skin: light tan base plus one reddish-brown shadow with a hard edge, nothing else. Soft glow around the silhouette.
-Background: dark navy painted texture, blurred.
-No thick black outlines, no hatching, no skin gradients, no sweat, no comic or video game look, no beard, no sponsor, no other lettering, no text. Vertical 9:16.
+Image 1 = the finished anime drawing: keep exactly its drawing style, thin dark brown lines, flat two-tone skin, pose, red goalkeeper jersey, flag, crest and dark blue background. Its face and hair are wrong, do not keep them. Image 2 = the real man: his face and hair must be recognizable at first glance. Do not trace the photo, draw his features with the simple lines of image 1. Do not take the clothes or the hand from image 2.
+Draw a new face and hair for the man in image 1:
+FACE: shorter and wider than in image 1, broad high cheekbones, full smooth cheeks, strong wide rounded jaw, not a long narrow face.
+EYES: small, narrow, Kazakh monolid eyes, no double eyelid crease, the smooth upper lid hangs low and covers the top of the iris, very dark brown, almost black iris with one tiny highlight, only a little white visible. Set wide apart. Serious look slightly from under the brows.
+EYEBROWS: thick, straight, low and close to the eyes, slightly drawn together in the middle.
+NOSE: low soft bridge, short, wide rounded tip and wide nostrils, drawn with a small shadow under the tip and a very light side shadow. No long sharp European nose.
+LIPS: his most important feature, very full and clearly drawn, both lips thick, deep notch in the middle of the upper lip, corners slightly down, muted rose-brown color in two flat tones, mouth closed.
+HAIR: dark brown, thick, volume on top, swept across the forehead to one side in one soft diagonal wave, a few loose tips on the crown, short sides. The forehead is partly open. No straight cut fringe, no row of sharp spikes over the forehead.
+DETAILS: ears slightly standing out, one small mole on the chin under the lip and one on the cheek.
+Age 19, clean-shaven, calm and determined.
+No thick black outlines, no hatching, no skin gradients, no big eyes, no thin lips, no comic or video game look, no text. Vertical 9:16.
