@@ -32,22 +32,27 @@ def sub_png(jp, tr, path):
 
 
 def end_pngs(path, td):
-    """Абзацы финального экрана: блок целиком по центру, каждый абзац - отдельная картинка."""
-    rows = [r.split("|") for r in open(path, encoding="utf-8").read().splitlines() if r.strip() and not r.startswith("#")]
-    paras = [(float(t), [x.strip() for x in txt.split(" / ")]) for t, txt in rows]
-    font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 56)
-    lh, gap = 74, 90
-    y = 860 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
-    out = []
-    for i, (t, lines) in enumerate(paras):
-        img = Image.new("RGBA", (W, H), (20, 20, 20, 0)); d = ImageDraw.Draw(img)
-        for text in lines:
-            w = d.textlength(text, font=font)
-            if w > MAXW:
-                raise SystemExit(f"не влезает ({w:.0f} px): {text}")
-            d.text(((W - w) / 2, y), text, font=font, fill=(20, 20, 20, 255)); y += lh
-        y += gap
-        img.save(f"{td}/end{i}.png"); out.append((t, f"{td}/end{i}.png"))
+    """Финальные экраны: блок по центру, каждый абзац - отдельная картинка. Возвращает (появление, начало затухания, png)."""
+    screens, cur = [], []
+    for r in open(path, encoding="utf-8").read().splitlines():
+        if r.startswith("---"):
+            screens.append((cur, float(r[3:]))); cur = []
+        elif r.strip() and not r.startswith("#"):
+            t, txt = r.split("|"); cur.append((float(t), [x.strip() for x in txt.split(" / ")]))
+    screens.append((cur, None))
+    font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 60)
+    lh, gap, out = 80, 90, []
+    for paras, off in screens:
+        y = 860 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
+        for t, lines in paras:
+            img = Image.new("RGBA", (W, H), (20, 20, 20, 0)); d = ImageDraw.Draw(img)
+            for text in lines:
+                w = d.textlength(text, font=font)
+                if w > MAXW + 40:
+                    raise SystemExit(f"не влезает ({w:.0f} px): {text}")
+                d.text(((W - w) / 2, y), text, font=font, fill=(20, 20, 20, 255)); y += lh
+            y += gap
+            png = f"{td}/end{len(out)}.png"; img.save(png); out.append((t, off, png))
     return out
 
 
@@ -112,9 +117,10 @@ def main():
             f.append(f"[{i}:v]format=rgba,fade=t=in:st=0:d=0.12:alpha=1,fade=t=out:st={e - s - .15:.2f}:d=0.15:alpha=1,setpts=PTS+{s}/TB[s{i}];[{last}][s{i}]overlay=0:0:enable='between(t,{s},{e})':eof_action=pass[v{i}]")
             last = f"v{i}"
         n = len(rows) + 1
-        for k, (t, png) in enumerate(end_pngs(a.end, td) if a.end else []):
-            inp += ["-loop", "1", "-framerate", "24", "-t", "1.5", "-i", png]
-            f.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1,setpts=PTS+{t}/TB[e{k}];[{last}][e{k}]overlay=0:0:enable='gte(t,{t})':eof_action=repeat[ve{k}]")
+        for k, (t, off, png) in enumerate(end_pngs(a.end, td) if a.end else []):
+            inp += ["-loop", "1", "-framerate", "24", "-t", f"{off + 1.6 - t if off else 1.5:.3f}", "-i", png]
+            fo = f",fade=t=out:st={off - t:.3f}:d=1.5:alpha=1" if off else ""
+            f.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1{fo},setpts=PTS+{t}/TB[e{k}];[{last}][e{k}]overlay=0:0:enable='gte(t,{t})':eof_action={'pass' if off else 'repeat'}[ve{k}]")
             last = f"ve{k}"; n += 1
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, *inp, "-i", f"{td}/a.wav", "-filter_complex", ";".join(f), "-map", f"[{last}]", "-map", f"{n}:a",
                         "-af", ln, "-ar", "48000", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", a.out], check=True)
