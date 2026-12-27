@@ -249,13 +249,25 @@ def beat_grid(path, t0):
         if max(v) > best[0]: best = (max(v), p / fps, int(np.argmax(v)) / fps)
     return best[1], best[2]
 def norm(x): return re.sub(r'[^0-9a-zа-яёәғқңөұүһі]', '', x.lower())
-def voice_words(voice, words, lang):
-    import difflib
+def hear(a):
+    """Распознать кусок голоса: (звук 16 кГц, сдвиг, язык) -> [[слово, начало, конец]]. Без initial_prompt: с ним whisper терял начало."""
     from faster_whisper import WhisperModel
+    segs, _ = WhisperModel('medium', compute_type='int8', cpu_threads=2).transcribe(a[0], language=a[2], word_timestamps=True, condition_on_previous_text=False)
+    return [[w.word, round(w.start + a[1], 3), round(w.end + a[1], 3)] for s in segs for w in s.words]
+def voice_words(voice, words, lang):
+    import difflib, hashlib
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
-    segs, _ = WhisperModel('medium', compute_type='int8').transcribe(np.frombuffer(raw, np.int16).astype(np.float32) / 32768, language=lang,
-                                                                     word_timestamps=True, initial_prompt=' '.join(words)[:800])
-    heard = [(w.word, w.start, w.end) for s in segs for w in s.words]
+    cache = Path(voice).with_suffix('.words.json'); key = hashlib.md5(raw).hexdigest() + lang
+    old = json.loads(cache.read_text()) if cache.exists() else {}
+    if old.get('key') == key: heard = old['words']
+    else:
+        x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; cut = 0
+        if len(x) > 30 * 16000:                     # длинный голос - две части, разрез в самой тихой паузе у середины
+            w = 4800; m = len(x) // 2; r = range(m - 6 * 16000, m + 6 * 16000, 800)
+            cut = min(r, key=lambda q: float((x[q:q + w] ** 2).sum())) + w // 2
+        parts = [(x[:cut], 0, lang), (x[cut:], cut / 16000, lang)] if cut else [(x, 0, lang)]
+        with ProcessPoolExecutor(2) as ex: heard = [w for p in ex.map(hear, parts) for w in p]
+        cache.write_text(json.dumps(dict(key=key, words=heard), ensure_ascii=False))
     A = [(c, i) for i, w in enumerate(words) for c in norm(w)]; B = [(c, i) for i, w in enumerate(heard) for c in norm(w[0])]; T = {}
     for b in difflib.SequenceMatcher(a=''.join(c for c, _ in A), b=''.join(c for c, _ in B), autojunk=False).get_matching_blocks():
         for j in range(b.size): T.setdefault(A[b.a + j][1], heard[B[b.b + j][1]][1])
@@ -273,6 +285,7 @@ def key_times(sc, T):
         k = next((k for k in range(j - 1, -1, -1) if norm(show[i]) and say[k] == norm(show[i])), None)
         if k is not None: out[i] = T[k]; j = k
     ks = [i for i, x in enumerate(out) if x is not None]
+    if not ks and not sc.get('text'): return [T[0]] * len(show)
     if not ks: print(f'  ⚠ слов экрана нет в голосе: «{shown(sc)}»'); return [T[0] + .12 * i for i in range(len(show))]
     first = ks[0]; out = [out[i] if out[i] is not None else (max(T[0], out[first] - .25 * (first - i)) if i < first else None) for i in range(len(out))]
     ks = [i for i, x in enumerate(out) if x is not None]
@@ -367,7 +380,8 @@ def check(plan, boxes, video):
     seen = {}
     for i, s in enumerate(plan['scenes'], 1):
         k = (s.get('photo') or s.get('clip'), round(s.get('from', 0)))
-        if k[0] and k in seen and s['mode'] != 'punch': err.append(f'повтор кадра: {k[0]} в сценах {seen[k]} и {i}')
+        jump = s['mode'] == 'punch' or (s.get('zoom', 1) >= 1.5 and seen.get(k) == i - 1)   # прыжок в крупный план того же фото - приём стиля
+        if k[0] and k in seen and not jump: err.append(f'повтор кадра: {k[0]} в сценах {seen[k]} и {i}')
         if k[0]: seen.setdefault(k, i)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(video), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])

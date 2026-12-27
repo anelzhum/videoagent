@@ -1,0 +1,312 @@
+{
+ "lang": "ru",
+ "voice": "voice.mp3",
+ "music": "calm/calm_17",
+ "music_from": 15.0,
+ "tail": 2.0,
+ "scenes": [
+  {
+   "mode": "flash",
+   "beats": 1,
+   "photos": [
+    "o_airport_orig.jpg",
+    "o_portrait_kids_orig.jpg"
+   ],
+   "sfx": [
+    [
+     "shutter",
+     0,
+     -10
+    ],
+    [
+     "shutter",
+     0.17,
+     -12
+    ],
+    [
+     "shutter",
+     0.33,
+     -14
+    ]
+   ]
+  },
+  {
+   "mode": "big",
+   "say": "Папа Роналду... так и не увидел его славы.",
+   "text": "Папа / Роналду / не увидел / его славы",
+   "photos": [
+    "o_airport_orig.jpg",
+    "o_portrait_kids_orig.jpg"
+   ],
+   "sfx": [
+    [
+     "sub",
+     0,
+     -9
+    ]
+   ]
+  },
+  {
+   "mode": "full",
+   "clip": "c_funchal.mp4",
+   "say": "Криштиану рос на острове Мадейра.",
+   "text": "Мадейра",
+   "size": 170,
+   "y": 0.4,
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "photo": "o_family_orig.jpg",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "say": "Семья жила небогато.",
+   "sfx": []
+  },
+  {
+   "mode": "card",
+   "photo": "p_night.jpg",
+   "say": "Папа работал садовником,",
+   "text": "садовником",
+   "y": 0.565,
+   "size": 120,
+   "sfx": []
+  },
+  {
+   "mode": "card",
+   "photo": "o_team_orig.jpg",
+   "label": {
+    "text": "Папа",
+    "at": [
+     150,
+     640
+    ],
+    "to": [
+     735,
+     440
+    ]
+   },
+   "say": "а ещё следил за формой в местной футбольной команде.",
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "clip": "c_sign.mp4",
+   "say": "В этой команде",
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "photo": "p_andorinha.jpg",
+   "focus": [
+    0.51,
+    0.5
+   ],
+   "say": "маленький Криштиану и начал играть.",
+   "sfx": []
+  },
+  {
+   "mode": "card",
+   "photo": "p_paper.jpg",
+   "say": "В 12 лет он уехал из дома -",
+   "text": "12 лет",
+   "size": 170,
+   "y": 0.52,
+   "sfx": [
+    [
+     "shutter",
+     0,
+     -11
+    ]
+   ]
+  },
+  {
+   "mode": "full",
+   "photo": "p_lisbon.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "say": "в Лиссабон,",
+   "text": "Лиссабон",
+   "size": 170,
+   "y": 0.4,
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "photo": "o_shoulders_orig.jpg",
+   "focus": [
+    0.55,
+    0.35
+   ],
+   "say": "в академию «Спортинга».",
+   "sfx": []
+  },
+  {
+   "mode": "line",
+   "say": "Один, без семьи.",
+   "text": "Один, / без семьи.",
+   "sfx": [
+    [
+     "key",
+     0,
+     -8
+    ]
+   ]
+  },
+  {
+   "mode": "full",
+   "photo": "o_trophy_orig.jpg",
+   "focus": [
+    0.535,
+    0.4
+   ],
+   "zoom": 1.9,
+   "say": "Первое время часто плакал.",
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "clip": "c_hood.mp4",
+   "say": "Но домой не вернулся.",
+   "sfx": []
+  },
+  {
+   "mode": "line",
+   "say": "2005 год.",
+   "text": "2005",
+   "size": 300,
+   "sfx": [
+    [
+     "sub",
+     0,
+     -9
+    ]
+   ]
+  },
+  {
+   "mode": "full",
+   "photo": "p_blue.jpg",
+   "say": "Роналду 20 лет.",
+   "text": "20 лет",
+   "size": 170,
+   "y": 0.52,
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "photo": "p_red17.jpg",
+   "say": "Он готовится к матчу за сборную...",
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "photo": "p_red17.jpg",
+   "focus": [
+    0.42,
+    0.24
+   ],
+   "zoom": 1.8,
+   "say": "и тут ему сообщают:",
+   "music": false,
+   "sfx": [
+    [
+     "swell",
+     0,
+     -10
+    ]
+   ]
+  },
+  {
+   "mode": "line",
+   "say": "папы больше нет.",
+   "text": "папы / больше нет.",
+   "music": false,
+   "sfx": [
+    [
+     "sub",
+     0,
+     -9
+    ]
+   ]
+  },
+  {
+   "mode": "full",
+   "clip": "c_pico.mp4",
+   "say": "Тренер сказал: можешь ехать домой.",
+   "sfx": []
+  },
+  {
+   "mode": "line",
+   "say": "Но Криштиану остался.",
+   "text": "Но Криштиану / остался.",
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "photo": "p_shirt.jpg",
+   "say": "И вышел на поле.",
+   "text": "вышел / на поле.",
+   "y": 0.46,
+   "sfx": [
+    [
+     "sub",
+     0,
+     -8
+    ]
+   ]
+  },
+  {
+   "mode": "white",
+   "photo": "p_trophies.jpg",
+   "say": "А потом - пять Золотых мячей.",
+   "text": "5 / Золотых мячей",
+   "cy": 0.45
+  },
+  {
+   "mode": "full",
+   "photo": "o_portrait_jr_orig.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "say": "И ни одного из них папа не увидел.",
+   "text": "папа / не увидел.",
+   "y": 0.52,
+   "sfx": []
+  },
+  {
+   "mode": "card",
+   "clip": "c_watch.mp4",
+   "width": 1000,
+   "say": "Прошли годы. Роналду показали старое видео.",
+   "text": "старое видео",
+   "y": 0.17,
+   "sfx": []
+  },
+  {
+   "mode": "card",
+   "clip": "c_dad.mp4",
+   "width": 1000,
+   "say": "На нём папа говорит, что гордится сыном.",
+   "text": "гордится / сыном.",
+   "y": 0.165,
+   "sfx": []
+  },
+  {
+   "mode": "full",
+   "clip": "c_cry.mp4",
+   "say": "И Криштиану заплакал.",
+   "sfx": []
+  },
+  {
+   "mode": "line",
+   "say": "А кому бы вы посвятили свою победу?",
+   "text": "А кому бы вы / посвятили / свою победу?",
+   "sfx": []
+  }
+ ]
+}
