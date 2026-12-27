@@ -18,7 +18,7 @@
 - Без поцелуев, счёта, соперника по имени, Лиги чемпионов. Перед публикацией лучше показать паре.
 
 ## Картинки
-1. Образец стиля `.claude/skills/anime/assets/ronaldo_anime.jpg` + 2. фото человека -> `image_sherkhan.txt`, `image_samira.txt`.
+1. Образец `stil` (рыжий, IMG_9843 владелицы, не в git) + 2. фото человека; Самире 3. готовый Шерхан -> `image_sherkhan.txt`, `image_samira.txt`.
    Фото: Шерхан - qazinform.com, статья 01.10.2025; Самира - newtimes.kz, статья 210861. Подготовленные лежат в `work/dnevnik/` (не в git).
 
 ## Видео (MuAPI 480p)

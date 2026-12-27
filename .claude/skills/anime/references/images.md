@@ -1,7 +1,11 @@
 # Промпты картинок-референсов
 
 Нужен сервис, где можно загрузить 2-3 картинки. Порядок загрузки писать прямо над промптом.
-Наш образец стиля - `assets/ronaldo_anime.jpg` (мужчина, ночь) и `assets/father_anime.jpg` (старше, борода, закат).
+
+**Образец рисовки - `stil`** (рыжий бородач: два лица и кулак, три кусочка в одной картинке). Владелица проверила: по нему
+портреты выходят лучше всего, по готовому Роналду хуже. Это чужой рисунок из Reel DhQQfzbO6W0, а репозиторий открытый, поэтому
+в git его НЕ класть. Просить у владелицы (она хранит его у себя, IMG_9843) или вырезать заново из Reel (`yt-dlp`).
+Готовых героев (`assets/ronaldo_anime.jpg`, `father_anime.jpg`) грузить третьей картинкой - чтобы второй персонаж был из того же мультфильма.
 
 ## Как устроена рисовка (это и описывать словами)
 - линии тонкие, тёмно-коричневые, не чёрные; без штриховки;
@@ -11,33 +15,23 @@
 - волосы несколькими крупными острыми прядями; борода одной массой с зубчатым краем;
 - одежда с малым числом складок; мягкое свечение вокруг силуэта; фон тёмный, живописный, размытый.
 
-## Шаблон (основной): наш герой + фото человека
-Загрузить: 1) `assets/ronaldo_anime.jpg`, 2) чёткое фото человека, лицо видно, нужная форма или одежда.
-Собран из промптов, по которым вышли Роналду и отец; в точно таком виде ещё не запускался,
-поэтому первую картинку проверить особенно внимательно и, если нужно, поправить шаблон здесь.
-Заполнить всё в {скобках}. Для женщины или ребёнка поменять описание, правила рисовки не трогать.
+## Шаблон (проверенный): образец рисовки + фото человека
+Загрузить: 1) `stil`, 2) чёткое фото человека, лучше в три четверти, в нужной одежде, без рекламы букмекеров.
+Для второго персонажа 3) уже готовый первый. Заполнить всё в {скобках}. Правила рисовки не трогать.
 
 ```
-Image 1 = a character from an anime series: match its drawing style exactly (thin brown line art, flat two-tone skin, eye, nose and shadow construction, colors, level of detail). Do not copy his face, hair or clothes. Image 2 = the person to draw. Do not trace the photo, redraw {him/her} from scratch as a new character of the same series.
-2D TV anime portrait from the chest up, three-quarter view, {calm determined look / warm gentle look, slight smile, mouth closed}.
-{Him/Her}: {age}, {face shape}, {eyebrows} as flat shapes, narrow {brown-amber} eyes with heavy upper lid line, {nose} made of one thin line and one hard side shadow, mouth as one simple line, {hair: length, color} as a few big sharp clumps, {beard as one flat mass with a jagged edge / clean-shaven}. {Clothes exactly: colors, stripes, crest, lettering}, drawn with few folds.
+Image 1 = drawing style reference only: three small samples of the same anime. Take from it only the thin brown line art, flat two-tone skin and the construction of eyes, nose and shadows. Do not copy its person, red hair, beard, age or face shape. Image 2 = the person to draw. Do not trace the photo, redraw {him/her} from scratch by the drawing rules of image 1. {Image 3 = another character from the same anime: match its line weight, colors and level of detail exactly, do not copy his face or clothes.} Draw one single picture, no panels.
+2D TV anime portrait from the chest up, three-quarter view, {calm determined look / warm gentle look, slight smile}, mouth closed.
+{Him/Her}: {who, age, face shape}, {eyebrows} as flat shapes, narrow {color} eyes with heavy upper lid line, {nose} made of one thin line and one hard side shadow, mouth as one simple line, {hair} as a few big sharp clumps with light streaks, {clean-shaven / beard as one flat mass with a jagged edge}. {Clothes: colors, crest}, drawn with few folds.
 Skin: {light tan} base plus one reddish-brown shadow with a hard edge, nothing else. Soft {golden} glow around the silhouette.
-Background: {dark navy / dark amber sunset}, painted, blurred.
-No thick black outlines, no hatching, no skin gradients, no deep wrinkles, no sweat, no comic or video game look, no text. Vertical 9:16.
+Background: {dark navy / dark amber sunset}, painted texture, blurred.
+No thick black outlines, no hatching, no skin gradients, no sweat, no comic or video game look, {no beard,} no text. Vertical 9:16.
 ```
 
-## Пример, по которому получился Роналду
-Образец 1 - вырезка лица из чужого аниме-ролика (`style reference only`), образец 2 - фото в форме.
-Теперь чужая вырезка не нужна: её заменяет наш герой в шаблоне выше.
-
-```
-Image 1 = drawing style reference only: thin brown line art, flat two-tone skin, nose, eye and shadow construction. Do not copy its person, red hair or beard. Image 2 = the man to draw. Do not trace the photo, redraw him from scratch by the drawing rules of image 1.
-2D TV anime portrait from the chest up, three-quarter view, calm determined look.
-Him: clean-shaven, strong square jaw, slightly long face, thick straight black eyebrows as flat shapes, narrow brown-amber eyes with heavy upper lid line, long straight nose made of one thin line and one hard side shadow, mouth as one simple line, short black hair as a few big sharp clumps with light streaks, faded sides. Yellow Al-Nassr jersey with blue stripes, crest, KAFD, drawn with few folds.
-Skin: light tan base plus one reddish-brown shadow with a hard edge, nothing else. Soft glow around the silhouette.
-Background: dark navy painted texture, blurred.
-No black thick outlines, no hatching, no skin gradients, no sweat, no comic or video game look, no text. Vertical 9:16.
-```
+- Мужчине без бороды и женщине обязательно писать `no beard`, женщине ещё `no masculine features`, `small short nose`:
+  иначе образец может передать своё лицо.
+- Тёмные глаза: `dark brown eyes, lighter brown lower half of the iris and one small highlight`, чтобы взгляд был живой.
+- Примеры: `scripts/anime_dnevnik/image_sherkhan.txt`, `image_samira.txt`; Роналду и отец - по той же формуле.
 
 ## Слова, которые портят стиль
 | не писать | что выходит | писать вместо |
