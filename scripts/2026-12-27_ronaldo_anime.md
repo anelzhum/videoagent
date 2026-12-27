@@ -231,3 +231,41 @@ MUSIC: original score. 0-2.5s dark drone; 2.5-5s silence, one piano note; 5-13s 
 SOUND: rain, heartbeat, moth wings, waves, deep kick boom, crowd.
 AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.
 ```
+
+## ВИДЕО В ДВУХ ЧАСТЯХ по 15 с - рекомендовано (v5 на 20 с слишком плотный)
+Часть 1 - картинки `ronaldo_anime.jpg` + `father_anime.jpg`:
+
+```
+Create one 15-second vertical 9:16 video: high-budget Japanese 2D TV anime, fluid hand-drawn animation.
+Image 1 = SON, 41, footballer. Image 2 = FATHER, about fifty, grey beard. Use images only for character design and drawing style: same faces, hair, clothes, logos, thin brown line art, flat two-tone cel shading in every shot. Ignore their plain backgrounds and even light.
+COLOR RULE: the world is almost black, deep navy-teal, hand-painted. SON always has a thin glowing GOLD rim light. SHADOW is a giant of black ink with VIOLET burning edges and two white eyes. FATHER brings warm white-gold light. No other bright colors.
+Exactly 5 shots, hard cuts, calm rhythm:
+1) 0-3s. Extreme wide shot: colossal dark stadium in rain, SON tiny in the center, on one knee, fist on the grass. SHADOW, tall as the stands, leans over him. Slow push-in. SHADOW, mocking: 「もう終わりだ」
+2) 3-6s. Macro of SON's face. Raindrops freeze in mid-air, all sound dies, a glowing white moth lands on his nose, fast push into his brown eye, a golden sunset opens in the iris. FATHER off-screen, softly: 「クリス」
+3) 6-9s. The darkness opens like a huge door: a golden beam with visible rays crosses the pitch, FATHER is a silhouette inside it, behind him sunset over the ocean. He steps closer, smiles and reaches out his hand. SON off-screen: 「父さん…？」
+4) 9-12s. Close-up of SON, camera almost still, wind in his hair, trembling lips, one falling tear, golden light on half of his face. SON, voice breaking: 「何ひとつ、見せられなかった」
+5) 12-15s. FATHER's hand lands on SON's shoulder, a soft golden ring of light spreads from the touch. Camera rises to FATHER's face, backlit, kind eyes. FATHER: 「全部、見てたよ。行け」
+VOICES: native Japanese anime actors, lip sync, each line once, exactly as written. SON: mature male. FATHER: deep, gentle. SHADOW: low, distorted.
+MUSIC: original score. 0-3s dark drone; 3-6s silence, one piano note; 6-15s tender piano and strings, quiet, under the voices.
+SOUND: rain, heartbeat, moth wings, ocean waves.
+AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.
+```
+
+Часть 2 - только `ronaldo_anime.jpg`:
+
+```
+Create one 15-second vertical 9:16 video: high-budget Japanese 2D TV anime, fluid hand-drawn sakuga action animation.
+Image 1 = SON, 41, footballer. Use the image only for character design and drawing style: same face, hair, clothes, logos, thin brown line art, flat two-tone cel shading in every shot. Ignore its plain background and even light. He wears blue shorts, yellow socks, football boots.
+COLOR RULE: the world is almost black, deep navy-teal, hand-painted. SON always has a thin glowing GOLD rim light. SHADOW is a giant of black ink with VIOLET burning edges and two white eyes. No other bright colors.
+Exactly 6 shots, hard cuts:
+1) 0-3s. Dark stadium in rain, low angle. SON rises from one knee, head up, gold rim blazing. Behind him SHADOW, tall as the stands, lunges with a giant hand; he does not look back. SON, calm: 「まだだ」
+2) 3-5.5s. Side view at ground level: he runs up to the ball, wet grass flying, leg swings in slow motion with smear frames.
+3) 5.5-7s. Macro: the boot touches the ball, total silence, the ball bends. Then impact flashes, a few frames each: gold line drawing on black; black ink drawing on white; gold ring with sparks; full white.
+4) 7-9s. Extreme wide, still and silent: one thin white line of light crosses the whole stadium through SHADOW. Nothing moves.
+5) 9-11.5s. SHADOW splits in two and bursts into black ink, the ball tears into the net, golden light floods the stands, the crowd roars, screen shake.
+6) 11.5-15s. Quiet. High wide shot slowly rising: rain stops, light falls through the clouds on SON, he points to the sky, a glowing white moth rises from his finger. SON whispers: 「見てたか、父さん」 Slow fade to white.
+VOICE: native Japanese anime actor, mature male, lip sync, each line once, exactly as written.
+MUSIC: original score. 0-5.5s taiko drums and brass rising; 5.5-9s silence; 9-11.5s loudest: full orchestra and choir; 11.5-15s solo piano.
+SOUND: rain, heartbeat, deep kick boom, ink burst, net, crowd.
+AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, two balls, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.
+```
