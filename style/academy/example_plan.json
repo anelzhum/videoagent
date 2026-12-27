@@ -1,0 +1,133 @@
+{
+ "lang": "ru",
+ "music": "calm/calm_02",
+ "music_from": 15.0,
+ "tail": 1.5,
+ "scenes": [
+  {
+   "mode": "flash",
+   "beats": 1,
+   "photos": [
+    "o_shoulders_orig.jpg",
+    "o_portrait_kids_orig.jpg"
+   ]
+  },
+  {
+   "mode": "big",
+   "beats": 5,
+   "text": "Папа / Роналду / не увидел / его славы",
+   "photos": [
+    "o_shoulders_orig.jpg",
+    "o_portrait_kids_orig.jpg"
+   ]
+  },
+  {
+   "mode": "full",
+   "beats": 5,
+   "photo": "o_family_orig.jpg",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "text": "Криштиану рос / на острове / Мадейра.",
+   "y": 0.46
+  },
+  {
+   "mode": "card",
+   "beats": 5,
+   "photo": "o_team_orig.jpg",
+   "label": {
+    "text": "Папа",
+    "at": [
+     150,
+     640
+    ],
+    "to": [
+     735,
+     440
+    ]
+   },
+   "text": "работал в его / первой команде.",
+   "y": 0.53
+  },
+  {
+   "mode": "card",
+   "beats": 4,
+   "photo": "o_trophy_orig.jpg",
+   "text": "Видел, как / сын выигрывает",
+   "y": 0.17,
+   "sfx": [
+    [
+     "shutter",
+     0,
+     -9
+    ],
+    [
+     "riser",
+     0,
+     -7
+    ]
+   ]
+  },
+  {
+   "mode": "punch",
+   "beats": 3,
+   "photo": "o_trophy_orig.jpg",
+   "focus": [
+    0.535,
+    0.44
+   ],
+   "zoom": 3.0,
+   "text": "кубок.",
+   "y": 0.5,
+   "music": false
+  },
+  {
+   "mode": "line",
+   "beats": 5,
+   "text": "В 2005 году / папы не стало.",
+   "music": false
+  },
+  {
+   "mode": "wipe",
+   "beats": 5,
+   "photo": "o_airport_orig.jpg",
+   "text": "Роналду было / 20 лет.",
+   "y": 0.5
+  },
+  {
+   "mode": "load",
+   "beats": 3,
+   "photo": "o_night_orig.jpg",
+   "photo2": "o_portrait_kids_orig.jpg",
+   "count": [
+    2005,
+    2017
+   ]
+  },
+  {
+   "mode": "big",
+   "beats": 4,
+   "stack": true,
+   "text": "5 / Золотых / мячей",
+   "photos": [
+    "o_shoulders_orig.jpg",
+    "o_portrait_kids_orig.jpg"
+   ]
+  },
+  {
+   "mode": "white",
+   "beats": 5,
+   "photo": "o_portrait_jr_orig.jpg",
+   "text": "Портрет папы / у него дома.",
+   "cy": 0.57,
+   "width": 860
+  },
+  {
+   "mode": "line",
+   "beats": 4,
+   "fade": true,
+   "text": "Кому бы вы / посвятили / свою победу?"
+  }
+ ]
+}
