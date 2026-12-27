@@ -43,7 +43,7 @@ def end_pngs(path, td):
     font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 60)
     lh, gap, out = 80, 90, []
     for paras, off in screens:
-        y = 860 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
+        y = 830 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
         for t, lines in paras:
             img = Image.new("RGBA", (W, H), (20, 20, 20, 0)); d = ImageDraw.Draw(img)
             for text in lines:
