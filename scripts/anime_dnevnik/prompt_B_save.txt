@@ -1,0 +1,23 @@
+Create a 12-second vertical 9:16 climax scene of a hand-drawn Japanese 2D sports anime film.
+@Image1 = HEROINE, 21, gymnast. @Image2 = KEEPER, 19, football goalkeeper. Use them only for character design: same faces, hair, clothes. KEEPER wears the pink jersey with the Kazakh ornament from @Image2, pink shorts, white gloves, number 82 on the back. @Image3 = night stadium light and colors of the same film. Do not copy its person or composition.
+
+ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8 drawings per second, animated on threes. A clear drawn pose is held still, then snaps to the next drawing. While a character talks only the mouth, eyelids, hair tips and ribbon move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
+
+LOOK. Huge night stadium, almost black deep navy, strong white floodlight from behind, half of the face in deep flat shadow, thin clean light line on the edge of the figure. His pink jersey is the only bright color. No glowing halo around the body, no light ribbons, no lens flares.
+
+ACTION RULE. The action is a fast montage of powerful drawn key poses, inserts and impact frames, like the best shonen anime: extreme angles, strong perspective, background replaced by black and white speed lines at the peak.
+
+STORY. The substitute goalkeeper is called onto the pitch of the stadium from her diary. He makes one impossible save. In the stands she sees her dream come true.
+
+Exactly 6 shots, hard cuts:
+1) 0-2.5s. Dark tunnel, low angle from behind: KEEPER stands still before the blinding light of the pitch, number 82 on his back, pulls on a glove, the white ribbon tied around its strap. A coach off-screen calls: 「シェルハン、出番だ」
+2) 2.5-4s. Extreme wide from high above the goal: KEEPER is tiny between the posts, one striker in a plain white kit far away behind the ball. Only these two people are on the pitch.
+3) 4-5s. Extreme close-up of KEEPER's eyes under wet hair, they sharpen. All sound disappears, one heartbeat.
+4) 5-7.5s. Drawn key poses cut together: the striker's boot hits the ball; KEEPER explodes sideways, body stretched across the whole frame in strong perspective, glove toward the camera; background becomes black and white speed lines; macro of the fingertips touching the ball, the ball bends; impact frames, a few drawings each: white line drawing on black, black ink drawing on white, full white.
+5) 7.5-9s. From behind the net: the ball flies over the crossbar, KEEPER lands on the grass, the dark stands behind turn into a sea of small lights. The crowd roars.
+6) 9-12s. In the stands, close-up: HEROINE, hair loose without the ribbon, white coat, hugs the closed diary to her chest, wet eyes, happy smile, a single tear. People around her are only dark blurred shapes. She whispers: 「ほら、書いた通り」
+
+VOICES: native Japanese anime actors, each line once, exactly as written. HEROINE has exactly the voice of @Audio1. The coach: rough adult male voice.
+MUSIC: 0-4s low strings rising; 4-6s silence; 6-9s the loudest moment, full orchestra and drums; 9-12s quiet tender piano. Voices always louder than music.
+SOUND: glove strap, heartbeat, kick, deep impact, crowd roar.
+AVOID: subtitles, readable text, sponsor lettering, watermarks, tournament logos, score board, two balls, other players, glitter, floating sparkles, energy aura, smooth live-action motion, rotoscope, motion blur, 3D, photorealism, changing face, extra limbs, extra fingers, big round eyes, thick outlines, hatching on skin, skin gradients, comic or video game look.
