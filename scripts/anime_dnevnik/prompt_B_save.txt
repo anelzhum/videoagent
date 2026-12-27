@@ -3,7 +3,7 @@ Create a 12-second vertical 9:16 climax scene of a hand-drawn Japanese 2D sports
 
 STYLE. One modern Japanese TV romance anime, exactly the drawing style of @Image1 and @Image2 in every shot: very thin clean dark lines, completely flat colors, one flat shadow tone with a hard edge, large clean areas of skin, simple tiny noses, a few short thin blush strokes on her cheeks, a thin white light line on the edge of hair and shoulders, simple painted backgrounds. Clear strong emotions in the eyes and mouth. Do not copy the poses and backgrounds of the pictures.
 
-ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8-12 drawings per second, animated on twos and threes. A clear drawn pose is held still, then snaps to the next drawing. While a character talks only the mouth, eyelids, hair tips and ribbon move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
+ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8-12 drawings per second, animated on twos and threes. A clear drawn pose is held still, then snaps to the next drawing. While a character talks only the mouth, eyelids, hair tips move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
 
 LOOK. Huge night stadium, almost black deep navy, strong white floodlight from behind, half of the face in flat shadow. His red jersey is the only bright color. No glowing halo around the body, no light ribbons, no lens flares.
 
@@ -12,12 +12,12 @@ ACTION RULE. The action is a fast montage of powerful drawn key poses, inserts a
 STORY. The substitute goalkeeper is called onto the pitch of the stadium from her diary. He makes one impossible save. In the stands she sees her dream come true.
 
 Exactly 6 shots, hard cuts:
-1) 0-2.3s. Dark tunnel, low angle from behind: KEEPER stands still before the blinding light of the pitch, number 82 on his back, pulls on a glove, the white ribbon tied around its strap. A coach off-screen calls: 「シェルハン、出番だ」
+1) 0-2.3s. Dark tunnel, low angle from behind: KEEPER stands still before the blinding light of the pitch, number 82 on his back, slowly pulls the strap of his glove tight. A coach off-screen calls: 「シェルハン、出番だ」
 2) 2.3-3.5s. Extreme wide from high above the goal: KEEPER is tiny between the posts, one striker in a plain white kit far away behind the ball. Only these two people are on the pitch.
 3) 3.5-4.4s. Extreme close-up of KEEPER's eyes under wet hair, they sharpen. All sound disappears, one heartbeat.
 4) 4.4-6.9s. Drawn key poses cut together: the striker's boot hits the ball; KEEPER explodes sideways, body stretched across the whole frame in strong perspective, glove toward the camera; background becomes black and white speed lines; macro of the fingertips touching the ball, the ball bends; impact frames, a few drawings each: white line drawing on black, black ink drawing on white, full white.
 5) 6.9-8.2s. From behind the net: the ball flies over the crossbar, KEEPER lands on the grass, the dark stands behind turn into a sea of small lights. The crowd roars.
-6) 8.2-12s. In the stands, close-up: HEROINE, very long loose dark brown hair, open white coat, the white ribbon on her wrist, hugs the closed diary to her chest, wet shining eyes, a single tear. People around her are only dark blurred shapes. She calls out to him through tears and laughter: 「ずっと分かってた。あなたなら、できるって」
+6) 8.2-12s. In the stands, close-up: HEROINE, very long loose dark brown hair, open white coat, hugs the closed diary to her chest, wet shining eyes, a single tear. People around her are only dark blurred shapes. She calls out to him through tears and laughter: 「ずっと分かってた。あなたなら、できるって」
 
 VOICES: native Japanese anime actors, each line once, exactly as written. HEROINE has exactly the voice of @Audio1. The coach: rough adult male voice.
 MUSIC: 0-3.5s low strings rising; 3.5-5.5s silence; 5.5-8.2s the loudest moment, full orchestra and drums; 8.2-12s quiet tender piano. Voices always louder than music.
