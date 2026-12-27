@@ -137,3 +137,7 @@ MUSIC: original anime score. 0-2s dark low drone; 2-5s near silence, one piano n
 SOUND: rain, heartbeat, moth wings, waves, deep kick boom, net, crowd roar.
 AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, 3D look, photorealism, static frames.
 ```
+
+Новый кадр Роналду: `scripts/anime_ronaldo/ronaldo_scene.jpg` (на колене, контровой свет) - эталон рисовки и первый
+кадр видео. Урок: просьба «оставь позу и форму» ничего не меняет; для другого стиля просить НОВЫЙ кадр, портрет - только
+для лица. Дальше: отец в такой же рисовке.
