@@ -1,9 +1,9 @@
 Create a 12-second vertical 9:16 climax scene of a hand-drawn Japanese 2D sports anime film.
-@Image1 = HEROINE, 21, gymnast. @Image2 = KEEPER, 19, football goalkeeper. Use them only for character design: same faces, hair, clothes. KEEPER wears the pink jersey with the Kazakh ornament from @Image2, pink shorts, white gloves, number 82 on the back. @Image3 = night stadium light and colors of the same film. Do not copy its person or composition.
+@Image1 = HEROINE, 21, gymnast. @Image2 = KEEPER, 19, football goalkeeper. Use them only for character design: same faces, hair, clothes. KEEPER wears the plain red jersey from @Image2 with long red sleeves, red shorts and socks, white and light blue gloves, white number 82 on the back. @Image3 = night stadium light and colors of the same film. Do not copy its person or composition.
 
 ANIMATION. Real Japanese TV anime, LIMITED ANIMATION: about 8 drawings per second, animated on threes. A clear drawn pose is held still, then snaps to the next drawing. While a character talks only the mouth, eyelids, hair tips and ribbon move, the body is a held drawing. The camera does the work: slow pans and push-ins over the painted artwork, parallax layers. Never the continuous smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
 
-LOOK. Huge night stadium, almost black deep navy, strong white floodlight from behind, half of the face in deep flat shadow, thin clean light line on the edge of the figure. His pink jersey is the only bright color. No glowing halo around the body, no light ribbons, no lens flares.
+LOOK. Huge night stadium, almost black deep navy, strong white floodlight from behind, half of the face in deep flat shadow, thin clean light line on the edge of the figure. His red jersey is the only bright color. No glowing halo around the body, no light ribbons, no lens flares.
 
 ACTION RULE. The action is a fast montage of powerful drawn key poses, inserts and impact frames, like the best shonen anime: extreme angles, strong perspective, background replaced by black and white speed lines at the peak.
 
