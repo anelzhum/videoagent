@@ -52,3 +52,19 @@
 7 (ronaldo): Same anime style and character. View from above: he stands on the grass, index finger pointing to the sky, looking up, a small white moth flying away upward. Rain stopping. Vertical 9:16.
 
 Счётчик 999 -> 1000 добавить при сборке, не в картинке.
+
+## Промпты видео (2 части; картинка 1 - ronaldo.jpg, картинка 2 - father.jpg)
+
+Общее начало (в каждой части):
+2D Japanese sports anime, cel shading, clean line art, vertical 9:16. Two characters only. SON = reference image 1: short dark hair, yellow jersey with blue trim, same logos, blue shorts. FATHER = reference image 2: curly grey-black hair, goatee, plaid shirt, gold chain. Keep both faces, clothes and art style identical in every shot. No subtitles, no on-screen text, no background music, only voices and sound effects. Present = blue rainy night stadium. Memory = golden sunset over the ocean in Madeira.
+
+Часть 1 (9 с):
+0-2s: low angle, SON's legs stop, raindrops freeze in the air, heavy breathing. SON thinks: 「もう…脚が動かない」
+2-4s: extreme close-up, a small white moth lands on his nose, sunset reflects in his eye, all sound disappears. FATHER off-screen: 「止まるのか、クリス」
+4-6s: SON raises his eyes, the stadium dissolves into golden sunset, FATHER stands there smiling. SON: 「父さん…？」
+6-9s: close-up of SON, trembling lips, one tear. SON: 「父さんは見られなかった…僕が成し遂げたことを、何ひとつ」
+
+Часть 2 (8 с):
+0-3s: FATHER puts his hand on SON's shoulder; in FATHER's eyes small golden cups and goals reflect. FATHER: 「全部見ていたよ。行け！」
+3-6s: back to the rainy stadium, camera orbits SON, blue and gold aura, powerful kick, the ball hits the net, crowd roars.
+6-8s: view from above, SON points to the sky, the white moth flies away. SON whispers: 「父さんに」
