@@ -89,3 +89,22 @@ SHOTS:
 18.5-20s: top-down shot rising, SON points to the sky, the moth flies up into golden light. SON (whisper): 「父さんに」
 AVOID: subtitles, text, numbers, watermarks, tournament logos, extra main characters, distorted faces or hands, 3D look, photorealism, flat cheap animation. No music, only voices and sound effects.
 ```
+
+## Рабочий промпт (8 планов, 20 с, с музыкой и японской озвучкой) - использовать этот
+
+```
+Create one 20-second vertical 9:16 video in premium cinematic sports anime style, theatrical film quality. Image 1 = SON. Image 2 = FATHER. Only these two characters. Keep their faces, hair, clothes and line art identical in every shot.
+STYLE: sharp detailed line art, rich cel shading, dramatic rim light, expressive glowing eyes, fluid animation, speed lines, fast clean cuts.
+Exactly 8 shots, in this order:
+1) 0-3s. Rainy night stadium. Low angle: SON stops running, bends over, hands on knees, breathing hard. SON's inner voice: 「もう…脚が動かない」
+2) 3-5.5s. Extreme close-up: a glowing white moth lands on his nose, rain freezes in the air, a golden sunset appears in his brown eye. FATHER off-screen: 「止まるのか、クリス」
+3) 5.5-8s. The stadium dissolves into light: golden sunset over the Madeira ocean. FATHER, backlit, turns and smiles. SON, surprised: 「父さん…？」
+4) 8-13s. Slow push-in on SON's face: trembling lips, one tear. SON: 「父さんは見られなかった…僕が成し遂げたことを、何ひとつ」
+5) 13-15.5s. FATHER puts his hand on SON's shoulder, looks into his eyes. FATHER: 「全部見ていたよ。行け！」
+6) 15.5-17s. Back to the rainy stadium: SON's eyes ignite, blue and gold aura erupts.
+7) 17-18.5s. Low-angle powerful kick, lightning around the ball, the ball tears into the net, crowd roars.
+8) 18.5-20s. Top-down view: SON points to the sky, the white moth flies up. SON whispers: 「父さんに」
+VOICES: native Japanese anime voice acting, natural and emotional. SON: mature male voice, tired, then breaking, then determined. FATHER: deep, warm, calm male voice. Say each line once, exactly as written, with lip sync.
+MUSIC: original emotional anime soundtrack. 0-8s soft sparse piano; 8-15s piano with gentle strings; 15.5-18.5s epic orchestra and drums, peak on the kick; 18.5-20s quiet piano. Music stays under the voices. Sound effects: rain, breathing, heartbeat, kick impact, crowd.
+AVOID: subtitles, on-screen text, numbers, watermarks, tournament logos, extra main characters, distorted faces or hands, 3D, photorealism.
+```
