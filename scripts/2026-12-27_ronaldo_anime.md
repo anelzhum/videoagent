@@ -176,3 +176,27 @@ AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, e
 
 Роналду в верной рисовке: `scripts/anime_ronaldo/ronaldo_anime.jpg` (образец + фото, промпт «redraw from scratch»).
 Теперь это эталон стиля. Дальше: отец в той же рисовке, потом промпт видео с этими двумя картинками.
+
+## ПРОМПТ ВИДЕО v4 (финальный) - использовать этот
+Картинки: 1 `ronaldo_anime.jpg`, 2 `father_anime.jpg` (седина добавлена). v3 и старые кадры не использовать.
+
+```
+Create one 20-second vertical 9:16 video: high-budget Japanese 2D TV anime, fluid hand-drawn sakuga animation.
+Image 1 = SON, 41, footballer. Image 2 = FATHER, about fifty, grey beard. Use the images only for character design and drawing style: keep faces, hair, clothes, logos, thin brown line art and flat two-tone cel shading identical in every shot. Ignore their plain backgrounds and even light: light every shot dramatically, as described.
+SHADOW = a huge silhouette of black ink and rain, no face, only two white eyes.
+NIGHT = dark rainy stadium, cold navy and teal, one floodlight behind, characters in shadow with a glowing rim light. MEMORY = golden sunset over the Madeira ocean, painted amber sky, soft bloom, floating embers. INK = black-and-white manga frame, rough brush strokes, radial speed lines, one gold accent. Backgrounds are hand-painted.
+Exactly 9 shots, hard cuts:
+1) 0-2s NIGHT. Low angle, slow push-in: SON on one knee on wet grass, fist on the ground, head down, breathing hard. SHADOW rises behind him and towers over him. SHADOW, slow and mocking: 「もう終わりだ」
+2) 2-5s NIGHT. Macro. Raindrops freeze in mid-air, a glowing white moth lands on his nose, push into his brown eye, a golden sunset opens inside the iris. FATHER off-screen, softly: 「クリス」
+3) 5-7.5s MEMORY. Rain turns into golden embers. FATHER stands against the low sun, turns to the camera, smiles warmly and reaches out his hand. SON: 「父さん…？」
+4) 7.5-10.5s MEMORY. Close-up of SON in golden light, very slow push-in, lips tremble, one tear falls. SON, voice breaking: 「何ひとつ、見せられなかった」
+5) 10.5-13s MEMORY. FATHER's hand lands on SON's shoulder, then close-up of FATHER's eyes, tiny golden cups and goals reflected. FATHER, warm: 「全部、見てたよ。行け」
+6) 13-14.5s NIGHT. Smash cut, tilted low angle, fast orbit. SON stands up, eyes ignite, gold aura erupts, SHADOW recoils. SON, calm: 「まだだ」
+7) 14.5-16.5s NIGHT into INK. Ground-level side view, slow-motion swing of the leg, half a second of total silence, the boot hits the ball: INK impact frame, SHADOW shatters.
+8) 16.5-18s NIGHT. Camera flies behind the ball with a golden trail, it tears into the net, crowd explodes, screen shake.
+9) 18-20s NIGHT turning gold. High top-down crane up. Rain stops, light breaks through the clouds. SON points to the sky, the moth flies up from his finger. SON whispers: 「見てたか、父さん」 Fade to white.
+VOICES: native Japanese anime actors, lip sync, each line said once, exactly as written. SON: mature male. FATHER: deep, gentle. SHADOW: low, distorted.
+MUSIC: original anime score. 0-2s dark drone; 2-5s near silence, one piano note; 5-13s tender piano and strings; 13-16s taiko and brass rising; silence just before the kick; 16-18s full orchestra and choir; 18-20s solo piano. Voices always louder than music.
+SOUND: rain, heartbeat, moth wings, waves, deep kick boom, net, crowd roar.
+AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, thick black outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism, static frames.
+```
