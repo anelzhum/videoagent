@@ -1,0 +1,11 @@
+Redraw the man from image 1 as the hero of a modern Japanese TV romance anime. Image 1 = photo of the real man, it is the base: keep his head turn, face width, shape of the cheeks and jaw, eyes, eyebrows, lips, ears and hairstyle. He must be recognizable at first glance. Do not take his clothes or the hand on his shoulder. Image 2 = drawing style sample only, three small samples of one TV anime. Match how it is drawn: very thin clean dark lines, completely flat colors, one flat shadow tone with a hard edge, a tiny simple nose, bright warm light with a thin light rim around the hair. Do not copy its people: no headband, no kimono, no long face, no red or blue eyes. Draw one single picture, no panels.
+FACE: young Kazakh man, 19, short and wide, broad high cheekbones, full smooth cheeks, strong wide rounded jaw, clean-shaven, strong neck.
+EYES: narrow monolid eyes, no double eyelid crease, the upper lid hangs low, very dark brown iris with one small highlight, set wide apart, serious look slightly from under the brows. Not big, no long lashes.
+EYEBROWS: thick, straight, low and close to the eyes, slightly drawn together.
+NOSE: short, wide rounded tip, two short lines and one small flat shadow.
+LIPS: very full and clearly drawn, unlike image 2: both lips thick, deep notch in the middle of the upper lip, corners slightly down, muted rose-brown flat color, mouth closed.
+HAIR: dark brown with a few thin strand lines, thick, volume on top, swept across the forehead to one side in one soft diagonal wave, a few loose tips on the crown, short sides, forehead partly open.
+DETAILS: ears slightly standing out, one small mole on the chin under the lip and one on the cheek.
+CLOTHES: plain red long-sleeved goalkeeper jersey with a round red collar, no sponsor, no letters, no numbers, no logos.
+BACKGROUND: simple dark blue evening with blurred stadium lights, painted.
+Portrait from the chest up, whole head inside the frame. No skin gradients, no realistic skin, no 3D, no makeup, no blush, no thick outlines, no text, no watermark. Vertical 9:16.
