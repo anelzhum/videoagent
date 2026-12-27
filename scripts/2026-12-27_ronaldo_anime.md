@@ -1,0 +1,31 @@
+# Аниме-ролик «Мотылёк» (Роналду и отец), 9:16, ~17 с
+
+Заголовок: «Папа не увидел ни одного его Золотого мяча». В описании: «фанатская история».
+Стиль: 2D спортивное аниме. Настоящее - синяя ночь, дождь; папа - золотой закат на Мадейре.
+Роналду - взрослый, жёлтая форма с синими шортами, номер 7, без гербов и спонсоров.
+Отец - ~50 лет, тёмные волосы с сединой, бородка, клетчатая рубашка.
+Образец стиля: https://vt.tiktok.com/ZStRv64Ys/
+
+| кадр | что видно | кто | японский | по-русски |
+|---|---|---|---|---|
+| 1 | снизу: ноги останавливаются, капли зависают; лицо, тяжёлое дыхание | Роналду (мысленно) | もう…脚が動かない | Всё... ноги не идут |
+| 2 | макро: мотылёк садится на нос, в зрачке закат, звук пропадает | папа (за кадром) | 止まるのか、クリス | Останавливаешься, Криш? |
+| 3 | взрослый Роналду поднимает глаза, стадион растворяется в закат, папа улыбается | Роналду | 父さん…？ | Папа?.. |
+| 4 | крупно: дрожащие губы, слеза | Роналду | 父さんは見られなかった…僕が成し遂げたことを、何ひとつ | Ты не увидел... ничего из того, чего я добился |
+| 5 | рука отца на плече; в глазах отца кубки и голы | папа | 全部見ていたよ。行け！ | Я видел всё. Бей! |
+| 6 | облёт, синяя и золотая аура, удар, счётчик 999 → 1000 | - | - | рёв трибун |
+| 7 | сверху: палец в небо, мотылёк улетает | Роналду (шёпотом) | 父さんに | Это тебе, папа |
+
+Музыка: тихое пианино, на ударе оркестр, в конце пианино.
+
+## Портреты (фото -> аниме, mcp-tools/FLUX.1-Kontext-Dev)
+Роналду, фото: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/960px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg
+Отец, фото (Record): https://cdn.record.pt/images/2007-12/img_1200x721uu2007-12-11-15-50-42-58491.jpg
+
+Роналду: Redraw this man as a 2D sports anime character, cel shading, sharp clean lines, expressive eyes. Keep his face shape, eyebrows and hairstyle. Plain bright yellow football jersey with dark blue trim and a dark blue number 7, dark blue shorts, no logos, no badge, no sponsor, no text, no armband. Night stadium, rain, floodlights. Vertical 9:16.
+
+Отец: Redraw this man as a 2D anime character, cel shading, sharp clean lines. Keep his face, short greying dark hair, grey goatee and plaid shirt. Remove the blue jersey, all logos and text. Waist-up, gentle warm smile, golden sunset over the ocean in Madeira. Vertical 9:16.
+
+## Состояние (2026-12-27)
+Сюжет одобрен. Картинок ещё нет: в Hugging Face был отключён запуск Spaces (gradio=none), на vidIQ 4 кредита.
+Дальше: портреты -> одобрение -> кадры -> сборка (бесплатно: кадры с движением камеры) и японские голоса.
