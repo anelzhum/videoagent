@@ -1,7 +1,7 @@
 {
  "lang": "ru",
- "music": "calm/calm_02",
- "music_from": 15.0,
+ "music": "calm/calm_13",
+ "music_from": 5.0,
  "tail": 1.5,
  "scenes": [
   {
@@ -10,6 +10,23 @@
    "photos": [
     "o_shoulders_orig.jpg",
     "o_portrait_kids_orig.jpg"
+   ],
+   "sfx": [
+    [
+     "shutter",
+     0,
+     -10
+    ],
+    [
+     "shutter",
+     0.17,
+     -12
+    ],
+    [
+     "shutter",
+     0.33,
+     -14
+    ]
    ]
   },
   {
@@ -19,6 +36,13 @@
    "photos": [
     "o_shoulders_orig.jpg",
     "o_portrait_kids_orig.jpg"
+   ],
+   "sfx": [
+    [
+     "sub",
+     0,
+     -9
+    ]
    ]
   },
   {
@@ -60,12 +84,12 @@
     [
      "shutter",
      0,
-     -9
+     -11
     ],
     [
-     "riser",
+     "swell",
      0,
-     -7
+     -8
     ]
    ]
   },
@@ -80,7 +104,14 @@
    "zoom": 3.0,
    "text": "кубок.",
    "y": 0.5,
-   "music": false
+   "music": false,
+   "sfx": [
+    [
+     "sub",
+     0,
+     -8
+    ]
+   ]
   },
   {
    "mode": "line",
@@ -93,7 +124,14 @@
    "beats": 5,
    "photo": "o_airport_orig.jpg",
    "text": "Роналду было / 20 лет.",
-   "y": 0.5
+   "y": 0.5,
+   "sfx": [
+    [
+     "slide",
+     0,
+     -3
+    ]
+   ]
   },
   {
    "mode": "load",
@@ -103,6 +141,14 @@
    "count": [
     2005,
     2017
+   ],
+   "text": "Прошло 12 лет.",
+   "sfx": [
+    [
+     "swell",
+     0,
+     -10
+    ]
    ]
   },
   {
@@ -113,13 +159,20 @@
    "photos": [
     "o_shoulders_orig.jpg",
     "o_portrait_kids_orig.jpg"
+   ],
+   "sfx": [
+    [
+     "sub",
+     0,
+     -8
+    ]
    ]
   },
   {
    "mode": "white",
    "beats": 5,
    "photo": "o_portrait_jr_orig.jpg",
-   "text": "Портрет папы / у него дома.",
+   "text": "А портрет папы / у него дома.",
    "cy": 0.57,
    "width": 860
   },
