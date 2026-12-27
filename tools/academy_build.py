@@ -15,6 +15,10 @@ mode: flash  - вспышка из 3-4 картинок по 2-3 кадра (pho
       load   - полоса загрузки: сквозь неё видно следующий кадр ("photo2"), "count": [от, до]
       white  - белый экран, чёрный текст, фото въезжает справа
 "say": полный текст голоса в сцене, "text" тогда - только опорные слова на экране (можно без "text").
+Весь голос на экране (субтитры стиля): только "text", без "say". "+строка" - крупная строка (ключевое слово), " // " - следующий блок
+сменяет прошлый; "yb": низ блока (доля высоты) вместо "y"; "big": размер крупной строки.
+"color": "lime" - неоново-салатовый текст: субтитры-перевод чужой речи.
+Финал после голоса: "outro": true, "dur": секунды, "sound": "фраза.wav" - своя речь из видео, "at": [время каждого слова].
 С "voice" слова встают на слова голоса (scenes идут подряд по тексту), без голоса - на доли музыки.
 """
 import argparse, json, re, subprocess, sys
@@ -30,7 +34,7 @@ FONT = str(ROOT / 'style/academy/fonts/Inter-ExtraBold.otf')
 W, H, FPS, SR = 1080, 1920, 30, 44100
 X0, XMAX, YMIN, YMAX = 108, 928, 300, 1190     # безопасная зона Reels
 TRACK, LEAD = -0.045, 0.95                      # буквы сжаты на 4,5 %, шаг строк 0,95 размера
-WHITE, BLACK, TINT = (252, 252, 254), (4, 3, 6), (255, 214, 0)
+WHITE, BLACK, TINT, LIME = (252, 252, 254), (4, 3, 6), (255, 214, 0), (190, 255, 0)   # LIME - перевод чужой речи ("color": "lime")
 SOFT = dict(full=96, card=92, white=96, line=96, wipe=92)   # размер текста по умолчанию
 BOXES = []                                      # все надписи - для проверки безопасной зоны
 
@@ -46,10 +50,21 @@ def draw_tracked(d, x, y, s, sz, fill=255):
     f = font(sz)
     for i, ch in enumerate(s):
         d.text((x + f.getlength(s[:i + 1]) - f.getlength(ch) + i * TRACK * sz, y), ch, font=f, fill=fill, anchor='ls')
-def lines_of(text): return [l.split() for l in text.split('/')]
+def lines_of(text): return [l.replace('+', '').split() for l in text.split('/') if l.strip()]
 def fit(text, want, maxw=XMAX - X0):
     w = max(tlen(' '.join(l), 100) for l in lines_of(text))
     return min(want, int(maxw / w * 100))
+def block(text, sz, sc):
+    """Блоки " // " с крупными "+строками": [(маски слов, номер первого слова)]. Чистый текст - один блок как раньше."""
+    out, k = [], 0
+    for page in text.split('//'):
+        L = [l.strip() for l in page.split('/') if l.strip()]
+        zs = [fit(l, sc.get('big', 170) if l[0] == '+' else sz) for l in L]; n = min([z for z, l in zip(zs, L) if l[0] != '+'] or [0])
+        zs = [z if l[0] == '+' else n for z, l in zip(zs, L)]; hh = [.74 * z + .19 * min(z, q) for z, q in zip(zs, zs[1:] + zs[-1:])]   # просвет между строками ровный и плотный, по меньшей из двух
+        y = sc['yb'] * H - sum(hh) if sc.get('yb') else sc.get('y', .47) * H; ms = []
+        for l, z, h in zip(L, zs, hh): ms += word_masks(l, z, X0, y); y += h
+        out.append((ms, k)); k += len(ms)
+    return out
 def word_masks(text, sz, x, y, center=False):
     """[(маска, рамка)] по словам; y - верх блока."""
     out = []
@@ -112,7 +127,7 @@ def duo(im, col=TINT):   # фото в одну краску - фактура д
     g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255; g = np.clip((g - .15) * 1.35, 0, 1)[..., None]
     return np.array(BLACK, np.float32) * (1 - g) + np.array(col, np.float32) * g
 def card_box(im, sc):
-    h, w = im.shape[:2]; cw = sc.get('width', 940); ch = min(int(cw * h / w), 1250); cy = sc.get('cy', 0.44) * H
+    h, w = im.shape[:2]; cw = sc.get('width', 940); ch = min(int(cw * h / w), sc.get('height', 1250)); cy = sc.get('cy', 0.44) * H
     return int((W - cw) / 2), int(cy - ch / 2), int((W + cw) / 2), int(cy + ch / 2)
 def put_card(fr, im, sc, zoom, dx=0):
     """Фото как отпечаток: чуть неровная трапеция и мягкий край 3 px."""
@@ -142,8 +157,19 @@ def make(sc, base, prev=None):
     src = Src(base, sc) if sc.get('photo') or sc.get('clip') else None
     focus = sc.get('focus', (.5, .5)); z0 = sc.get('zoom', 1.0); push = sc.get('push', 0.03)     # наезд 3 % в секунду
     y = sc.get('y', 0.47) * H
-    sh = []
+    sh = []; shc = {}; rich = '+' in txt or '//' in txt or bool(sc.get('yb'))
+    def pages(fr, B, t, col=WHITE):
+        on = [b for b in B if t >= wt[b[1]]]
+        if not on: return fr
+        ms, k = on[-1]; n = sum(t >= x for x in wt[k:k + len(ms)])
+        if col == WHITE and src is not None:
+            q = (k, n)
+            if q not in shc: shc[q] = shade(np.minimum(sum(ms[:n]), 1))
+            fr = fr * (1 - shc[q])
+        for m in ms[:n]: fr = paint(fr, m, LIME if sc.get('color') == 'lime' else col)
+        return fr
     def typed(fr, ms, t, col=WHITE):
+        if isinstance(ms, tuple): return pages(fr, ms[0], t, col)
         n = sum(t >= x for x in wt[:len(ms)])
         if col == WHITE and src is not None and n:      # тень под уже появившимися словами
             if not sh: sh.extend(shade(np.minimum(sum(ms[:i + 1]), 1)) for i in range(len(ms)))
@@ -194,12 +220,12 @@ def make(sc, base, prev=None):
             fr = fr * (1 - msh * float(ease(u / 0.3)))
             return paint(fr, cv2.GaussianBlur(m, (0, 0), b) if b > .4 else m, WHITE)
     elif mode in ('full', 'card', 'wipe'):
-        ms = word_masks(txt, fit(txt, sc.get('size', SOFT[mode])), sc.get('x', X0), y) if txt else []
+        ms = (block(txt, sc.get('size', SOFT[mode]), sc),) if rich else word_masks(txt, fit(txt, sc.get('size', SOFT[mode])), sc.get('x', X0), y) if txt else []
         lab = sc.get('label'); lm = None
         if lab:
             ls = lab.get('size', 88); ax, ay = lab['at']
             lm = np.maximum(arrow((ax + tlen(lab['text'], ls) / 2, ay - (20 if lab['to'][1] < ay else -ls)), lab['to']), sum(word_masks(lab['text'], ls, ax, ay)))
-            wt = wt[-len(ms):] if ms else wt; lsh = shade(lm)
+            wt = wt[len(lab['text'].split()) if not lab.get('extra') else 0:] if rich else wt[-len(ms):] if ms else wt; lsh = shade(lm)
         under = prev(1e3) if mode == 'wipe' and prev else None
         def fn(t):
             if mode == 'full': fr = edge_blur(grade(warp(src.at(t), focus, z0 * (1 + push * t))))
@@ -210,7 +236,7 @@ def make(sc, base, prev=None):
             if lm is not None and t >= lab.get('t', 0.08): fr = paint(fr * (1 - lsh), lm, WHITE)
             return typed(fr, ms, t)
     elif mode == 'line':
-        ms = word_masks(txt, fit(txt, sc.get('size', SOFT['line'])), X0, sc.get('y', .36) * H, center=sc.get('center', False))
+        ms = (block(txt, sc.get('size', SOFT['line']), dict(y=.36) | sc),) if rich else word_masks(txt, fit(txt, sc.get('size', SOFT['line'])), X0, sc.get('y', .36) * H, center=sc.get('center', False))
         def fn(t):
             if sc.get('fade'): return paint(solid(BLACK), sum(ms), WHITE, .35 + .65 * float(np.clip(t / .45, 0, 1)))
             return typed(solid(BLACK), ms, t)
@@ -228,7 +254,7 @@ def make(sc, base, prev=None):
             lbl = Image.new('L', (W, H)); s = str(int(round(a + (b - a) * p))); draw_tracked(ImageDraw.Draw(lbl), (W - tlen(s, 150)) / 2, cy - hh - 50, s, 150)
             return paint(fr, np.asarray(lbl, np.float32) / 255, WHITE)
     elif mode == 'white':
-        ms = word_masks(txt, fit(txt, sc.get('size', SOFT['white'])), X0, sc.get('y', .17) * H)
+        ms = (block(txt, sc.get('size', SOFT['white']), dict(y=.17) | sc),) if rich else word_masks(txt, fit(txt, sc.get('size', SOFT['white'])), X0, sc.get('y', .17) * H)
         def fn(t):
             p = ease((t - sc.get('in', .15)) / 0.3)
             return typed(put_card(solid(WHITE), src.at(t), sc, z0 * (1 + push * t), int((1 - p) * W * 1.1)), ms, t, BLACK)
@@ -274,7 +300,7 @@ def voice_words(voice, words, lang):
     ks = sorted(T); print(f'совпадение текста с голосом: {len(ks) / max(len(words), 1):.0%}')
     if len(ks) < 0.6 * len(words): sys.exit('текст не совпал с голосом')
     return np.maximum.accumulate(np.interp(range(len(words)), ks, [T[k] for k in ks])), heard[-1][2]
-def shown(sc): return ((sc['label']['text'] + ' ') if sc.get('label') else '') + sc.get('text', '').replace('/', ' ')
+def shown(sc): return ((sc['label']['text'] + ' ') if sc.get('label') and not sc['label'].get('extra') else '') + sc.get('text', '').replace('/', ' ').replace('+', '')   # extra - подписи нет в голосе
 def spoken(sc): return sc.get('say') or shown(sc)
 def key_times(sc, T):
     """Опорные слова экрана встают на те же слова голоса; цифры и другие несовпавшие - рядом с соседними."""
@@ -291,7 +317,7 @@ def key_times(sc, T):
     ks = [i for i, x in enumerate(out) if x is not None]
     return [out[i] if out[i] is not None else float(np.interp(i, ks + [ks[-1] + 9], [out[q] for q in ks] + [out[ks[-1]] + 1.8])) for i in range(len(out))]
 def schedule(plan, base, music):
-    S = plan['scenes']; beat, off = beat_grid(music, plan.get('music_from', 0)); plan['music_from'] = plan.get('music_from', 0) + off
+    ALL = plan['scenes']; S = [s for s in ALL if not s.get('outro')]; beat, off = beat_grid(music, plan.get('music_from', 0)); plan['music_from'] = plan.get('music_from', 0) + off
     print(f'темп {60 / beat:.1f} BPM')
     if plan.get('voice'):
         words = [w for s in S for w in spoken(s).split()]; T, end = voice_words(str(base / plan['voice']), words, plan.get('lang', 'ru'))
@@ -318,6 +344,9 @@ def schedule(plan, base, music):
                 a = .55 if s['mode'] in ('wipe', 'white') else .1
                 s['wt'] = [a + i * min(.27, max(D * .55 - a, .2) / max(N, 1)) for i in range(N)]
         S[-1]['t1'] += plan.get('tail', 1.5)
+    t = S[-1]['t1']
+    for s in ALL[len(S):]: s['t0'] = t; t += s['dur']; s['t1'] = t; s['wt'] = s.get('at', [0.0] * len(shown(s).split()))
+    S = ALL
     for s in S: s['t0'] = round(s['t0'] * FPS) / FPS; s['t1'] = round(s['t1'] * FPS) / FPS
     return beat
 
@@ -335,7 +364,9 @@ def audio(plan, base, music, beat, out):
     for s in S:                                    # "music": false - музыка обрывается, остаётся голос или тишина
         if s.get('music') is False: g[int(s['t0'] * SR):int(s['t1'] * SR)] = 0
     k = int(.012 * SR); g = np.convolve(np.pad(g, (k // 2, k - k // 2 - 1), mode='edge'), np.ones(k) / k, 'valid')
-    f = int(1.6 * SR); g[-f:] *= np.linspace(1, 0, f) ** 1.5
+    e = int(next((s['t0'] for s in S if s.get('outro')), total) * SR); f = int(1.6 * SR); g[e - f:e] *= np.linspace(1, 0, f) ** 1.5; g[e:] = 0
+    for s in S:
+        if s.get('sound'): add(load(base / s['sound'], 0, 'loudnorm=I=-15:TP=-2'), s['t0'])
     mu = mu[:N] * g[:len(mu), None]; add(mu, 0, plan.get('music_db', -14 if plan.get('voice') else 0))
     if plan.get('voice'): add(load(base / plan['voice'], 0, 'loudnorm=I=-14:TP=-2'), plan['voice_at'])
     DEF = dict(flash=[['glitch', 0, -8]], punch=[['sub', 0, -3]], wipe=[['slide', 0, 0], ['sub', .05, -4]], load=[['whoosh', 0, -8]],
