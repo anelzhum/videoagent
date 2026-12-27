@@ -4,13 +4,12 @@
  "music": "calm/calm_17",
  "music_from": 15.0,
  "music_db": -19,
- "tail": 1.4,
+ "tail": 1.8,
  "scenes": [
   {
    "mode": "big",
-   "text": "Папа / Роналду / так и / не увидел / его славы",
+   "text": "Папа / Роналду",
    "photos": [
-    "o_airport_orig.jpg",
     "o_portrait_kids_orig.jpg"
    ],
    "sfx": [
@@ -19,7 +18,44 @@
      0,
      -9
     ]
+   ],
+   "fill": 0.1
+  },
+  {
+   "mode": "card",
+   "photo": "o_airport_orig.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "width": 940,
+   "height": 1000,
+   "cy": 0.6,
+   "text": "так и / +не увидел",
+   "y": 0.165,
+   "sfx": [
+    [
+     "shutter",
+     0,
+     -11
+    ]
    ]
+  },
+  {
+   "mode": "white",
+   "photo": "p_glory.jpg",
+   "text": "+его славы.",
+   "y": 0.2,
+   "cy": 0.46,
+   "width": 960,
+   "sfx": [
+    [
+     "sub",
+     0,
+     -9
+    ]
+   ],
+   "in": 0
   },
   {
    "mode": "full",
@@ -297,39 +333,6 @@
   {
    "mode": "line",
    "text": "А кому бы вы / посвятили / +свою победу?",
-   "sfx": []
-  },
-  {
-   "mode": "card",
-   "outro": true,
-   "dur": 3.47,
-   "clip": "c_proud.mp4",
-   "sound": "proud.wav",
-   "width": 1000,
-   "cy": 0.55,
-   "text": "Я очень / +горжусь, // что вижу сына / +на этом месте.",
-   "at": [
-    0.1,
-    0.4,
-    0.75,
-    1.75,
-    1.95,
-    2.15,
-    2.5,
-    2.65,
-    2.85
-   ],
-   "y": 0.165,
-   "sfx": [],
-   "color": "lime"
-  },
-  {
-   "mode": "card",
-   "outro": true,
-   "dur": 1.75,
-   "clip": "c_listen.mp4",
-   "width": 1000,
-   "cy": 0.55,
    "sfx": []
   }
  ]
