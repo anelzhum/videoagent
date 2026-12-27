@@ -31,10 +31,21 @@ def sub_png(jp, tr, path):
     img.save(path)
 
 
-def tail(src, dst, voice_end):
+def end_png(big, small, path):
+    img = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(img); ink = (22, 34, 66, 255)
+    for text, size, y in ((big, 190, 640), (small, 62, 880)):
+        font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", size)
+        w = d.textlength(text, font=font)
+        if w > MAXW:
+            raise SystemExit(f"не влезает ({w:.0f} px): {text}")
+        d.text(((W - w) / 2, y), text, font=font, fill=ink)
+    img.save(path)
+
+
+def tail(src, dst, voice_end, hold=0):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", src], capture_output=True, text=True).stdout) + hold
     n = int(dur * SR); a = np.pad(a, ((0, max(0, n - len(a))), (0, 0)))[:n]
     if voice_end:
         s, e = int((voice_end - 3) * SR), n
@@ -59,13 +70,16 @@ def main():
     for x in ("video", "audio", "subs", "out"):
         p.add_argument(x)
     p.add_argument("--voice-end", type=float, default=0)
+    p.add_argument("--end-text", nargs=2, metavar=("КРУПНО", "МЕЛКО"), help="надпись на белом экране в конце")
+    p.add_argument("--end-at", type=float, default=34.3)
+    p.add_argument("--hold", type=float, default=0, help="продлить последний кадр, с")
     a = p.parse_args()
     with tempfile.TemporaryDirectory() as td:
-        tail(a.audio, f"{td}/a.wav", a.voice_end)
+        tail(a.audio, f"{td}/a.wav", a.voice_end, a.hold)
         m = subprocess.run(["ffmpeg", "-i", f"{td}/a.wav", "-af", "loudnorm=I=-14:TP=-1.2:LRA=20:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
         j = json.loads(m[m.rindex("{"):])
         ln = "loudnorm=I=-14:TP=-1.2:LRA=20:" + ":".join(f"measured_{k}={j['input_' + v]}" for k, v in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh"))) + f":offset={j['target_offset']}"
-        inp, f, last = [], [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[v0]"], "v0"
+        inp, f, last = [], [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,tpad=stop_mode=clone:stop_duration={a.hold}[v0]"], "v0"
         rows = [r for r in open(a.subs, encoding="utf-8").read().splitlines() if r.strip() and not r.startswith("#")]
         for i, r in enumerate(rows, 1):
             t, jp, tr = (x.strip() for x in r.split("|"))
@@ -75,6 +89,11 @@ def main():
             f.append(f"[{i}:v]format=rgba,fade=t=in:st={s}:d=0.12:alpha=1,fade=t=out:st={e - .15:.2f}:d=0.15:alpha=1[s{i}];[{last}][s{i}]overlay=0:0:enable='between(t,{s},{e})':eof_action=pass[v{i}]")
             last = f"v{i}"
         n = len(rows) + 1
+        if a.end_text:
+            end_png(*a.end_text, f"{td}/end.png")
+            inp += ["-loop", "1", "-framerate", "24", "-t", "60", "-i", f"{td}/end.png"]
+            f.append(f"[{n}:v]format=rgba,fade=t=in:st={a.end_at}:d=0.5:alpha=1[e];[{last}][e]overlay=0:0:enable='gte(t,{a.end_at})':shortest=1[ve]")
+            last = "ve"; n += 1
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, *inp, "-i", f"{td}/a.wav", "-filter_complex", ";".join(f), "-map", f"[{last}]", "-map", f"{n}:a",
                         "-af", ln, "-ar", "48000", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", a.out], check=True)
 
