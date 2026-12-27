@@ -7,7 +7,7 @@ LIFT="eq=gamma=1.28:contrast=1.04:saturation=1.05,"
 F="$(seg 0 0 3.9583 8 a1 $LIFT);$(seg 0 3.9583 5.7917 12 a2);$(seg 0 5.7917 7.8333 12 a3);$(seg 0 7.8333 10.4 8 a4);$(seg 0 10.4 11 12 a5)"
 F="$F;$(seg 1 9.2917 21.25 24 d1)"
 F="$F;$(seg 2 1.0 2.4583 8 b1);$(seg 2 2.4583 3.875 8 b2);$(seg 2 3.875 4.625 12 b3)"
-F="$F;$(seg 2 4.625 5.875 12 b4x);[b4x]tpad=stop_mode=clone:stop_duration=0.1667[b4];$(seg 2 6.0417 6.25 12 b5)"
+F="$F;$(seg 2 4.625 5.875 12 b4x);[b4x]tpad=stop_mode=clone:stop_duration=0.1667[b4];$(seg 2 5.9583 6.1667 12 b5)"
 # полёт мяча с толпой у ворот вырезан, сетка замедлена на его место (звук не сдвигается)
 F="$F;[2:v]trim=6.8333:8,setpts=(PTS-STARTPTS)*1.5,fps=12,fps=24,scale=${W:-480}:${H:-854},setsar=1,format=yuv420p[b6];$(seg 2 8 11 8 b7)"
 F="$F;[a1][a2][a3][a4][a5][d1][b1][b2][b3][b4][b5][b6][b7]concat=n=13:v=1:a=0[v]"
