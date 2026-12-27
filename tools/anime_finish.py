@@ -40,8 +40,8 @@ def end_pngs(path, td):
         elif r.strip() and not r.startswith("#"):
             t, txt = r.split("|"); cur.append((float(t), [x.strip() for x in txt.split(" / ")]))
     screens.append((cur, None))
-    font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 60)
-    lh, gap, out = 80, 90, []
+    font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 48)
+    lh, gap, out = 68, 76, []
     for paras, off in screens:
         y = 830 - (sum(len(p[1]) for p in paras) * lh + gap * (len(paras) - 1)) / 2
         for t, lines in paras:
