@@ -200,3 +200,34 @@ MUSIC: original anime score. 0-2s dark drone; 2-5s near silence, one piano note;
 SOUND: rain, heartbeat, moth wings, waves, deep kick boom, net, crowd roar.
 AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, thick black outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism, static frames.
 ```
+
+## ПРОМПТ ВИДЕО v5 - использовать этот (v4 устарел)
+Reel DhQQfzbO6W0 просмотрен целиком (скачался через yt-dlp). Что там делает картинку дорогой:
+- мир почти чёрный сине-зелёный, у каждой силы один цвет (герой - золотой контур, враг - красный, смерть - зелёный);
+- удар: тишина, деформация, затем за ~0,6 с вспышки: золотой контур на чёрном, чёрная тушь на белом, золотое кольцо, белый;
+- взрыв с задержкой: сначала тонкая белая линия через весь зал, пауза, потом раскол и свет;
+- масштаб: крошечный герой против гиганта, резко макро - общий; разговоры почти неподвижны, драка рваная;
+- громче всего 40-45 с, финал тихий, уход в белое.
+Субтитры при монтаже как там: мелко японский, ниже крупнее перевод (русский).
+Картинки: 1 `ronaldo_anime.jpg`, 2 `father_anime.jpg`.
+
+```
+Create one 20-second vertical 9:16 video: high-budget Japanese 2D TV anime, fluid hand-drawn sakuga animation.
+Image 1 = SON, 41, footballer. Image 2 = FATHER, about fifty, grey beard. Use images only for character design and drawing style: same faces, hair, clothes, logos, thin brown line art, flat two-tone cel shading in every shot. Ignore their plain backgrounds and even light.
+COLOR RULE: the world is almost black, deep navy-teal, hand-painted. SON always has a thin glowing GOLD rim light. SHADOW is a giant of black ink with VIOLET burning edges and two white eyes. FATHER brings warm white-gold light. No other bright colors.
+Exactly 9 shots, hard cuts:
+1) 0-2.5s. Extreme wide shot: colossal dark stadium in rain, SON tiny in the center, on one knee, fist on the grass. SHADOW, tall as the stands, leans over him. Slow push-in. SHADOW, mocking: 「もう終わりだ」
+2) 2.5-5s. Macro of SON's face. Raindrops freeze in mid-air, all sound dies, a glowing white moth lands on his nose, fast push into his brown eye, a glint, a golden sunset opens in the iris. FATHER off-screen, softly: 「クリス」
+3) 5-7.5s. The darkness opens like a huge door: a golden beam with visible rays crosses the pitch, FATHER is a small silhouette inside it, behind him sunset over the Madeira ocean. Cut closer: he smiles and reaches out his hand. SON: 「父さん…？」
+4) 7.5-10.5s. Close-up of SON, camera almost still, only wind in his hair, trembling lips, one falling tear, golden light on half of his face. SON, voice breaking: 「何ひとつ、見せられなかった」
+5) 10.5-13s. Macro: FATHER's hand lands on SON's shoulder, a soft golden ring of light spreads from the touch. Close-up of FATHER, backlit by white-gold light, kind eyes. FATHER: 「全部、見てたよ。行け」
+6) 13-14.5s. Back in the dark stadium, low angle. SON stands up slowly, gold rim blazing. Behind him SHADOW lunges with a giant hand; he does not look back. SON, calm: 「まだだ」
+7) 14.5-16.5s. The kick, side view at ground level: leg swings with smear frames, boot touches the ball, total silence, the ball bends. Then impact flashes, a few frames each: gold line drawing on black; black ink drawing on white; gold ring with sparks; full white.
+8) 16.5-18s. Extreme wide, still and silent: one thin white line of light crosses the whole stadium through SHADOW. Half a second of nothing. Then SHADOW splits in two and bursts into ink, the net explodes, golden light floods the stands, crowd roars.
+9) 18-20s. Quiet. High wide shot: rain stops, light falls through the clouds on SON, small on the pitch, pointing to the sky, the white moth rises from his finger. SON whispers: 「見てたか、父さん」 Slow fade to white.
+RHYTHM: talking shots calm and nearly still, action shots violent and short.
+VOICES: native Japanese anime actors, lip sync, each line once, exactly as written. SON: mature male. FATHER: deep, gentle. SHADOW: low, distorted.
+MUSIC: original score. 0-2.5s dark drone; 2.5-5s silence, one piano note; 5-13s tender piano and strings; 13-15s taiko and brass; silence on the ball touch; 17-18s loudest: orchestra and choir; 18-20s solo piano. Voices above music.
+SOUND: rain, heartbeat, moth wings, waves, deep kick boom, crowd.
+AVOID: subtitles, text, numbers, watermarks, tournament logos, changing faces, extra limbs, thick outlines, hatching on skin, skin gradients, comic or video game look, 3D, photorealism.
+```
