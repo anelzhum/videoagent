@@ -31,12 +31,10 @@ g = at['g1']
 V = [('A_1', 4.45, 6.15, at['wr1'] + .35), ('A_1', 0, 3.15, at['page'] - .15), ('A_1', 6.3, 8.85, at['wr2'] + .45), ('A_1', 8.9, 12.0, at['win'] + .85),
      ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + 4.75 - 97 / 24), ('C_1', 8.35, 9.7, at['g2'] + 2.15),
      ('end', .05, 4.75, MAIN + .9)]
-Z = [('zvuki_A_1', 4.5, 8.5, at['wr1'] + .3, 0), ('zvuki_B_1', .1, 1.95, at['match'] + .1, 0), ('zvuki_B_1', 4.45, 11.2, at['match'] + 4.45, -3)]  # звуки без музыки модели: где она была, кусок не берём
+Z = [('zvuki_B_1', 5.3, 6.6, at['match'] + 5.3, -3)]  # из звуков модели оставлен только удар по мячу
 v = {k: V[i][3] for i, k in enumerate(('dear', 'bench', 'can', 'some', 'bus', 'match', 'ask', 'yes'))}
 # аниме-звуки (music/sfx, библиотека vidIQ): файл, откуда, сколько, когда, дБ. Смена даты всегда звучит одинаково: тарелка наоборот -> белый экран -> колокольчик
-X = [('chime2', 0, 1.85, .15, -7)] + [y for k in ('d2', 'd3') for y in (('rev', 0, 1.93, at[k] - 1.75, -9), ('chime2', 0, 1.85, at[k] + .15, -7))] + [
-    ('page1', 0, 1.6, at['wr1'] + .05, -7), ('page2', 0, 2.4, at['page'] - .1, -7), ('rain', 0, at['d2'] - at['bus'] + .3, at['bus'] - .2, -17), ('cheer', 0, 1.97, at['match'] + 6.1, -13),
-    ('heart', 0, 1.95, at['g2'] + .05, -13), ('twinkle', 0, .92, v['yes'] + .95, -6), ('chimes', 0, 3.7, MAIN - 1.5, -8), ('page2', 0, 2.4, MAIN + 6.4, -7), ('twinkle', 0, .92, MAIN + 13.2, -6)]
+X = [('chime2', 0, 1.85, .15, -7)] + [y for k in ('d2', 'd3') for y in (('rev', 0, 1.93, at[k] - 1.75, -9), ('chime2', 0, 1.85, at[k] + .15, -7))]  # только переходы: страницы, дождь, сердце владелице мешали («клики не в тему»)
 SUBS = [(v['dear'] + .05, v['bench'], 'Dear diary...', 'Қымбатты күнделік...'),
         (v['bench'] + .05, v['bench'] + 3.0, 'He was on the bench again today', 'Ол бүгін де ойынға / шықпады'),
         (v['can'] + .05, v['some'], 'But I know Sherkhan can do it', 'Бірақ Шерханның қолынан / келетініне сенемін'),
@@ -121,7 +119,7 @@ def audio(music, ss, dst):
         x = src[f][int(a * SR):int(b * SR)].copy()
         if f == 'end':  # голос из CapCut - на уровень голоса Самиры в дневнике
             lv = lambda q: np.percentile(np.sqrt((q[:len(q) // 2400 * 2400].reshape(-1, 4800) ** 2).mean(1)), 85); x *= lv(src['A_1'][int(9 * SR):int(12 * SR)]) / lv(x)
-        x *= {'A2_3': 2.1}.get(f, 1)  # голос Шерхана в автобусе был тише остальных
+        x *= {'A2_3': 3.95}.get(f, 1)  # голос Шерхана в автобусе был тише остальных
         k = int(.05 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k * 2:] *= np.linspace(1, 0, k * 2)[:, None]
         i = int(t * SR); o[i:i + len(x)] += x[:n - i]
     for f, a, b, t, g in Z:
@@ -145,6 +143,7 @@ def audio(music, ss, dst):
     lev = 20 * np.log10(np.sqrt(gs(blk(m) ** 2, 40))); tb = np.arange(q) * B / SR + .025  # всегда одна громкость (правило владелицы): под голосом не приглушать, рост трека выровнять
     db = np.interp(np.arange(n) / SR, tb, -23.5 - lev) + np.interp(np.arange(n) / SR, [0, .05, DUR - 1.5, DUR - .05], [-20, 0, 0, -60])
     print('музыка, дБ по секундам:', (20 * np.log10(blk(m * (10 ** (db / 20))[:, None])))[10::40].round().astype(int).tolist())
+    if os.environ.get('NOMUSIC'): m = m * 0  # версия под музыку из библиотеки Instagram
     o += sfx + m * (10 ** (db / 20))[:, None].astype(np.float32); o = np.tanh(o)
     with wave.open(TMP + '/a.wav', 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o * 32767).astype(np.int16).tobytes())
@@ -157,7 +156,7 @@ if __name__ == '__main__':
     for k, (a, b, e, z) in enumerate(SUBS):
         F.BOTTOM = 1440 if e == 'Yes!' else 1440  # на крупном лице - под губами, а не на них
         F.sub_png(e, z, f'{TMP}/s{k}.png')
-    ln = audio(ROOT + '/music/' + os.environ.get('TRACK', 'anime/dnevnik') + '.mp3', [float(x) for x in os.environ.get('SS', '0,32.27,55.2').split(',')], TMP + '/a.wav')
+    ln = audio(ROOT + '/music/' + os.environ.get('TRACK', 'anime/dnevnik2') + '.mp3', [float(x) for x in os.environ.get('SS', '0,17.07,55.8').split(',')], TMP + '/a.wav')
     enc = ['-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p']
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', *enc, TMP + '/v1.mp4'], stdin=subprocess.PIPE)
     with Pool(4) as pool:
