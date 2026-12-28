@@ -47,6 +47,7 @@ AVOID: subtitles, text, watermarks, tournament logos, other people in close view
 - Удар по мячу: тишина → мяч гнётся → вспышки по несколько кадров (белый рисунок на чёрном, тушь на белом, золотые лучи,
   белый) → сетка, свет трибун.
 - Символ виден заранее: `far away, high in the dark sky appears, slowly flies down in a long curved path`.
+- Камера: `every shot is a painted layout with a locked camera`, в AVOID `camera pulling back, zoom out, dolly, parallax depth` (подробно `shots.md`).
 - Стык сцен: закончить белой вспышкой или жёстким переходом, чтобы склейка не была видна.
 
 ## Что ломало прошлые попытки
