@@ -12,7 +12,7 @@ FILES = ["tools/muapi_video.py", "tools/muapi_image.py", "tools/anime_prompt_che
          "tools/anime_finish.py", "fonts/EBGaramond-Subs.ttf", "fonts/OFL-EBGaramond.txt", "fonts/ShipporiMincho-Medium.ttf", "fonts/OFL-ShipporiMincho.txt",
          *(f"scripts/anime_ronaldo/{x}" for x in ("prompt_A_start.txt", "prompt_B_goal.txt", "prompt_video_draft2.txt", "subs_kk.txt", "subs_en_kk.txt", "end_kk.txt",
                                                   "end_en_kk.txt", "final_audio.py", "final_audio_en.py", "end_voice_cut.py")),
-         *(f"scripts/anime_dnevnik/{x}" for x in ("prompt_A_diary.txt", "prompt_B_save.txt", "prompt_C_genoa.txt", "image_dorabotka.txt", "image_sherkhan.txt",
+         *(f"scripts/anime_dnevnik/{x}" for x in ("prompt_A_diary.txt", "prompt_A2_avtobus.txt", "prompt_B_save.txt", "prompt_C_genoa.txt", "image_dorabotka.txt", "image_sherkhan.txt",
                                                   "image_samira.txt", "image_samira_volosy.txt", "sherkhan_anime.jpg", "samira_anime.jpg"))]
 
 

@@ -1,0 +1,19 @@
+Create a 4-second vertical 9:16 moment of a hand-drawn Japanese 2D romantic sports anime film.
+@Image1 = KEEPER, 19, football goalkeeper: his face, haircut, moles. @Image2 = another character of the same film, she is not in this scene, use her only for the drawing style: thin lines, no hatching. They set the faces and the drawing style of the whole film: line art, eyes with a warm amber lower half of the iris, one sharp shadow. Do not copy their poses, the hands, the background, the golden sparks. In this scene KEEPER wears a plain dark navy zipped sports jacket, no red jersey, no flag, no crest. His hair is damp from the rain.
+
+STYLE. One hand-drawn Japanese anime film, exactly the drawing style of @Image2 in every shot: thin dark brown lines, bright flat colors, one dark reddish shadow with a sharp cut edge, a warm amber lower half of the iris and one small highlight, a thin light line on the edge of hair and shoulders, painted backgrounds with visible brush strokes, deep navy night colors. The face and the haircut stay the same in every shot. Honest strong emotions in the eyes and mouth. 
+
+ANIMATION. A beautiful fully animated scene of a Japanese romantic anime film, drawn by hand on twos and threes. Every movement works like a spring: first a small dip in the opposite direction, then a fast snap into the new strong pose with almost no drawings between, smear frames; hair and cloth arrive later, swing and settle; then a short hold while the camera slowly pushes in. Feelings are shown by hands, eyes, breath and steps. The face stays quiet and then changes suddenly at the most important moment. It looks like drawings, never like the smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
+
+LOOK. The last seats of a night bus on the way home after a match: cold navy night, rain running down the big window, only the soft yellow stripes of passing street lamps move over him. Half of the face in flat shadow.
+
+STORY. He sat on the bench for the whole match again. The stadium stays behind in the dark, one last floodlight is still on. He looks at it. Only KEEPER is in this scene.
+
+Exactly 2 shots, hard cut:
+1) 0-1.3s. Insert from above: clean dark navy goalkeeper gloves with light green stripes lie on his knees, never used today. His fingers slowly grip them tight, the fabric folds. One stripe of street light passes over the hands.
+2) 1.3-4s. Medium close-up from the side, he sits by the window, head low, shadows of raindrops run down his face. He breathes out, the glass becomes foggy, then he lifts his eyes to the window: far away behind the wet glass one small white floodlight shines, its dot lights in his eyes. The camera slowly pushes in. His inner voice, tired and quiet: 「このまま、控えで終わるのかな」
+
+VOICE: native Japanese anime actor, low, quiet young adult man, the line once, exactly as written. This is an inner voice, his lips do not move.
+MUSIC: one low lonely piano phrase, the voice is louder.
+SOUND: bus engine, rain on glass, a creak of the glove.
+AVOID: subtitles, readable text, sponsor lettering, watermarks, tournament logos, other people, letters on the page, glitter, floating sparkles, energy aura, glowing eyes, light rays, lens flares, camera orbiting around the character, slow motion, frozen poses, slideshow, smooth live-action motion, rotoscope, realistic motion blur, 3D, photorealism, changing face, extra limbs, extra fingers, big round eyes, thick outlines, hatching on skin, skin gradients, airbrushed shading, comic or video game look.
