@@ -28,9 +28,18 @@ def sub_png(jp, tr, path):
             raise SystemExit(f"не влезает ({w:.0f} px): {text}")
         d.text(((W - w) / 2, y), text, font=font, fill=255); y += lh
     soft = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(255, int(v * 1.5)))
-    img.paste((0, 0, 0, 255), (0, 0), soft.point(lambda v: int(v * .85)))
-    img.paste((255, 255, 255, 255), (0, 0), mask)
-    img.putalpha(Image.fromarray(np.maximum(np.array(mask), (np.array(soft) * .85).astype(np.uint8))))
+    shade = np.array(soft) * .85
+    col = np.full((H, W, 3), 255, np.float32)
+    if "EBGaramond" in f1.path:  # английская строка: жёлтая с тёмным контуром, чтобы читалась и на жёлтой форме
+        top = BOTTOM - sum(l[2] for l in lines); a, b = top - 14, top + lines[0][2]
+        line = Image.new("L", (W, H)); line.paste(mask.crop((0, a, W, b)), (0, a))
+        hard = np.array(line.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) * .92
+        glow = np.minimum(255, np.array(line.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(8)), np.float32) * 1.3) * .75
+        shade = np.maximum(shade, np.maximum(hard, glow)); col[a:b] = (255, 221, 64)
+    m = np.array(mask, np.float32) / 255  # текст поверх тени
+    al = m + shade / 255 * (1 - m)
+    rgb = col * (m / np.maximum(al, 1e-3))[..., None]
+    img = Image.fromarray(np.dstack([rgb, al * 255]).clip(0, 255).round().astype(np.uint8), "RGBA")
     img.save(path)
 
 
@@ -42,8 +51,8 @@ def end_video(path, bg, start, dur, out):
     def flush(off, out):
         paras = [(q, n in en) for n, q in enumerate(cur) if q != [[]]]
         sz = lambda e: max(42, round(size * .74)) if e else size
-        gaps = [0] + [round(size * (.45 if e else 1.5)) for _, e in paras[1:]]
-        y = 830 - (sum(len(q) * round(sz(e) * 1.42) for q, e in paras) + sum(gaps)) / 2
+        gaps = [0] + [round(size * (1.0 if e else 1.5)) for _, e in paras[1:]]
+        y = (1030 if en else 830) - (sum(len(q) * round(sz(e) * 1.42) for q, e in paras) + sum(gaps)) / 2
         for (q, e), gap in zip(paras, gaps):
             font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", sz(e))
             lh, sp = round(sz(e) * 1.42), font.getlength(" ")
@@ -54,7 +63,7 @@ def end_video(path, bg, start, dur, out):
                     raise SystemExit(f"не влезает ({w:.0f} px): {line}")
                 for x, t in line:
                     m = Image.new("L", (int(font.getlength(x)) + 24, lh + 30)); ImageDraw.Draw(m).text((12, 4), x, font=font, fill=255)
-                    words.append((t, off, round(x0) - 12, round(y) - 4, np.asarray(m, np.float32) / 255, 118 if e else 20, out)); x0 += font.getlength(x) + sp
+                    words.append((t, off, round(x0) - 12, round(y) - 4, np.asarray(m, np.float32) / 255, 165 if e else 20, out)); x0 += font.getlength(x) + sp
                 y += lh
 
     for r in open(path, encoding="utf-8").read().splitlines():

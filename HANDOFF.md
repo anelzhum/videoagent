@@ -13,7 +13,7 @@
   черновик 2 (сцена с отцом) `ebe38d8e-30f5-4a1f-a156-007fae17b8e0`, гол B `38752b7e-56e4-4368-94e7-5611482bb41a`,
   черновик 1 (звук волн) `6a3554f5-f8dc-46da-84e1-83b328079576`.
 - Версия с английскими субтитрами вместо японских (просьба владелицы 2026-12-28): `work/ronaldo_anime_en_kk.mp4`, тексты `subs_en_kk.txt` и
-  `end_en_kk.txt` (конец - три экрана, казахский чёрным, английский серым), звук скопирован из `ronaldo_anime_kk.mp4`. Сборка: `anime_finish.py
+  `end_en_kk.txt` (субтитры: английский жёлтым; конец - 4 экрана по одной фразе, казахский чёрным, английский светло-серым на секунду позже), звук скопирован из `ronaldo_anime_kk.mp4`. Сборка: `anime_finish.py
   work/anime_hd.mp4 work/ronaldo_anime_kk.mp4 <subs> v.mp4 --hold 24.25 --end <end>`, потом взять звук из казахской версии (`-c copy`).
 - Пересборка: `anime_assemble.sh` -> `anime_upscale.py` -> `anime_finish.py ... --voice-end 32.75 --hold 24.25 --end scripts/anime_ronaldo/end_kk.txt`
   -> `final_audio.py` (голос с 34,7 с; музыка calm_22 с 20,6 с, доигрывает 5 нот).
