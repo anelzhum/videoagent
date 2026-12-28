@@ -43,9 +43,20 @@ def sub_png(jp, tr, path):
     img.save(path)
 
 
+def insert_frames(path, sec, ss, w=450, h=253):
+    """Маленький настоящий кадр над текстом (фото или кусок видео): обрезан до 16:9, 24 к/с."""
+    still = path.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+    if not os.path.exists(path):
+        raise SystemExit(f"нет файла вставки: {path}")
+    raw = subprocess.run(["ffmpeg", "-v", "error", *([] if still else ["-ss", str(ss), "-t", str(sec)]), "-i", path, "-vf", f"fps=24,scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}",
+                          *(["-frames:v", "1"] if still else []), "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+
+
 def end_video(path, bg, start, dur, out):
     """Финальные экраны по словам (формат - в scripts/anime_ronaldo/end_kk.txt) поверх кадра bg, с start до dur секунд."""
     words, cur, size = [], [[[]]], 48  # экран -> абзацы -> строки -> (слово, время)
+    pics, wait = [], []  # вставки: (с, до, x, y, кадры); wait - вставки текущего экрана
     en = set()  # номера абзацев-переводов: мельче и серым, вплотную под основным текстом
 
     def flush(off, out):
@@ -53,6 +64,9 @@ def end_video(path, bg, start, dur, out):
         sz = lambda e: max(42, round(size * .74)) if e else size
         gaps = [0] + [round(size * (1.0 if e else 1.5)) for _, e in paras[1:]]
         y = (1030 if en else 830) - (sum(len(q) * round(sz(e) * 1.42) for q, e in paras) + sum(gaps)) / 2
+        for a, b, p, ss in wait:
+            fr = insert_frames(p, b - a, ss); pics.append((a, b, (W - fr.shape[2]) // 2, round(y) - 65 - fr.shape[1], fr))
+        wait.clear()
         for (q, e), gap in zip(paras, gaps):
             font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", sz(e))
             lh, sp = round(sz(e) * 1.42), font.getlength(" ")
@@ -71,6 +85,9 @@ def end_video(path, bg, start, dur, out):
             continue
         if r.startswith("---"):
             v = r[3:].split(); flush(float(v[0]), float(v[1]) if len(v) > 1 else 1.5); cur = [[[]]]; en.clear()
+        elif r.startswith("img "):  # img 41.9 46.3 | файл | с какой секунды файла (для видео)
+            v = [x.strip() for x in r[4:].split("|")]
+            wait.append((*map(float, v[0].split()), v[1], float(v[2]) if len(v) > 2 else 0))
         elif r.startswith("["):
             size = int(r.strip("[] "))
         elif not r.strip():
@@ -90,8 +107,13 @@ def end_video(path, bg, start, dur, out):
     for i in range(round((dur - start) * 24)):
         t = start + i / 24
         al = [round(ease((t - w[0]) / .9) * (1 - ease((t - w[1]) / w[6])), 3) for w in words]
+        al += [(round(ease((t - a) / .9 if n == 0 or pics[n - 1][1] < a - .1 else 1) * (1 - ease((t - b + .6) / .6 if n == len(pics) - 1 or pics[n + 1][0] > b + .1 else 0)), 3), min(int((t - a) * 24), len(q) - 1))
+               if a <= t < b else (0, 0) for n, (a, b, _, _, q) in enumerate(pics)]
         if al != prev:
             f = base.copy()
+            for (_, _, x, y, q), (k, n) in zip(pics, al[len(words):]):
+                if k:
+                    z = f[y:y + q.shape[1], x:x + q.shape[2]]; z += (q[n] - z) * k
             for (_, _, x, y, m, col, _), k in zip(words, al):
                 if k:
                     z = f[y:y + m.shape[0], x:x + m.shape[1]]; z += (col - z) * (m * k)[..., None]

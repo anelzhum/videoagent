@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Собирает навык anime в один архив для передачи другому человеку: навык + инструменты + шрифты + примеры. Без ключей, музыки и чужих фото.
+"""Собирает навык anime в один архив для передачи другому человеку: навык + инструменты + шрифты + примеры. Без ключей, музыки и фото людей.
+Образец рисовки stil.jpg - чужой рисунок: архив передавать лично, в открытый доступ не выкладывать.
 
   python3 tools/anime_pack.py [work/anime_skill.zip]
 """
@@ -16,6 +17,8 @@ FILES = ["tools/muapi_video.py", "tools/muapi_image.py", "tools/anime_prompt_che
 
 
 def main():
+    if not os.path.exists(f"{ROOT}/{SKILL}/assets/stil.jpg"):
+        print("внимание: нет assets/stil.jpg (образец рисовки), положите его перед сборкой - в git он не хранится")
     out = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/work/anime_skill.zip"
     pairs = [(f"{SKILL}/{os.path.relpath(os.path.join(d, f), f'{ROOT}/{SKILL}')}", os.path.relpath(os.path.join(d, f), f"{ROOT}/{SKILL}"))
              for d, _, fs in os.walk(f"{ROOT}/{SKILL}") for f in fs if "__pycache__" not in d] + [(f, f) for f in FILES]
