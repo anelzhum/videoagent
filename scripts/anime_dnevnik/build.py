@@ -47,8 +47,8 @@ CARDS = [('2024 жыл, Алматы', '2024, Almaty'), ('2025 жыл, Алма�
 
 
 def card(k, i):
-    im = Image.new('L', (W, H), 255); d = ImageDraw.Draw(im); y = 830
-    for x, s, c in zip(CARDS[k], (104, 56), (20, 150)):
+    im = Image.new('L', (W, H), 255); d = ImageDraw.Draw(im); y = 880
+    for x, s, c in zip(CARDS[k], (62, 38), (20, 150)):
         d.text((W / 2, y), x, font=ImageFont.truetype(ROOT + '/fonts/EBGaramond-Subs.ttf', s), fill=c, anchor='ma'); y += s * 1.45
     return 255 - (255 - np.asarray(im, np.float32)[..., None].repeat(3, 2)) * min(1, (i + (30 if k == 0 else 1)) / 8, (48 - i) / 6)
 
