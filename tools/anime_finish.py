@@ -14,7 +14,10 @@ MAXW = 760
 
 
 def sub_png(jp, tr, path):
-    f1 = ImageFont.truetype(f"{ROOT}/fonts/ShipporiMincho-Medium.ttf", 38)
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", jp):
+        f1 = ImageFont.truetype(f"{ROOT}/fonts/ShipporiMincho-Medium.ttf", 38)
+    else:  # верхняя строка не по-японски (английский)
+        f1 = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 46)
     f2 = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", 62)
     lines = [(jp, f1, 58)] + [(x.strip(), f2, 68) for x in tr.split(" / ")]
     img = Image.new("RGBA", (W, H)); mask = Image.new("L", (W, H)); d = ImageDraw.Draw(mask)
@@ -34,35 +37,41 @@ def sub_png(jp, tr, path):
 def end_video(path, bg, start, dur, out):
     """Финальные экраны по словам (формат - в scripts/anime_ronaldo/end_kk.txt) поверх кадра bg, с start до dur секунд."""
     words, cur, size = [], [[[]]], 48  # экран -> абзацы -> строки -> (слово, время)
+    en = set()  # номера абзацев-переводов: мельче и серым, вплотную под основным текстом
 
-    def flush(off):
-        font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", size)
-        lh, gap, sp = round(size * 1.42), round(size * 1.6), font.getlength(" ")
-        paras = [q for q in cur if q != [[]]]
-        y = 830 - (sum(len(q) for q in paras) * lh + gap * (len(paras) - 1)) / 2
-        for q in paras:
+    def flush(off, out):
+        paras = [(q, n in en) for n, q in enumerate(cur) if q != [[]]]
+        sz = lambda e: max(42, round(size * .74)) if e else size
+        gaps = [0] + [round(size * (.45 if e else 1.5)) for _, e in paras[1:]]
+        y = 830 - (sum(len(q) * round(sz(e) * 1.42) for q, e in paras) + sum(gaps)) / 2
+        for (q, e), gap in zip(paras, gaps):
+            font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", sz(e))
+            lh, sp = round(sz(e) * 1.42), font.getlength(" ")
+            y += gap
             for line in q:
                 w = font.getlength(" ".join(x for x, _ in line)); x0 = (W - w) / 2
                 if w > MAXW + 40:
                     raise SystemExit(f"не влезает ({w:.0f} px): {line}")
                 for x, t in line:
                     m = Image.new("L", (int(font.getlength(x)) + 24, lh + 30)); ImageDraw.Draw(m).text((12, 4), x, font=font, fill=255)
-                    words.append((t, off, round(x0) - 12, round(y) - 4, np.asarray(m, np.float32) / 255)); x0 += font.getlength(x) + sp
+                    words.append((t, off, round(x0) - 12, round(y) - 4, np.asarray(m, np.float32) / 255, 118 if e else 20, out)); x0 += font.getlength(x) + sp
                 y += lh
-            y += gap
 
     for r in open(path, encoding="utf-8").read().splitlines():
         if r.startswith("#"):
             continue
         if r.startswith("---"):
-            flush(float(r[3:])); cur = [[[]]]
+            v = r[3:].split(); flush(float(v[0]), float(v[1]) if len(v) > 1 else 1.5); cur = [[[]]]; en.clear()
         elif r.startswith("["):
             size = int(r.strip("[] "))
         elif not r.strip():
             cur.append([[]])
         else:
             if "|" in r:  # абзац целиком в одну секунду
-                t, r = r.split("|"); r = " / ".join(" ".join(f"{x}@{t.strip()}" for x in l.split()) for l in r.split(" / "))
+                t, r = r.split("|")
+                if "en" in t:  # "34.6 en | ..." - перевод
+                    t = t.replace("en", ""); en.add(len(cur) - 1)
+                r = " / ".join(" ".join(f"{x}@{t.strip()}" for x in l.split()) for l in r.split(" / "))
             cur[-1] = [[(x.rsplit("@", 1)[0], float(x.rsplit("@", 1)[1])) for x in l.split()] for l in r.split(" / ")]
     base = np.asarray(Image.open(bg).convert("RGB"), np.float32)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-",
@@ -71,12 +80,12 @@ def end_video(path, bg, start, dur, out):
     ease = lambda v: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, v)))
     for i in range(round((dur - start) * 24)):
         t = start + i / 24
-        al = [round(ease((t - w[0]) / .9) * (1 - ease((t - w[1]) / 1.5)), 3) for w in words]
+        al = [round(ease((t - w[0]) / .9) * (1 - ease((t - w[1]) / w[6])), 3) for w in words]
         if al != prev:
             f = base.copy()
-            for (_, _, x, y, m), k in zip(words, al):
+            for (_, _, x, y, m, col, _), k in zip(words, al):
                 if k:
-                    z = f[y:y + m.shape[0], x:x + m.shape[1]]; z += (20 - z) * (m * k)[..., None]
+                    z = f[y:y + m.shape[0], x:x + m.shape[1]]; z += (col - z) * (m * k)[..., None]
             data, prev = f.round().astype(np.uint8).tobytes(), al
         p.stdin.write(data)
     p.stdin.close(); p.wait()
