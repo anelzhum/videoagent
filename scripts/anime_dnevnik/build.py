@@ -19,20 +19,24 @@ wr1, page, wr2 = seq('A_1', 137, 176, 1.25), [('page', i) for i in range(58)], s
 win = seq('A_1', 214, 260) + seq('A_1', 261, 284)
 bus = seq('A2_3', 6, 18) + seq('A2_3', 19, 80, 1.4) + seq('A2_3', 81, 96, 2.2)  # медленнее: владелица не успевала прочитать
 match = seq('B_1', 0, 200) + [('B_1', 211)] * 10 + seq('B_1', 211, 288) + [('B_1', 288)] * 14
-# предложение - целиком из первой генерации C_1 (решение владелицы: её финал лучше), брюки дорисованы в fix_frames.py
-g1, g2, g3 = seq('C_1', 53, 94, 1.45), seq('C_1', 174, 200, 1.7) + seq('C_1', 201, 235, 1.15), seq('C_1', 236, 288, 1.15)
+# предложение - из первой генерации C_1, начинается с его лица и вопроса (решение владелицы: её финал лучше), брюки дорисованы в fix_frames.py
+g1, g2, g3 = seq('C_1', 97, 173), seq('C_1', 174, 200, 1.7) + seq('C_1', 201, 235, 1.15), seq('C_1', 236, 288, 1.15)
 T, at = [], {}
 for k, v in (('d1', [('card0', i) for i in range(48)]), ('wr1', wr1), ('page', page), ('wr2', wr2), ('win', win), ('bus', bus), ('d2', [('card1', i) for i in range(48)]), ('match', match), ('d3', [('card2', i) for i in range(48)]), ('g1', g1), ('g2', g2), ('g3', g3)):
     at[k] = len(T) / 24; T += v
-MAIN = len(T) / 24; END = 14.0; DUR = MAIN + END
+MAIN = len(T) / 24; END = 16.8; DUR = MAIN + END
 
 # голос и звуки: файл, с, до, куда
 g = at['g1']
 V = [('A_1', 4.45, 6.15, at['wr1'] + .35), ('A_1', 0, 3.15, at['page'] - .15), ('A_1', 6.3, 8.85, at['wr2'] + .45), ('A_1', 8.9, 12.0, at['win'] + .85),
-     ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + 1.1), ('C_1', 8.35, 9.7, at['g2'] + 2.15),
-     ('end', .05, 4.75, MAIN + .9), ('end', 4.8, 8.0, MAIN + 6.5)]
+     ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + 4.75 - 97 / 24), ('C_1', 8.35, 9.7, at['g2'] + 2.15),
+     ('end', .05, 4.75, MAIN + .9)]
 Z = [('zvuki_A_1', 4.5, 8.5, at['wr1'] + .3, 0), ('zvuki_B_1', .1, 1.95, at['match'] + .1, 0), ('zvuki_B_1', 4.45, 11.2, at['match'] + 4.45, -3)]  # звуки без музыки модели: где она была, кусок не берём
 v = {k: V[i][3] for i, k in enumerate(('dear', 'bench', 'can', 'some', 'bus', 'match', 'ask', 'yes'))}
+# аниме-звуки (music/sfx, библиотека vidIQ): файл, откуда, сколько, когда, дБ. Смена даты всегда звучит одинаково: тарелка наоборот -> белый экран -> колокольчик
+X = [('chime2', 0, 1.85, .15, -7)] + [y for k in ('d2', 'd3') for y in (('rev', 0, 1.93, at[k] - 1.75, -9), ('chime2', 0, 1.85, at[k] + .15, -7))] + [
+    ('page1', 0, 1.6, at['wr1'] + .05, -7), ('page2', 0, 2.4, at['page'] - .1, -7), ('rain', 0, at['d2'] - at['bus'] + .3, at['bus'] - .2, -17), ('cheer', 0, 1.97, at['match'] + 6.1, -13),
+    ('heart', 0, 1.95, at['g2'] + .05, -13), ('twinkle', 0, .92, v['yes'] + .95, -6), ('chimes', 0, 3.7, MAIN - 1.5, -8), ('page2', 0, 2.4, MAIN + 6.4, -7), ('twinkle', 0, .92, MAIN + 13.2, -6)]
 SUBS = [(v['dear'] + .05, v['bench'], 'Dear diary...', 'Қымбатты күнделік...'),
         (v['bench'] + .05, v['bench'] + 3.0, 'He was on the bench again today', 'Ол бүгін де ойынға / шықпады'),
         (v['can'] + .05, v['some'], 'But I know Sherkhan can do it', 'Бірақ Шерханның қолынан / келетініне сенемін'),
@@ -64,10 +68,10 @@ def page_img():
     y0, lh = 500, 104
     for y in range(y0, 1980, lh):
         d.line([(230, y), (1340, y)], fill=(196, 182, 166), width=3)
-    f = ImageFont.truetype(ROOT + '/fonts/Ouvality-Regular.ttf', 98)
-    rows = ['2024 жыл', 'Қымбатты күнделік!', 'Ол бүгін де ойынға', 'шықпады.', '', 'Бірақ Шерханның', 'қолынан келетініне', 'сенемін...']
-    for n, t in enumerate(rows):
-        d.text((300 + rng.integers(-6, 7), y0 + n * lh - 6), t, font=f, fill=(38, 40, 66), anchor='ls')
+    # настоящая запись Самиры по-казахски, неярко, чтобы взгляд не уходил с субтитров (владелица, 2026-12-28); она же возвращается в концовке
+    f = ImageFont.truetype(ROOT + '/fonts/Ouvality-Regular.ttf', 84)
+    for n, t in enumerate(['12. Шераның орталық', 'стадионда қақпада', 'ойнағанын көру']):
+        d.text((300 + rng.integers(-6, 7), y0 + (n + 3) * lh - 6), t, font=f, fill=(142, 124, 116), anchor='ls')
     im = im.rotate(5, resample=Image.BICUBIC, center=(780, 1150)); a = np.asarray(im.crop((200, 230, 1280, 2150)), np.float32)
     y, x = np.mgrid[0:H, 0:W]; l = np.exp(-(((x - 900) / 900) ** 2 + ((y - 500) / 1300) ** 2))[..., None]
     return a * (np.array([.40, .36, .42]) + l * np.array([.66, .56, .32]))
@@ -123,10 +127,21 @@ def audio(music, ss, dst):
     for f, a, b, t, g in Z:
         x = pcm(ROOT + f'/scripts/anime_dnevnik/{f}.mp3')[int(a * SR):int(b * SR)].copy(); k = int(.12 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]
         i = int(t * SR); sfx[i:i + len(x)] += x[:n - i] * 10 ** (g / 20)
+    for f, a, l, t, g in X:
+        x = pcm(ROOT + f'/music/sfx/{f}.mp3')[int(a * SR):int((a + l) * SR)].copy(); k = int(.15 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
+        i = int(t * SR); sfx[i:i + len(x)] += x[:n - i] * 10 ** (g / 20)
     # музыка: ровная громкость с первой секунды, всегда одинаковая
-    m = pcm(music, '-ss', str(ss), '-t', str(DUR)); m = np.pad(m, ((0, max(0, n - len(m))), (0, 0)))[:n]
+    y = pcm(music); m = np.zeros((n, 2), np.float32); c = int(.5 * SR)  # одна мелодия, три настроения: дневник / матч / предложение; переход на белых экранах с датой
+    ends = [at['d2'] + .4, at['d3'] + .4, DUR]
+    for j, s in enumerate(ss):
+        i0 = int(ends[j - 1] * SR) - c if j else 0; l = int(ends[j] * SR) - i0; z = y[int(s * SR):int(s * SR) + l].copy()
+        if j: z[:c] *= np.sin(np.linspace(0, np.pi / 2, c))[:, None]
+        if j < len(ss) - 1: z[-c:] *= np.cos(np.linspace(0, np.pi / 2, c))[:, None]
+        m[i0:i0 + len(z)] += z
     B = 2400; q = n // B + 1; blk = lambda x: np.sqrt(np.pad(x ** 2, ((0, q * B - n), (0, 0))).reshape(q, -1).mean(1) + 1e-9)
     gs = lambda x, s: np.convolve(np.pad(x, 200, 'edge'), (w := np.exp(-.5 * (np.arange(-120, 121) / s) ** 2)) / w.sum(), 'same')[200:-200]
+    for _ in range(2):  # два прохода: редкие тихие ноты подтянуть к общей громкости
+        m *= (10 ** (np.clip(np.interp(np.arange(n) / SR, np.arange(q) * B / SR + .025, -23.5 - 20 * np.log10(np.sqrt(gs(blk(m) ** 2, 26)))), -20, 22) / 20))[:, None].astype(np.float32)
     lev = 20 * np.log10(np.sqrt(gs(blk(m) ** 2, 40))); tb = np.arange(q) * B / SR + .025  # всегда одна громкость (правило владелицы): под голосом не приглушать, рост трека выровнять
     db = np.interp(np.arange(n) / SR, tb, -23.5 - lev) + np.interp(np.arange(n) / SR, [0, .05, DUR - 1.5, DUR - .05], [-20, 0, 0, -60])
     print('музыка, дБ по секундам:', (20 * np.log10(blk(m * (10 ** (db / 20))[:, None])))[10::40].round().astype(int).tolist())
@@ -142,7 +157,7 @@ if __name__ == '__main__':
     for k, (a, b, e, z) in enumerate(SUBS):
         F.BOTTOM = 1440 if e == 'Yes!' else 1440  # на крупном лице - под губами, а не на них
         F.sub_png(e, z, f'{TMP}/s{k}.png')
-    ln = audio(ROOT + '/music/calm/' + os.environ.get('TRACK', 'calm_01') + '.m4a', float(os.environ.get('SS', '51')), TMP + '/a.wav')
+    ln = audio(ROOT + '/music/' + os.environ.get('TRACK', 'anime/dnevnik') + '.mp3', [float(x) for x in os.environ.get('SS', '0,32.27,55.2').split(',')], TMP + '/a.wav')
     enc = ['-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p']
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', *enc, TMP + '/v1.mp4'], stdin=subprocess.PIPE)
     with Pool(4) as pool:
@@ -151,6 +166,7 @@ if __name__ == '__main__':
     txt = []  # концовка: сдвинуть времена на начало белых экранов
     for r in open(ROOT + '/scripts/anime_dnevnik/end_en_kk.txt', encoding='utf-8').read().splitlines():
         if r.startswith('---') and r.split()[1] != '99': q = r.split(); r = f'--- {float(q[1]) + MAIN + .3:.2f} {q[2]}'
+        elif r.startswith('img '): q = r[4:].split('|', 1); z = [float(x) + MAIN + .3 for x in q[0].split()]; r = f'img {z[0]:.2f} {z[1]:.2f}|{q[1].replace("@", ROOT + "/work/dnevnik/")}'
         elif '|' in r and not r.startswith('#'): q = r.split('|', 1); z = q[0].split(); r = f'{float(z[0]) + MAIN + .3:.2f} {" ".join(z[1:])}|{q[1]}'
         txt.append(r)
     open(TMP + '/end.txt', 'w', encoding='utf-8').write('\n'.join(txt)); Image.new('RGB', (W, H), (255, 255, 255)).save(TMP + '/w.png')

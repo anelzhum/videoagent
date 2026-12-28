@@ -55,6 +55,7 @@ def insert_frames(path, sec, ss, w=450, h=253):
 
 def end_video(path, bg, start, dur, out):
     """Финальные экраны по словам (формат - в scripts/anime_ronaldo/end_kk.txt) поверх кадра bg, с start до dur секунд."""
+    near = 0  # [68 30] - до перевода 30 px вместо обычных 68: основной текст и фото опускаются к переводу
     words, cur, size = [], [[[]]], 48  # экран -> абзацы -> строки -> (слово, время)
     pics, wait = [], []  # вставки: (с, до, x, y, кадры); wait - вставки текущего экрана
     en = set()  # номера абзацев-переводов: мельче и серым, вплотную под основным текстом
@@ -62,10 +63,12 @@ def end_video(path, bg, start, dur, out):
     def flush(off, out):
         paras = [(q, n in en) for n, q in enumerate(cur) if q != [[]]]
         sz = lambda e: max(42, round(size * .74)) if e else size
-        gaps = [0] + [round(size * (1.0 if e else 1.5)) for _, e in paras[1:]]
-        y = (1030 if en else 830) - (sum(len(q) * round(sz(e) * 1.42) for q, e in paras) + sum(gaps)) / 2
-        for a, b, p, ss in wait:
-            fr = insert_frames(p, b - a, ss); pics.append((a, b, (W - fr.shape[2]) // 2, round(y) - 65 - fr.shape[1], fr))
+        gaps = [0] + [(near or size) if e else round(size * 1.5) for _, e in paras[1:]]
+        y = (1030 if en else 830) - (sum(len(q) * round(sz(e) * 1.42) for q, e in paras) + sum(gaps)) / 2 + (size - near if near else 0) / 2
+        if any(s[1] > 400 for *_, s in wait):  # крупное фото: ставим по центру всё вместе, фото и текст
+            y += (920 - (1030 if en else 830)) + (max(s[1] for *_, s in wait) + 65) / 2
+        for a, b, p, ss, s in wait:
+            fr = insert_frames(p, b - a, ss, *s); pics.append((a, b, (W - fr.shape[2]) // 2, round(y) - 65 - fr.shape[1], fr))
         wait.clear()
         for (q, e), gap in zip(paras, gaps):
             font = ImageFont.truetype(f"{ROOT}/fonts/EBGaramond-Subs.ttf", sz(e))
@@ -85,11 +88,11 @@ def end_video(path, bg, start, dur, out):
             continue
         if r.startswith("---"):
             v = r[3:].split(); flush(float(v[0]), float(v[1]) if len(v) > 1 else 1.5); cur = [[[]]]; en.clear()
-        elif r.startswith("img "):  # img 41.9 46.3 | файл | с какой секунды файла (для видео)
+        elif r.startswith("img "):  # img 41.9 46.3 | файл | с какой секунды файла (для видео) | 660x666 (размер)
             v = [x.strip() for x in r[4:].split("|")]
-            wait.append((*map(float, v[0].split()), v[1], float(v[2]) if len(v) > 2 else 0))
+            wait.append((*map(float, v[0].split()), v[1], float(v[2]) if len(v) > 2 else 0, tuple(map(int, v[3].split('x'))) if len(v) > 3 else (450, 253)))
         elif r.startswith("["):
-            size = int(r.strip("[] "))
+            size, near = (*map(int, r.strip("[] ").split()), 0)[:2]
         elif not r.strip():
             cur.append([[]])
         else:
