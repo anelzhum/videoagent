@@ -17,8 +17,8 @@ def seq(n, a, b, k=1.0):  # кадры a..b, растянуть в k раз
 
 wr1, page, wr2 = seq('A_1', 137, 176, 1.25), [('page', i) for i in range(58)], seq('A_1', 177, 213, 1.35)
 win = seq('A_1', 214, 260) + seq('A_1', 261, 284)
-bus = seq('A2_3', 6, 96)
-match = seq('B_1', 0, 200) + [('B_1', 211)] * 10 + seq('B_1', 211, 288)
+bus = seq('A2_3', 6, 18) + seq('A2_3', 19, 80, 1.4) + seq('A2_3', 81, 96, 2.2)  # медленнее: владелица не успевала прочитать
+match = seq('B_1', 0, 200) + [('B_1', 211)] * 10 + seq('B_1', 211, 288) + [('B_1', 288)] * 14
 g1, g2 = seq('C2_1', 0, 53, 1.5), seq('C2_1', 54, 106, 1.35)
 T, at = [], {}
 for k, v in (('d1', [('card0', i) for i in range(48)]), ('wr1', wr1), ('page', page), ('wr2', wr2), ('win', win), ('bus', bus), ('d2', [('card1', i) for i in range(48)]), ('match', match), ('d3', [('card2', i) for i in range(48)]), ('g1', g1), ('g2', g2)):
@@ -28,17 +28,18 @@ MAIN = len(T) / 24; END = 14.0; DUR = MAIN + END
 # голос и звуки: файл, с, до, куда
 g = at['g1']
 V = [('A_1', 4.45, 6.15, at['wr1'] + .35), ('A_1', 0, 3.15, at['page'] - .15), ('A_1', 6.3, 8.85, at['wr2'] + .45), ('A_1', 8.9, 12.0, at['win'] + .85),
-     ('A2_3', .25, 4.04, at['bus']), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + .7), ('C_1', 8.35, 9.7, at['g2'] + 1.35),
+     ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + .7), ('C_1', 8.35, 9.7, at['g2'] + 1.35),
      ('end', .05, 4.75, MAIN + .9), ('end', 4.8, 8.0, MAIN + 6.5)]
+Z = [('zvuki_A_1', 4.5, 8.5, at['wr1'] + .3, 0), ('zvuki_B_1', .1, 1.95, at['match'] + .1, 0), ('zvuki_B_1', 4.45, 11.2, at['match'] + 4.45, -3)]  # звуки без музыки модели: где она была, кусок не берём
 v = {k: V[i][3] for i, k in enumerate(('dear', 'bench', 'can', 'some', 'bus', 'match', 'ask', 'yes'))}
-SUBS = [(v['dear'] + .05, v['dear'] + 1.6, 'Dear diary...', 'Қымбатты күнделік...'),
+SUBS = [(v['dear'] + .05, v['bench'], 'Dear diary...', 'Қымбатты күнделік...'),
         (v['bench'] + .05, v['bench'] + 3.0, 'He was on the bench again today', 'Ол бүгін де ойынға / шықпады'),
-        (v['can'] + .05, v['can'] + 2.5, 'But I know Sherkhan can do it', 'Бірақ Шерханның қолынан / келетініне сенемін'),
+        (v['can'] + .05, v['some'], 'But I know Sherkhan can do it', 'Бірақ Шерханның қолынан / келетініне сенемін'),
         (v['some'] + .05, v['some'] + 3.0, 'One day I’ll see him in that stadium', 'Бір күні мен оны дәл сол / стадионда көремін'),
-        (at['bus'] + 1.45, at['bus'] + 3.6, 'Will I stay a substitute forever?', 'Осылай қосалқы болып / қала берем бе?'),
-        (at['match'] + .1, at['match'] + 1.9, 'Sherkhan! You’re on!', 'Шерхан! Сенің кезегің!'),
+        (at['bus'] + 1.5, at['d2'] - .2, 'Will I stay a substitute forever?', 'Осылай қосалқы болып / қала берем бе?'),
+        (at['match'] + .1, at['match'] + 2.6, 'Sherkhan! You’re on!', 'Шерхан! Сенің кезегің!'),
         (at['match'] + 8.5, at['match'] + 10.1, 'I always knew...', 'Мен әрқашан білдім...'),
-        (at['match'] + 10.2, at['match'] + 11.95, 'that you could do it!', 'қолыңнан келетінін!'),
+        (at['match'] + 10.2, at['d3'] - .2, 'that you could do it!', 'қолыңнан келетінін!'),
         (v['ask'] + .05, v['ask'] + 2.75, 'Will you marry me?', 'Маған тұрмысқа / шығасың ба?'),
         (v['yes'] + .2, v['yes'] + 1.4, 'Yes!', 'Иә!')]
 CARDS = [('2024 жыл', 'Алматы', '2024 · Almaty'), ('2025 жыл', 'Алматы', '2025 · Almaty'), ('2026 жыл', 'Генуя', '2026 · Genoa')]  # белые экраны с датой по 2 с (просьба владелицы 2026-12-28)
@@ -108,19 +109,28 @@ def pcm(p, *a):
 
 
 def audio(music, ss, dst):
-    n = int(DUR * SR); o = np.zeros((n, 2), np.float32); src = {}
+    n = int(DUR * SR); o = np.zeros((n, 2), np.float32); sfx = o.copy(); src = {}
     for f, a, b, t in V:
         if f not in src:
-            src[f] = pcm(ROOT + '/scripts/anime_dnevnik/end_voice.mp3' if f == 'end' else D + f + '.mp4')
+            src[f] = pcm(ROOT + '/scripts/anime_dnevnik/end_voice.mp3' if f == 'end' else ROOT + f'/scripts/anime_dnevnik/golos_{f}.mp3')
         x = src[f][int(a * SR):int(b * SR)].copy()
         if f == 'end':  # голос из CapCut - на уровень голоса Самиры в дневнике
             lv = lambda q: np.percentile(np.sqrt((q[:len(q) // 2400 * 2400].reshape(-1, 4800) ** 2).mean(1)), 85); x *= lv(src['A_1'][int(9 * SR):int(12 * SR)]) / lv(x)
+        x *= {'A2_3': 2.1}.get(f, 1)  # голос Шерхана в автобусе был тише остальных
         k = int(.05 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k * 2:] *= np.linspace(1, 0, k * 2)[:, None]
         i = int(t * SR); o[i:i + len(x)] += x[:n - i]
+    for f, a, b, t, g in Z:
+        x = pcm(ROOT + f'/scripts/anime_dnevnik/{f}.mp3')[int(a * SR):int(b * SR)].copy(); k = int(.12 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]
+        i = int(t * SR); sfx[i:i + len(x)] += x[:n - i] * 10 ** (g / 20)
+    # музыка: ровная громкость с первой секунды, под голосом сама тише
     m = pcm(music, '-ss', str(ss), '-t', str(DUR)); m = np.pad(m, ((0, max(0, n - len(m))), (0, 0)))[:n]
-    m *= .1 / np.sqrt((m ** 2).mean()); t = np.arange(n) / SR
-    db = np.interp(t, [0, 1.5, at['match'], at['match'] + 1, at['g1'] - .5, at['g1'] + .5, MAIN - 1, MAIN + 1, MAIN + 9.6, MAIN + 11, DUR - 2.2, DUR - .05], [-16, -11, -11, -13, -12, -10, -9, -9, -9, -1, -1, -60])
-    o += m * (10 ** (db / 20))[:, None].astype(np.float32); o = np.tanh(o)
+    B = 2400; q = n // B + 1; blk = lambda x: np.sqrt(np.pad(x ** 2, ((0, q * B - n), (0, 0))).reshape(q, -1).mean(1) + 1e-9)
+    gs = lambda x, s: np.convolve(np.pad(x, 200, 'edge'), (w := np.exp(-.5 * (np.arange(-120, 121) / s) ** 2)) / w.sum(), 'same')[200:-200]
+    lev = 20 * np.log10(np.sqrt(gs(blk(m) ** 2, 40))); say = np.convolve(blk(o) > .02, np.ones(9), 'same') > 0
+    tb = np.arange(q) * B / SR; want = np.interp(tb, [0, at['match'], at['d3'], at['g1'], DUR], [-21, -20, -19, -18, -18]) - 7 * gs(say.astype(float), 5)
+    db = np.interp(np.arange(n) / SR, tb + .025, want - lev) + np.interp(np.arange(n) / SR, [0, .25, DUR - 2.5, DUR - .05], [-12, 0, 0, -60])
+    print('музыка, дБ по секундам:', [round(float(x)) for x in want[::20]])
+    o += sfx + m * (10 ** (db / 20))[:, None].astype(np.float32); o = np.tanh(o)
     with wave.open(TMP + '/a.wav', 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o * 32767).astype(np.int16).tobytes())
     j = subprocess.run(['ffmpeg', '-i', TMP + '/a.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=20:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):])
@@ -132,7 +142,7 @@ if __name__ == '__main__':
     for k, (a, b, e, z) in enumerate(SUBS):
         F.BOTTOM = 1650 if e == 'Yes!' else 1440  # на крупном лице - под губами, а не на них
         F.sub_png(e, z, f'{TMP}/s{k}.png')
-    ln = audio(ROOT + '/music/calm/' + os.environ.get('TRACK', 'calm_22') + '.m4a', float(os.environ.get('SS', '26.75')), TMP + '/a.wav')
+    ln = audio(ROOT + '/music/calm/' + os.environ.get('TRACK', 'calm_01') + '.m4a', float(os.environ.get('SS', '51')), TMP + '/a.wav')
     enc = ['-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p']
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', *enc, TMP + '/v1.mp4'], stdin=subprocess.PIPE)
     with Pool(4) as pool:
