@@ -1,0 +1,17 @@
+Image 1 = the drawing style: three samples of one Japanese anime. Image 2 = my character, an old version that looks too plain and too realistic. Redraw the character from image 2 completely, as if the artist of image 1 drew a new key frame of the anime. Do not just recolor image 2, draw every line again.
+
+KEEP from image 2: who it is, the face shape, the haircut and hair color, the moles, the eyebrows, the clothes and their colors. No beard, no red hair.
+
+TAKE from image 1:
+- thin dark brown lines that get thinner at the ends, no even thick outline;
+- long narrow half-lowered eyes, a heavy black upper lid line, one thin line above it, a dark brown iris with glowing amber light in the lower half and one small highlight;
+- the nose: two thin straight lines and one sharp shadow on the side;
+- the mouth: one thin line and a small shadow under the lower lip, no colored realistic lips;
+- skin: bright warm base and ONE reddish-brown shadow with a sharp cut edge that covers almost half of the face and the neck;
+- hair: big sharp pointed clumps with dark shadows and a few bright streaks;
+- a warm golden glow around the silhouette.
+
+NEW FRAME: not a passport portrait. Chest up, three-quarter view, the head turned to the other side than in image 2 and slightly lowered, a strong look from under the brows. Hair and cloth are moving in the wind. One hand is raised in front of the chest and clenched into a fist, drawn simply like the fist in image 1. Strong light from behind on one side.
+BACKGROUND: dark navy and gold light, big painted brush strokes, blurred.
+
+One single picture, one person, no panels. No hatching, no skin gradients, no 3D, no comic or video game look, no text. Vertical 9:16.

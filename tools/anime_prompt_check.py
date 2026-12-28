@@ -11,7 +11,7 @@ BAD = {"fluid": "плавное движение выглядит «снятым
        "gold trail": "шлейфы не как в аниме", "golden trail": "шлейфы не как в аниме", "particles": "частицы не как в аниме",
        "photorealistic": "нужна рисовка", "on all fours": "герой не должен лежать или ползти", "hands and knees": "герой не должен лежать или ползти",
        "wall of": "даст толпу: написать точное число людей", "crowd of players": "написать точное число людей"}
-NEED = {"LIMITED ANIMATION": "нет блока ANIMATION с limited animation", "AVOID:": "нет блока AVOID", "@Image1": "не сказано, кто на @Image1",
+NEED = {"ANIMATION.": "нет блока ANIMATION (спокойная сцена - limited animation, живая - on twos, smear frames)", "AVOID:": "нет блока AVOID", "@Image1": "не сказано, кто на @Image1",
         "exactly as written": "не сказано говорить реплики дословно", "9:16": "не указан формат 9:16"}
 
 
