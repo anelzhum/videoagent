@@ -34,7 +34,9 @@ SOUND: {rain, breathing, wet steps}.
 AVOID: subtitles, text, watermarks, tournament logos, other people in close view, glitter, floating sparkles, energy aura, smooth live-action motion, rotoscope, motion blur, 3D, photorealism, changing face, extra limbs, {two balls}, thick outlines, hatching on skin, skin gradients, comic or video game look.
 ```
 
-Блок ACTION RULE - только для экшена. Блок ANIMATION не менять: он дал настоящее аниме-движение.
+Блок ACTION RULE - только для экшена. Блок ANIMATION из шаблона - для тихих сцен. Владелица сочла его слишком неподвижным
+в любовной истории («Дневник», сцена A): там брать блок «пружина» из `scripts/anime_dnevnik/prompt_A_diary.txt` и приёмы из `romance.md`
+(платная проверка нового блока ещё впереди).
 
 ## Правила планов
 - Время идёт без дыр и сходится с длиной ролика. Спокойный план 2-4,5 с, вставка 0,8-1,5 с.
