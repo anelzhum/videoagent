@@ -24,13 +24,14 @@ g1, g2, g3 = seq('C_1', 97, 173), seq('C_1', 174, 200, 1.7) + seq('C_1', 201, 23
 T, at = [], {}
 for k, v in (('d1', [('card0', i) for i in range(48)]), ('wr1', wr1), ('page', page), ('wr2', wr2), ('win', win), ('bus', bus), ('d2', [('card1', i) for i in range(48)]), ('match', match), ('d3', [('card2', i) for i in range(48)]), ('g1', g1), ('g2', g2), ('g3', g3)):
     at[k] = len(T) / 24; T += v
-MAIN = len(T) / 24; END = 16.8; DUR = MAIN + END
+MAIN = len(T) / 24; END = 19.0; DUR = MAIN + END
 
 # голос и звуки: файл, с, до, куда
 g = at['g1']
 V = [('A_1', 4.45, 6.15, at['wr1'] + .35), ('A_1', 0, 3.15, at['page'] - .15), ('A_1', 6.3, 8.85, at['wr2'] + .45), ('A_1', 8.9, 12.0, at['win'] + .85),
      ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + 4.75 - 97 / 24), ('C_1', 8.35, 9.7, at['g2'] + 2.15),
-     ('end', .05, 4.75, MAIN + .9)]
+     ('end', .05, 4.75, MAIN + .9),
+     ('end2', .05, 1.45, MAIN + 7.0), ('end2', 2.1, 6.68, MAIN + 8.7), ('end2', 6.78, 8.3, MAIN + 15.1)]  # вторая озвучка из CapCut: запись из дневника, «мечта сбылась»
 Z = [('zvuki_B_1', 5.3, 6.6, at['match'] + 5.3, -3)]  # из звуков модели оставлен только удар по мячу
 v = {k: V[i][3] for i, k in enumerate(('dear', 'bench', 'can', 'some', 'bus', 'match', 'ask', 'yes'))}
 # аниме-звуки (music/sfx, библиотека vidIQ): файл, откуда, сколько, когда, дБ. Смена даты всегда звучит одинаково: тарелка наоборот -> белый экран -> колокольчик
@@ -115,9 +116,9 @@ def audio(music, ss, dst):
     n = int(DUR * SR); o = np.zeros((n, 2), np.float32); sfx = o.copy(); src = {}
     for f, a, b, t in V:
         if f not in src:
-            src[f] = pcm(ROOT + '/scripts/anime_dnevnik/end_voice.mp3' if f == 'end' else ROOT + f'/scripts/anime_dnevnik/golos_{f}.mp3')
+            src[f] = pcm(ROOT + f'/scripts/anime_dnevnik/end_voice{f[3:]}.mp3' if f[:3] == 'end' else ROOT + f'/scripts/anime_dnevnik/golos_{f}.mp3')
         x = src[f][int(a * SR):int(b * SR)].copy()
-        if f == 'end':  # голос из CapCut - на уровень голоса Самиры в дневнике
+        if f[:3] == 'end':  # голос из CapCut - на уровень голоса Самиры в дневнике
             lv = lambda q: np.percentile(np.sqrt((q[:len(q) // 2400 * 2400].reshape(-1, 4800) ** 2).mean(1)), 85); x *= lv(src['A_1'][int(9 * SR):int(12 * SR)]) / lv(x)
         x *= {'A2_3': 3.95}.get(f, 1)  # голос Шерхана в автобусе был тише остальных
         k = int(.05 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k * 2:] *= np.linspace(1, 0, k * 2)[:, None]
@@ -156,7 +157,7 @@ if __name__ == '__main__':
     for k, (a, b, e, z) in enumerate(SUBS):
         F.BOTTOM = 1440 if e == 'Yes!' else 1440  # на крупном лице - под губами, а не на них
         F.sub_png(e, z, f'{TMP}/s{k}.png')
-    ln = audio(ROOT + '/music/' + os.environ.get('TRACK', 'anime/dnevnik2') + '.mp3', [float(x) for x in os.environ.get('SS', '0,17.07,55.8').split(',')], TMP + '/a.wav')
+    ln = audio(ROOT + '/music/' + os.environ.get('TRACK', 'anime/dnevnik2') + '.mp3', [float(x) for x in os.environ.get('SS', '0,17.07,53.7').split(',')], TMP + '/a.wav')
     enc = ['-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p']
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', *enc, TMP + '/v1.mp4'], stdin=subprocess.PIPE)
     with Pool(4) as pool:
