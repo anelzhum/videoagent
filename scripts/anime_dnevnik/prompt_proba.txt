@@ -1,0 +1,19 @@
+Create a 4-second vertical 9:16 moment of a hand-drawn Japanese 2D romantic sports anime film.
+@Image1 = HEROINE, 21, gymnast. @Image2 = another character of the same film, he is not in this scene, use him only for the drawing style. They set the faces and the drawing style of the whole film: line art, eyes with glowing amber light, one sharp shadow. Do not copy their poses, the hands, the background, the golden sparks. @Image3 = clothes and hairstyle of HEROINE, no person: her long brown braid with the white satin bow. In this scene HEROINE wears the plain navy high-necked gymnastics top from @Image3, dark leggings, bare feet, small stud earring, no fur coat, no gold earring, her hair is always in this braid.
+
+STYLE. One hand-drawn Japanese anime film, exactly the drawing style of @Image1 and @Image2 in every shot: thin dark brown lines, bright flat colors, one dark reddish shadow with a sharp cut edge, glowing amber light in the eyes, a thin light line on the edge of hair and shoulders, painted backgrounds with visible brush strokes, deep navy night colors. The faces, the braid and the haircut stay the same in every shot. Honest strong emotions in the eyes and mouth. 
+
+ANIMATION. A beautiful fully animated scene of a Japanese romantic anime film, drawn by hand on twos and threes. Every movement works like a spring: first a small dip in the opposite direction, then a fast snap into the new strong pose with almost no drawings between, smear frames; hair, braid and cloth arrive later, swing and settle; then a short hold while the camera keeps moving. Feelings are shown by hands, eyes, breath and steps. The face stays quiet and then changes suddenly at the most important moment. It looks like drawings, never like the smooth motion of a filmed actor, 3D model or motion capture. Hand-painted backgrounds with brush strokes.
+
+LOOK. A dark gymnastics hall in the evening: tall windows with rain, deep blue dusk, one warm lamp on the wooden floor. Half of the face in one sharp shadow. No glowing halo, no light ribbons, no lens flares.
+
+STORY. She trains alone in the evening, falls and gets up again. Only HEROINE is in this scene.
+
+Exactly 2 shots, hard cut:
+1) 0-2.6s. Low camera follows HEROINE, slim and athletic: two light running steps, a fast spin on one leg, the braid with the white bow draws a circle in the air, then a high leap across the frame with her legs in a full split. Her inner voice starts at once, quiet: 「彼は、今日もベンチだった」
+2) 2.6-4s. Fast push-in to her face after the landing: hair over her eyes, she shuts her eyes and dips her head, then snaps it up, strands fly aside, her eyes open wide and light up amber, stubborn smile, the braid swings and settles.
+
+VOICES: native Japanese anime actress, the line once, exactly as written, soft warm young adult voice. This is an inner voice, her lips do not move.
+MUSIC: two soft piano notes, voice louder than music.
+SOUND: bare feet on the mat, one breath.
+AVOID: subtitles, readable text, sponsor lettering, watermarks, tournament logos, other people, letters on the page, gymnastics hoops or ribbons on a stick, glitter, floating sparkles, energy aura, frozen poses, slideshow, smooth live-action motion, rotoscope, realistic motion blur, 3D, photorealism, changing face, extra limbs, extra fingers, big round eyes, thick outlines, hatching on skin, skin gradients, airbrushed shading, comic or video game look.
