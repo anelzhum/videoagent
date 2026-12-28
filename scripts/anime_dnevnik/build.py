@@ -19,16 +19,17 @@ wr1, page, wr2 = seq('A_1', 137, 176, 1.25), [('page', i) for i in range(58)], s
 win = seq('A_1', 214, 260) + seq('A_1', 261, 284)
 bus = seq('A2_3', 6, 18) + seq('A2_3', 19, 80, 1.4) + seq('A2_3', 81, 96, 2.2)  # медленнее: владелица не успевала прочитать
 match = seq('B_1', 0, 200) + [('B_1', 211)] * 10 + seq('B_1', 211, 288) + [('B_1', 288)] * 14
-g1, g2 = seq('C2_1', 0, 53, 1.5), seq('C2_1', 54, 106, 1.35)
+# предложение - целиком из первой генерации C_1 (решение владелицы: её финал лучше), брюки дорисованы в fix_frames.py
+g1, g2, g3 = seq('C_1', 53, 94, 1.45), seq('C_1', 174, 200, 1.7) + seq('C_1', 201, 235, 1.15), seq('C_1', 236, 288, 1.15)
 T, at = [], {}
-for k, v in (('d1', [('card0', i) for i in range(48)]), ('wr1', wr1), ('page', page), ('wr2', wr2), ('win', win), ('bus', bus), ('d2', [('card1', i) for i in range(48)]), ('match', match), ('d3', [('card2', i) for i in range(48)]), ('g1', g1), ('g2', g2)):
+for k, v in (('d1', [('card0', i) for i in range(48)]), ('wr1', wr1), ('page', page), ('wr2', wr2), ('win', win), ('bus', bus), ('d2', [('card1', i) for i in range(48)]), ('match', match), ('d3', [('card2', i) for i in range(48)]), ('g1', g1), ('g2', g2), ('g3', g3)):
     at[k] = len(T) / 24; T += v
 MAIN = len(T) / 24; END = 14.0; DUR = MAIN + END
 
 # голос и звуки: файл, с, до, куда
 g = at['g1']
 V = [('A_1', 4.45, 6.15, at['wr1'] + .35), ('A_1', 0, 3.15, at['page'] - .15), ('A_1', 6.3, 8.85, at['wr2'] + .45), ('A_1', 8.9, 12.0, at['win'] + .85),
-     ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + .7), ('C_1', 8.35, 9.7, at['g2'] + 1.35),
+     ('A2_3', 1.6, 4.0, at['bus'] + 1.4), ('B_1', 0, 12.03, at['match']), ('C_1', 4.75, 7.6, g + 1.1), ('C_1', 8.35, 9.7, at['g2'] + 2.15),
      ('end', .05, 4.75, MAIN + .9), ('end', 4.8, 8.0, MAIN + 6.5)]
 Z = [('zvuki_A_1', 4.5, 8.5, at['wr1'] + .3, 0), ('zvuki_B_1', .1, 1.95, at['match'] + .1, 0), ('zvuki_B_1', 4.45, 11.2, at['match'] + 4.45, -3)]  # звуки без музыки модели: где она была, кусок не берём
 v = {k: V[i][3] for i, k in enumerate(('dear', 'bench', 'can', 'some', 'bus', 'match', 'ask', 'yes'))}
@@ -42,12 +43,12 @@ SUBS = [(v['dear'] + .05, v['bench'], 'Dear diary...', 'Қымбатты күн�
         (at['match'] + 10.2, at['d3'] - .2, 'that you could do it!', 'қолыңнан келетінін!'),
         (v['ask'] + .05, v['ask'] + 2.75, 'Will you marry me?', 'Маған тұрмысқа / шығасың ба?'),
         (v['yes'] + .2, v['yes'] + 1.4, 'Yes!', 'Иә!')]
-CARDS = [('2024 жыл', 'Алматы', '2024 · Almaty'), ('2025 жыл', 'Алматы', '2025 · Almaty'), ('2026 жыл', 'Генуя', '2026 · Genoa')]  # белые экраны с датой по 2 с (просьба владелицы 2026-12-28)
+CARDS = [('2024 жыл, Алматы', '2024, Almaty'), ('2025 жыл, Алматы', '2025, Almaty'), ('2026 жыл, Генуя', '2026, Genoa')]  # белые экраны с датой по 2 с (просьба владелицы 2026-12-28)
 
 
 def card(k, i):
-    im = Image.new('L', (W, H), 255); d = ImageDraw.Draw(im); y = 760
-    for x, s, c in zip(CARDS[k], (132, 72, 46), (20, 20, 150)):
+    im = Image.new('L', (W, H), 255); d = ImageDraw.Draw(im); y = 830
+    for x, s, c in zip(CARDS[k], (104, 56), (20, 150)):
         d.text((W / 2, y), x, font=ImageFont.truetype(ROOT + '/fonts/EBGaramond-Subs.ttf', s), fill=c, anchor='ma'); y += s * 1.45
     return 255 - (255 - np.asarray(im, np.float32)[..., None].repeat(3, 2)) * min(1, (i + (30 if k == 0 else 1)) / 8, (48 - i) / 6)
 
@@ -122,25 +123,24 @@ def audio(music, ss, dst):
     for f, a, b, t, g in Z:
         x = pcm(ROOT + f'/scripts/anime_dnevnik/{f}.mp3')[int(a * SR):int(b * SR)].copy(); k = int(.12 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]
         i = int(t * SR); sfx[i:i + len(x)] += x[:n - i] * 10 ** (g / 20)
-    # музыка: ровная громкость с первой секунды, под голосом сама тише
+    # музыка: ровная громкость с первой секунды, всегда одинаковая
     m = pcm(music, '-ss', str(ss), '-t', str(DUR)); m = np.pad(m, ((0, max(0, n - len(m))), (0, 0)))[:n]
     B = 2400; q = n // B + 1; blk = lambda x: np.sqrt(np.pad(x ** 2, ((0, q * B - n), (0, 0))).reshape(q, -1).mean(1) + 1e-9)
     gs = lambda x, s: np.convolve(np.pad(x, 200, 'edge'), (w := np.exp(-.5 * (np.arange(-120, 121) / s) ** 2)) / w.sum(), 'same')[200:-200]
-    lev = 20 * np.log10(np.sqrt(gs(blk(m) ** 2, 40))); say = np.convolve(blk(o) > .02, np.ones(9), 'same') > 0
-    tb = np.arange(q) * B / SR; want = np.interp(tb, [0, at['match'], at['d3'], at['g1'], DUR], [-21, -20, -19, -18, -18]) - 7 * gs(say.astype(float), 5)
-    db = np.interp(np.arange(n) / SR, tb + .025, want - lev) + np.interp(np.arange(n) / SR, [0, .25, DUR - 2.5, DUR - .05], [-12, 0, 0, -60])
-    print('музыка, дБ по секундам:', [round(float(x)) for x in want[::20]])
+    lev = 20 * np.log10(np.sqrt(gs(blk(m) ** 2, 40))); tb = np.arange(q) * B / SR + .025  # всегда одна громкость (правило владелицы): под голосом не приглушать, рост трека выровнять
+    db = np.interp(np.arange(n) / SR, tb, -23.5 - lev) + np.interp(np.arange(n) / SR, [0, .05, DUR - 1.5, DUR - .05], [-20, 0, 0, -60])
+    print('музыка, дБ по секундам:', (20 * np.log10(blk(m * (10 ** (db / 20))[:, None])))[10::40].round().astype(int).tolist())
     o += sfx + m * (10 ** (db / 20))[:, None].astype(np.float32); o = np.tanh(o)
     with wave.open(TMP + '/a.wav', 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o * 32767).astype(np.int16).tobytes())
     j = subprocess.run(['ffmpeg', '-i', TMP + '/a.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=20:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):])
-    return 'loudnorm=I=-14:TP=-1.2:LRA=20:' + ':'.join(f"measured_{k}={j['input_' + q]}" for k, q in (('I', 'i'), ('TP', 'tp'), ('LRA', 'lra'), ('thresh', 'thresh'))) + f":offset={j['target_offset']}"
+    return f"volume={-14 - float(j['input_i']):.2f}dB,alimiter=limit=0.76:level=false:attack=2:release=60"  # простое усиление: loudnorm сам качает громкость
 
 
 if __name__ == '__main__':
     print({k: round(x, 2) for k, x in at.items()}, 'основная', round(MAIN, 2), 'всего', round(DUR, 2))
     for k, (a, b, e, z) in enumerate(SUBS):
-        F.BOTTOM = 1650 if e == 'Yes!' else 1440  # на крупном лице - под губами, а не на них
+        F.BOTTOM = 1440 if e == 'Yes!' else 1440  # на крупном лице - под губами, а не на них
         F.sub_png(e, z, f'{TMP}/s{k}.png')
     ln = audio(ROOT + '/music/calm/' + os.environ.get('TRACK', 'calm_01') + '.m4a', float(os.environ.get('SS', '51')), TMP + '/a.wav')
     enc = ['-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p']

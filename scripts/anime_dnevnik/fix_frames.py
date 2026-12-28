@@ -60,7 +60,8 @@ def B(i, f):
 
 def C(i, f):
     if 53 <= i < 95 or i >= 236:  # шорты с гольфами -> тёмные брюки
-        b, g, r = [f[..., k].astype(np.float32) for k in range(3)]
+        q = f if i < 268 else R('C_1', 267)  # во вспышке солнца маску берём с последнего спокойного кадра
+        b, g, r = [q[..., k].astype(np.float32) for k in range(3)]
         m = ((r > 95) & (r > b * 1.45) & (r > g * 1.12)).astype(np.uint8)
         z = np.zeros_like(m)
         for poly in ([(176, 548), (262, 548), (262, 610), (190, 625), (150, 612)], [(118, 690), (150, 672), (216, 668), (216, 742), (118, 742)]):
@@ -73,7 +74,11 @@ def C(i, f):
                 keep[lab == k] = 1
         a = soft(cv2.dilate(keep, np.ones((3, 3), np.uint8)), .8)
         l = np.clip((.114 * b + .587 * g + .299 * r) / 190, 0, 1.2)[..., None]
-        f = f * (1 - a) + (np.array([30, 34, 44], np.float32) + l * np.array([14, 22, 34], np.float32)) * a
+        c = np.array([30, 34, 44], np.float32) + l * np.array([14, 22, 34], np.float32)
+        if i >= 268:  # брюки светлеют вместе с кадром
+            p0, p1 = [np.median(x[600:640, 80:130].reshape(-1, 3), 0) for x in (q, f)]
+            c = 255 - (255 - c) * ((255 - p1) / np.maximum(1, 255 - p0))
+        f = f * (1 - a) + c * a
     return f
 
 
