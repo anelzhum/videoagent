@@ -77,14 +77,25 @@ def C(i, f):
     return f
 
 
+def C2(i, f):  # новое предложение: ровный цвет брюк; крупный план кадрируем выше бретелек (на общем плане платье с рукавами)
+    if i >= 54:
+        return f[22:577, 90:402]
+    b, g, r = [cv2.GaussianBlur(f[..., k], (0, 0), 1.2).astype(int) for k in range(3)]
+    m = ((g >= b + 2) & (r > 34) & (r < 75) & (g > 26) & (r - b < 34)).astype(np.uint8); z = np.zeros_like(m)
+    for poly in ([(174, 552), (252, 548), (262, 600), (240, 630), (176, 620)], [(140, 690), (190, 676), (208, 730), (190, 756), (140, 752)]):
+        cv2.fillPoly(z, [np.array(poly)], 1)
+    a = soft(cv2.morphologyEx(m * z, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), 1.5)
+    return f * (1 - a) + (f * np.array([.92, .68, .68], np.float32)) * a
+
+
 def one(a):
     n, i = a; f = R(n, i)
-    f = {'A_1': A, 'B_1': B, 'C_1': C}.get(n, lambda i, f: f)(i, f)
+    f = {'A_1': A, 'B_1': B, 'C_1': C, 'C2_1': C2}.get(n, lambda i, f: f)(i, f)
     cv2.imwrite(f'{S}/fix/{n}/{i:04d}.png', np.clip(f, 0, 255).astype(np.uint8))
 
 
 if __name__ == '__main__':
     J = []
-    for n in ('A_1', 'A2_3', 'B_1', 'C_1'):
+    for n in ('A_1', 'A2_3', 'B_1', 'C_1', 'C2_1'):
         os.makedirs(f'{S}/fix/{n}', exist_ok=True); J += [(n, i) for i in range(len(os.listdir(f'{S}/{n}')))]
     Pool(4).map(one, J, 8)
